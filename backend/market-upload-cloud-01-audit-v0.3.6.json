@@ -1,0 +1,20 @@
+{
+  "version": "backend v0.3.6 bounded upload cloud audit",
+  "checkedAt": "2026-11-26T09:43:19.653Z",
+  "isolatedDatabaseName": "gaintrace-upload-validation-db",
+  "counts": {
+    "jobs": 6,
+    "records": 519,
+    "assembled": 165,
+    "closes": 24,
+    "production_tables": 0
+  },
+  "fileSizeBytes": 757760,
+  "additionalControlApiQueryMeta": {
+    "rowsRead": 732,
+    "rowsWritten": 0
+  },
+  "workerRequestCpuExcluded": true,
+  "productionTablesAbsent": true,
+  "storageProjectionProven": false
+}

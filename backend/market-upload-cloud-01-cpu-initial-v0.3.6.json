@@ -1,0 +1,5367 @@
+{
+  "version": "backend v0.3.6 bounded upload cloud",
+  "queriedAt": "2026-11-26T09:40:40.053Z",
+  "timeRange": {
+    "start": "2026-11-26T09:35:00.000Z",
+    "end": "2026-11-26T09:41:00.000Z"
+  },
+  "scriptName": "gaintrace-upload-validation",
+  "expectedClientRequests": 917,
+  "buckets": [
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:38Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4472
+      },
+      "quantiles": {
+        "cpuTimeP50": 2807,
+        "cpuTimeP99": 4472
+      },
+      "sum": {
+        "cpuTimeUs": 9903,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:52Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3408
+      },
+      "quantiles": {
+        "cpuTimeP50": 2402,
+        "cpuTimeP99": 3408
+      },
+      "sum": {
+        "cpuTimeUs": 10211,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:18Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2893
+      },
+      "quantiles": {
+        "cpuTimeP50": 2208,
+        "cpuTimeP99": 2893
+      },
+      "sum": {
+        "cpuTimeUs": 6591,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:56Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6761
+      },
+      "quantiles": {
+        "cpuTimeP50": 3436,
+        "cpuTimeP99": 6761
+      },
+      "sum": {
+        "cpuTimeUs": 13315,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:59Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2699
+      },
+      "quantiles": {
+        "cpuTimeP50": 1717,
+        "cpuTimeP99": 2699
+      },
+      "sum": {
+        "cpuTimeUs": 5512,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:47Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2360
+      },
+      "quantiles": {
+        "cpuTimeP50": 1840,
+        "cpuTimeP99": 2360
+      },
+      "sum": {
+        "cpuTimeUs": 5838,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:54Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1666
+      },
+      "quantiles": {
+        "cpuTimeP50": 1435,
+        "cpuTimeP99": 1666
+      },
+      "sum": {
+        "cpuTimeUs": 17280,
+        "errors": 0,
+        "requests": 12,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:29Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2531
+      },
+      "quantiles": {
+        "cpuTimeP50": 2339,
+        "cpuTimeP99": 2531
+      },
+      "sum": {
+        "cpuTimeUs": 6080,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:48Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5306
+      },
+      "quantiles": {
+        "cpuTimeP50": 2090,
+        "cpuTimeP99": 5306
+      },
+      "sum": {
+        "cpuTimeUs": 8696,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:05Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2557
+      },
+      "quantiles": {
+        "cpuTimeP50": 1289,
+        "cpuTimeP99": 2557
+      },
+      "sum": {
+        "cpuTimeUs": 7404,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:11Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3507
+      },
+      "quantiles": {
+        "cpuTimeP50": 3108,
+        "cpuTimeP99": 3507
+      },
+      "sum": {
+        "cpuTimeUs": 9210,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:07Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5781
+      },
+      "quantiles": {
+        "cpuTimeP50": 5206,
+        "cpuTimeP99": 5781
+      },
+      "sum": {
+        "cpuTimeUs": 15771,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:45Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6694
+      },
+      "quantiles": {
+        "cpuTimeP50": 3495,
+        "cpuTimeP99": 6694
+      },
+      "sum": {
+        "cpuTimeUs": 10189,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:00Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6079
+      },
+      "quantiles": {
+        "cpuTimeP50": 2201,
+        "cpuTimeP99": 6079
+      },
+      "sum": {
+        "cpuTimeUs": 8280,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:50Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2441
+      },
+      "quantiles": {
+        "cpuTimeP50": 1996,
+        "cpuTimeP99": 2441
+      },
+      "sum": {
+        "cpuTimeUs": 7901,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:11Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3494
+      },
+      "quantiles": {
+        "cpuTimeP50": 2371,
+        "cpuTimeP99": 3494
+      },
+      "sum": {
+        "cpuTimeUs": 7477,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:02Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4768
+      },
+      "quantiles": {
+        "cpuTimeP50": 3801,
+        "cpuTimeP99": 4768
+      },
+      "sum": {
+        "cpuTimeUs": 11606,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:10Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3691
+      },
+      "quantiles": {
+        "cpuTimeP50": 2868,
+        "cpuTimeP99": 3691
+      },
+      "sum": {
+        "cpuTimeUs": 11311,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:50Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3888
+      },
+      "quantiles": {
+        "cpuTimeP50": 3799,
+        "cpuTimeP99": 3888
+      },
+      "sum": {
+        "cpuTimeUs": 10802,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:35Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3907
+      },
+      "quantiles": {
+        "cpuTimeP50": 2088,
+        "cpuTimeP99": 3907
+      },
+      "sum": {
+        "cpuTimeUs": 7761,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:36Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2600
+      },
+      "quantiles": {
+        "cpuTimeP50": 2203,
+        "cpuTimeP99": 2600
+      },
+      "sum": {
+        "cpuTimeUs": 8409,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:45Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2080
+      },
+      "quantiles": {
+        "cpuTimeP50": 1502,
+        "cpuTimeP99": 2080
+      },
+      "sum": {
+        "cpuTimeUs": 6485,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:06Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8320
+      },
+      "quantiles": {
+        "cpuTimeP50": 4432,
+        "cpuTimeP99": 8320
+      },
+      "sum": {
+        "cpuTimeUs": 16704,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:38Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2371
+      },
+      "quantiles": {
+        "cpuTimeP50": 2242,
+        "cpuTimeP99": 2371
+      },
+      "sum": {
+        "cpuTimeUs": 5843,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:29Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2141
+      },
+      "quantiles": {
+        "cpuTimeP50": 2008,
+        "cpuTimeP99": 2141
+      },
+      "sum": {
+        "cpuTimeUs": 7821,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:50Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8875
+      },
+      "quantiles": {
+        "cpuTimeP50": 8065,
+        "cpuTimeP99": 8875
+      },
+      "sum": {
+        "cpuTimeUs": 19483,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:26Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2529
+      },
+      "quantiles": {
+        "cpuTimeP50": 2494,
+        "cpuTimeP99": 2529
+      },
+      "sum": {
+        "cpuTimeUs": 8851,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:05Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6115
+      },
+      "quantiles": {
+        "cpuTimeP50": 2461,
+        "cpuTimeP99": 6115
+      },
+      "sum": {
+        "cpuTimeUs": 10509,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:59Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2851
+      },
+      "quantiles": {
+        "cpuTimeP50": 1705,
+        "cpuTimeP99": 2851
+      },
+      "sum": {
+        "cpuTimeUs": 5582,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:24Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3352
+      },
+      "quantiles": {
+        "cpuTimeP50": 2348,
+        "cpuTimeP99": 3352
+      },
+      "sum": {
+        "cpuTimeUs": 9930,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:36Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2991
+      },
+      "quantiles": {
+        "cpuTimeP50": 2210,
+        "cpuTimeP99": 2991
+      },
+      "sum": {
+        "cpuTimeUs": 6549,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:22Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3010
+      },
+      "quantiles": {
+        "cpuTimeP50": 1839,
+        "cpuTimeP99": 3010
+      },
+      "sum": {
+        "cpuTimeUs": 6494,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:00Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3303
+      },
+      "quantiles": {
+        "cpuTimeP50": 2375,
+        "cpuTimeP99": 3303
+      },
+      "sum": {
+        "cpuTimeUs": 10227,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:58Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7163
+      },
+      "quantiles": {
+        "cpuTimeP50": 3873,
+        "cpuTimeP99": 7163
+      },
+      "sum": {
+        "cpuTimeUs": 13897,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:43Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4888
+      },
+      "quantiles": {
+        "cpuTimeP50": 2131,
+        "cpuTimeP99": 4888
+      },
+      "sum": {
+        "cpuTimeUs": 8226,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:31Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2865
+      },
+      "quantiles": {
+        "cpuTimeP50": 2059,
+        "cpuTimeP99": 2865
+      },
+      "sum": {
+        "cpuTimeUs": 8363,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:52Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4836
+      },
+      "quantiles": {
+        "cpuTimeP50": 2289,
+        "cpuTimeP99": 4836
+      },
+      "sum": {
+        "cpuTimeUs": 9342,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:36Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3420
+      },
+      "quantiles": {
+        "cpuTimeP50": 3135,
+        "cpuTimeP99": 3420
+      },
+      "sum": {
+        "cpuTimeUs": 9201,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:25Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 10277
+      },
+      "quantiles": {
+        "cpuTimeP50": 5987,
+        "cpuTimeP99": 10277
+      },
+      "sum": {
+        "cpuTimeUs": 16264,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:43Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6486
+      },
+      "quantiles": {
+        "cpuTimeP50": 6486,
+        "cpuTimeP99": 6486
+      },
+      "sum": {
+        "cpuTimeUs": 6486,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:09Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6171
+      },
+      "quantiles": {
+        "cpuTimeP50": 5971,
+        "cpuTimeP99": 6171
+      },
+      "sum": {
+        "cpuTimeUs": 14786,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:14Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2792
+      },
+      "quantiles": {
+        "cpuTimeP50": 2060,
+        "cpuTimeP99": 2792
+      },
+      "sum": {
+        "cpuTimeUs": 8968,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:52Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6083
+      },
+      "quantiles": {
+        "cpuTimeP50": 5672,
+        "cpuTimeP99": 6083
+      },
+      "sum": {
+        "cpuTimeUs": 17397,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:58Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5262
+      },
+      "quantiles": {
+        "cpuTimeP50": 1471,
+        "cpuTimeP99": 5262
+      },
+      "sum": {
+        "cpuTimeUs": 10044,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:41Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3694
+      },
+      "quantiles": {
+        "cpuTimeP50": 2423,
+        "cpuTimeP99": 3694
+      },
+      "sum": {
+        "cpuTimeUs": 6117,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:31Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4620
+      },
+      "quantiles": {
+        "cpuTimeP50": 2277,
+        "cpuTimeP99": 4620
+      },
+      "sum": {
+        "cpuTimeUs": 8518,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:37Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3004
+      },
+      "quantiles": {
+        "cpuTimeP50": 1863,
+        "cpuTimeP99": 3004
+      },
+      "sum": {
+        "cpuTimeUs": 9040,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:30Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4454
+      },
+      "quantiles": {
+        "cpuTimeP50": 2900,
+        "cpuTimeP99": 4454
+      },
+      "sum": {
+        "cpuTimeUs": 8573,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:54Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5738
+      },
+      "quantiles": {
+        "cpuTimeP50": 2775,
+        "cpuTimeP99": 5738
+      },
+      "sum": {
+        "cpuTimeUs": 8513,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:23Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5560
+      },
+      "quantiles": {
+        "cpuTimeP50": 3480,
+        "cpuTimeP99": 5560
+      },
+      "sum": {
+        "cpuTimeUs": 11110,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:06Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3124
+      },
+      "quantiles": {
+        "cpuTimeP50": 2232,
+        "cpuTimeP99": 3124
+      },
+      "sum": {
+        "cpuTimeUs": 7551,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:57Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6564
+      },
+      "quantiles": {
+        "cpuTimeP50": 4937,
+        "cpuTimeP99": 6564
+      },
+      "sum": {
+        "cpuTimeUs": 15652,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:21Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4307
+      },
+      "quantiles": {
+        "cpuTimeP50": 1279,
+        "cpuTimeP99": 4307
+      },
+      "sum": {
+        "cpuTimeUs": 6691,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:28Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2265
+      },
+      "quantiles": {
+        "cpuTimeP50": 1909,
+        "cpuTimeP99": 2265
+      },
+      "sum": {
+        "cpuTimeUs": 7629,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:11Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2617
+      },
+      "quantiles": {
+        "cpuTimeP50": 1387,
+        "cpuTimeP99": 2617
+      },
+      "sum": {
+        "cpuTimeUs": 5328,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:57Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3536
+      },
+      "quantiles": {
+        "cpuTimeP50": 1410,
+        "cpuTimeP99": 3536
+      },
+      "sum": {
+        "cpuTimeUs": 4946,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:55Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3248
+      },
+      "quantiles": {
+        "cpuTimeP50": 2822,
+        "cpuTimeP99": 3248
+      },
+      "sum": {
+        "cpuTimeUs": 8396,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:30Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5059
+      },
+      "quantiles": {
+        "cpuTimeP50": 5055,
+        "cpuTimeP99": 5059
+      },
+      "sum": {
+        "cpuTimeUs": 13175,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:19Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6774
+      },
+      "quantiles": {
+        "cpuTimeP50": 4419,
+        "cpuTimeP99": 6774
+      },
+      "sum": {
+        "cpuTimeUs": 13808,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:26Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4495
+      },
+      "quantiles": {
+        "cpuTimeP50": 1852,
+        "cpuTimeP99": 4495
+      },
+      "sum": {
+        "cpuTimeUs": 10398,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:17Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2794
+      },
+      "quantiles": {
+        "cpuTimeP50": 1815,
+        "cpuTimeP99": 2794
+      },
+      "sum": {
+        "cpuTimeUs": 8710,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:39Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4691
+      },
+      "quantiles": {
+        "cpuTimeP50": 4021,
+        "cpuTimeP99": 4691
+      },
+      "sum": {
+        "cpuTimeUs": 11689,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:03Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2284
+      },
+      "quantiles": {
+        "cpuTimeP50": 2090,
+        "cpuTimeP99": 2284
+      },
+      "sum": {
+        "cpuTimeUs": 8217,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:00Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2626
+      },
+      "quantiles": {
+        "cpuTimeP50": 2590,
+        "cpuTimeP99": 2626
+      },
+      "sum": {
+        "cpuTimeUs": 6790,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:18Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8899
+      },
+      "quantiles": {
+        "cpuTimeP50": 6466,
+        "cpuTimeP99": 8899
+      },
+      "sum": {
+        "cpuTimeUs": 20407,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:09Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 10502
+      },
+      "quantiles": {
+        "cpuTimeP50": 4065,
+        "cpuTimeP99": 10502
+      },
+      "sum": {
+        "cpuTimeUs": 17933,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:44Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6292
+      },
+      "quantiles": {
+        "cpuTimeP50": 3060,
+        "cpuTimeP99": 6292
+      },
+      "sum": {
+        "cpuTimeUs": 11567,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:15Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2346
+      },
+      "quantiles": {
+        "cpuTimeP50": 1247,
+        "cpuTimeP99": 2346
+      },
+      "sum": {
+        "cpuTimeUs": 4639,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:53Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9026
+      },
+      "quantiles": {
+        "cpuTimeP50": 4988,
+        "cpuTimeP99": 9026
+      },
+      "sum": {
+        "cpuTimeUs": 18936,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:48Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3190
+      },
+      "quantiles": {
+        "cpuTimeP50": 1976,
+        "cpuTimeP99": 3190
+      },
+      "sum": {
+        "cpuTimeUs": 9012,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:51Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3276
+      },
+      "quantiles": {
+        "cpuTimeP50": 3103,
+        "cpuTimeP99": 3276
+      },
+      "sum": {
+        "cpuTimeUs": 8834,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:26Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7149
+      },
+      "quantiles": {
+        "cpuTimeP50": 3290,
+        "cpuTimeP99": 7149
+      },
+      "sum": {
+        "cpuTimeUs": 12769,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:42Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4315
+      },
+      "quantiles": {
+        "cpuTimeP50": 4071,
+        "cpuTimeP99": 4315
+      },
+      "sum": {
+        "cpuTimeUs": 12067,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:58Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3934
+      },
+      "quantiles": {
+        "cpuTimeP50": 1890,
+        "cpuTimeP99": 3934
+      },
+      "sum": {
+        "cpuTimeUs": 7303,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:45Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2728
+      },
+      "quantiles": {
+        "cpuTimeP50": 1597,
+        "cpuTimeP99": 2728
+      },
+      "sum": {
+        "cpuTimeUs": 7842,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:40Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2690
+      },
+      "quantiles": {
+        "cpuTimeP50": 1641,
+        "cpuTimeP99": 2690
+      },
+      "sum": {
+        "cpuTimeUs": 7438,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:12Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5268
+      },
+      "quantiles": {
+        "cpuTimeP50": 3659,
+        "cpuTimeP99": 5268
+      },
+      "sum": {
+        "cpuTimeUs": 10303,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:01Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4170
+      },
+      "quantiles": {
+        "cpuTimeP50": 2286,
+        "cpuTimeP99": 4170
+      },
+      "sum": {
+        "cpuTimeUs": 12719,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:00Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3101
+      },
+      "quantiles": {
+        "cpuTimeP50": 2806,
+        "cpuTimeP99": 3101
+      },
+      "sum": {
+        "cpuTimeUs": 8522,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:55Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8660
+      },
+      "quantiles": {
+        "cpuTimeP50": 4550,
+        "cpuTimeP99": 8660
+      },
+      "sum": {
+        "cpuTimeUs": 17345,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:58Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4104
+      },
+      "quantiles": {
+        "cpuTimeP50": 3279,
+        "cpuTimeP99": 4104
+      },
+      "sum": {
+        "cpuTimeUs": 9878,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:54Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7721
+      },
+      "quantiles": {
+        "cpuTimeP50": 6395,
+        "cpuTimeP99": 7721
+      },
+      "sum": {
+        "cpuTimeUs": 19179,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:51Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 16320
+      },
+      "quantiles": {
+        "cpuTimeP50": 9435,
+        "cpuTimeP99": 16320
+      },
+      "sum": {
+        "cpuTimeUs": 25755,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:03Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5308
+      },
+      "quantiles": {
+        "cpuTimeP50": 3513,
+        "cpuTimeP99": 5308
+      },
+      "sum": {
+        "cpuTimeUs": 10787,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:38Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2411
+      },
+      "quantiles": {
+        "cpuTimeP50": 1515,
+        "cpuTimeP99": 2411
+      },
+      "sum": {
+        "cpuTimeUs": 5232,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:50Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4249
+      },
+      "quantiles": {
+        "cpuTimeP50": 2687,
+        "cpuTimeP99": 4249
+      },
+      "sum": {
+        "cpuTimeUs": 11303,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:46Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3231
+      },
+      "quantiles": {
+        "cpuTimeP50": 1977,
+        "cpuTimeP99": 3231
+      },
+      "sum": {
+        "cpuTimeUs": 6509,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:43Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3957
+      },
+      "quantiles": {
+        "cpuTimeP50": 3771,
+        "cpuTimeP99": 3957
+      },
+      "sum": {
+        "cpuTimeUs": 11048,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:34Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7331
+      },
+      "quantiles": {
+        "cpuTimeP50": 3108,
+        "cpuTimeP99": 7331
+      },
+      "sum": {
+        "cpuTimeUs": 13494,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:34Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3385
+      },
+      "quantiles": {
+        "cpuTimeP50": 1892,
+        "cpuTimeP99": 3385
+      },
+      "sum": {
+        "cpuTimeUs": 9968,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:02Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4772
+      },
+      "quantiles": {
+        "cpuTimeP50": 4027,
+        "cpuTimeP99": 4772
+      },
+      "sum": {
+        "cpuTimeUs": 11741,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:37Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3989
+      },
+      "quantiles": {
+        "cpuTimeP50": 3558,
+        "cpuTimeP99": 3989
+      },
+      "sum": {
+        "cpuTimeUs": 9552,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:54Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3569
+      },
+      "quantiles": {
+        "cpuTimeP50": 2452,
+        "cpuTimeP99": 3569
+      },
+      "sum": {
+        "cpuTimeUs": 12963,
+        "errors": 0,
+        "requests": 5,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:21Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3027
+      },
+      "quantiles": {
+        "cpuTimeP50": 2050,
+        "cpuTimeP99": 3027
+      },
+      "sum": {
+        "cpuTimeUs": 5077,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:06Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2886
+      },
+      "quantiles": {
+        "cpuTimeP50": 2609,
+        "cpuTimeP99": 2886
+      },
+      "sum": {
+        "cpuTimeUs": 7060,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:08Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4792
+      },
+      "quantiles": {
+        "cpuTimeP50": 3906,
+        "cpuTimeP99": 4792
+      },
+      "sum": {
+        "cpuTimeUs": 10474,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:55Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3500
+      },
+      "quantiles": {
+        "cpuTimeP50": 2101,
+        "cpuTimeP99": 3500
+      },
+      "sum": {
+        "cpuTimeUs": 9778,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:53Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8783
+      },
+      "quantiles": {
+        "cpuTimeP50": 7228,
+        "cpuTimeP99": 8783
+      },
+      "sum": {
+        "cpuTimeUs": 19589,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:27Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2675
+      },
+      "quantiles": {
+        "cpuTimeP50": 2521,
+        "cpuTimeP99": 2675
+      },
+      "sum": {
+        "cpuTimeUs": 6712,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:05Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3806
+      },
+      "quantiles": {
+        "cpuTimeP50": 3141,
+        "cpuTimeP99": 3806
+      },
+      "sum": {
+        "cpuTimeUs": 8568,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:22Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8059
+      },
+      "quantiles": {
+        "cpuTimeP50": 6190,
+        "cpuTimeP99": 8059
+      },
+      "sum": {
+        "cpuTimeUs": 20155,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:20Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4379
+      },
+      "quantiles": {
+        "cpuTimeP50": 3597,
+        "cpuTimeP99": 4379
+      },
+      "sum": {
+        "cpuTimeUs": 9372,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:57Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4418
+      },
+      "quantiles": {
+        "cpuTimeP50": 2867,
+        "cpuTimeP99": 4418
+      },
+      "sum": {
+        "cpuTimeUs": 9396,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:49Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9150
+      },
+      "quantiles": {
+        "cpuTimeP50": 2893,
+        "cpuTimeP99": 9150
+      },
+      "sum": {
+        "cpuTimeUs": 12043,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:08Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3843
+      },
+      "quantiles": {
+        "cpuTimeP50": 2745,
+        "cpuTimeP99": 3843
+      },
+      "sum": {
+        "cpuTimeUs": 9166,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:33Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7003
+      },
+      "quantiles": {
+        "cpuTimeP50": 5049,
+        "cpuTimeP99": 7003
+      },
+      "sum": {
+        "cpuTimeUs": 12052,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:49Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9232
+      },
+      "quantiles": {
+        "cpuTimeP50": 4333,
+        "cpuTimeP99": 9232
+      },
+      "sum": {
+        "cpuTimeUs": 15404,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:12Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5777
+      },
+      "quantiles": {
+        "cpuTimeP50": 5207,
+        "cpuTimeP99": 5777
+      },
+      "sum": {
+        "cpuTimeUs": 16004,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:41Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3973
+      },
+      "quantiles": {
+        "cpuTimeP50": 1807,
+        "cpuTimeP99": 3973
+      },
+      "sum": {
+        "cpuTimeUs": 9701,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:29Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3041
+      },
+      "quantiles": {
+        "cpuTimeP50": 1873,
+        "cpuTimeP99": 3041
+      },
+      "sum": {
+        "cpuTimeUs": 6135,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:25Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5182
+      },
+      "quantiles": {
+        "cpuTimeP50": 2324,
+        "cpuTimeP99": 5182
+      },
+      "sum": {
+        "cpuTimeUs": 8873,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:15Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3313
+      },
+      "quantiles": {
+        "cpuTimeP50": 3260,
+        "cpuTimeP99": 3313
+      },
+      "sum": {
+        "cpuTimeUs": 8377,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:18Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2737
+      },
+      "quantiles": {
+        "cpuTimeP50": 2322,
+        "cpuTimeP99": 2737
+      },
+      "sum": {
+        "cpuTimeUs": 6149,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:32Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2310
+      },
+      "quantiles": {
+        "cpuTimeP50": 2073,
+        "cpuTimeP99": 2310
+      },
+      "sum": {
+        "cpuTimeUs": 5801,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:22Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4100
+      },
+      "quantiles": {
+        "cpuTimeP50": 1684,
+        "cpuTimeP99": 4100
+      },
+      "sum": {
+        "cpuTimeUs": 9137,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:44Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5743
+      },
+      "quantiles": {
+        "cpuTimeP50": 4242,
+        "cpuTimeP99": 5743
+      },
+      "sum": {
+        "cpuTimeUs": 16663,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:44Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6025
+      },
+      "quantiles": {
+        "cpuTimeP50": 3513,
+        "cpuTimeP99": 6025
+      },
+      "sum": {
+        "cpuTimeUs": 9538,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:01Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6666
+      },
+      "quantiles": {
+        "cpuTimeP50": 6666,
+        "cpuTimeP99": 6666
+      },
+      "sum": {
+        "cpuTimeUs": 6666,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:23Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1876
+      },
+      "quantiles": {
+        "cpuTimeP50": 1408,
+        "cpuTimeP99": 1876
+      },
+      "sum": {
+        "cpuTimeUs": 4534,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:24Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2953
+      },
+      "quantiles": {
+        "cpuTimeP50": 2272,
+        "cpuTimeP99": 2953
+      },
+      "sum": {
+        "cpuTimeUs": 6931,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:02Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1513
+      },
+      "quantiles": {
+        "cpuTimeP50": 1426,
+        "cpuTimeP99": 1513
+      },
+      "sum": {
+        "cpuTimeUs": 4343,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:45Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5964
+      },
+      "quantiles": {
+        "cpuTimeP50": 2660,
+        "cpuTimeP99": 5964
+      },
+      "sum": {
+        "cpuTimeUs": 11250,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:16Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2998
+      },
+      "quantiles": {
+        "cpuTimeP50": 2760,
+        "cpuTimeP99": 2998
+      },
+      "sum": {
+        "cpuTimeUs": 8429,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:08Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3760
+      },
+      "quantiles": {
+        "cpuTimeP50": 2866,
+        "cpuTimeP99": 3760
+      },
+      "sum": {
+        "cpuTimeUs": 9017,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:59Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3634
+      },
+      "quantiles": {
+        "cpuTimeP50": 2554,
+        "cpuTimeP99": 3634
+      },
+      "sum": {
+        "cpuTimeUs": 11030,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:33Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3216
+      },
+      "quantiles": {
+        "cpuTimeP50": 2938,
+        "cpuTimeP99": 3216
+      },
+      "sum": {
+        "cpuTimeUs": 8347,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:28Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2625
+      },
+      "quantiles": {
+        "cpuTimeP50": 2354,
+        "cpuTimeP99": 2625
+      },
+      "sum": {
+        "cpuTimeUs": 6745,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:09Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3355
+      },
+      "quantiles": {
+        "cpuTimeP50": 2775,
+        "cpuTimeP99": 3355
+      },
+      "sum": {
+        "cpuTimeUs": 7789,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:14Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8553
+      },
+      "quantiles": {
+        "cpuTimeP50": 5900,
+        "cpuTimeP99": 8553
+      },
+      "sum": {
+        "cpuTimeUs": 19433,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:51Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3422
+      },
+      "quantiles": {
+        "cpuTimeP50": 1667,
+        "cpuTimeP99": 3422
+      },
+      "sum": {
+        "cpuTimeUs": 6570,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:53Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5866
+      },
+      "quantiles": {
+        "cpuTimeP50": 4898,
+        "cpuTimeP99": 5866
+      },
+      "sum": {
+        "cpuTimeUs": 15081,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:18Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4625
+      },
+      "quantiles": {
+        "cpuTimeP50": 3561,
+        "cpuTimeP99": 4625
+      },
+      "sum": {
+        "cpuTimeUs": 10670,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:04Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3750
+      },
+      "quantiles": {
+        "cpuTimeP50": 2891,
+        "cpuTimeP99": 3750
+      },
+      "sum": {
+        "cpuTimeUs": 9080,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:46Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2554
+      },
+      "quantiles": {
+        "cpuTimeP50": 2188,
+        "cpuTimeP99": 2554
+      },
+      "sum": {
+        "cpuTimeUs": 6361,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:23Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2822
+      },
+      "quantiles": {
+        "cpuTimeP50": 2582,
+        "cpuTimeP99": 2822
+      },
+      "sum": {
+        "cpuTimeUs": 10214,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:10Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8721
+      },
+      "quantiles": {
+        "cpuTimeP50": 7416,
+        "cpuTimeP99": 8721
+      },
+      "sum": {
+        "cpuTimeUs": 22285,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:56Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3215
+      },
+      "quantiles": {
+        "cpuTimeP50": 2924,
+        "cpuTimeP99": 3215
+      },
+      "sum": {
+        "cpuTimeUs": 7500,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:35Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4592
+      },
+      "quantiles": {
+        "cpuTimeP50": 3710,
+        "cpuTimeP99": 4592
+      },
+      "sum": {
+        "cpuTimeUs": 11534,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:08Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3314
+      },
+      "quantiles": {
+        "cpuTimeP50": 2928,
+        "cpuTimeP99": 3314
+      },
+      "sum": {
+        "cpuTimeUs": 8732,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:45Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8112
+      },
+      "quantiles": {
+        "cpuTimeP50": 5873,
+        "cpuTimeP99": 8112
+      },
+      "sum": {
+        "cpuTimeUs": 17270,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:04Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7045
+      },
+      "quantiles": {
+        "cpuTimeP50": 5739,
+        "cpuTimeP99": 7045
+      },
+      "sum": {
+        "cpuTimeUs": 17408,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:21Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3852
+      },
+      "quantiles": {
+        "cpuTimeP50": 2576,
+        "cpuTimeP99": 3852
+      },
+      "sum": {
+        "cpuTimeUs": 8609,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:10Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5034
+      },
+      "quantiles": {
+        "cpuTimeP50": 4044,
+        "cpuTimeP99": 5034
+      },
+      "sum": {
+        "cpuTimeUs": 12029,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:49Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2419
+      },
+      "quantiles": {
+        "cpuTimeP50": 1914,
+        "cpuTimeP99": 2419
+      },
+      "sum": {
+        "cpuTimeUs": 4333,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:57Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4438
+      },
+      "quantiles": {
+        "cpuTimeP50": 4252,
+        "cpuTimeP99": 4438
+      },
+      "sum": {
+        "cpuTimeUs": 11500,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:01Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3524
+      },
+      "quantiles": {
+        "cpuTimeP50": 2321,
+        "cpuTimeP99": 3524
+      },
+      "sum": {
+        "cpuTimeUs": 7781,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:32Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2551
+      },
+      "quantiles": {
+        "cpuTimeP50": 2411,
+        "cpuTimeP99": 2551
+      },
+      "sum": {
+        "cpuTimeUs": 7312,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:47Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6113
+      },
+      "quantiles": {
+        "cpuTimeP50": 4577,
+        "cpuTimeP99": 6113
+      },
+      "sum": {
+        "cpuTimeUs": 15212,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:52Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3251
+      },
+      "quantiles": {
+        "cpuTimeP50": 2654,
+        "cpuTimeP99": 3251
+      },
+      "sum": {
+        "cpuTimeUs": 7972,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:02Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5418
+      },
+      "quantiles": {
+        "cpuTimeP50": 5418,
+        "cpuTimeP99": 5418
+      },
+      "sum": {
+        "cpuTimeUs": 5418,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:55Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5779
+      },
+      "quantiles": {
+        "cpuTimeP50": 5443,
+        "cpuTimeP99": 5779
+      },
+      "sum": {
+        "cpuTimeUs": 12979,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:20Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6105
+      },
+      "quantiles": {
+        "cpuTimeP50": 5317,
+        "cpuTimeP99": 6105
+      },
+      "sum": {
+        "cpuTimeUs": 14993,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:31Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3726
+      },
+      "quantiles": {
+        "cpuTimeP50": 1376,
+        "cpuTimeP99": 3726
+      },
+      "sum": {
+        "cpuTimeUs": 9532,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:09Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6045
+      },
+      "quantiles": {
+        "cpuTimeP50": 5320,
+        "cpuTimeP99": 6045
+      },
+      "sum": {
+        "cpuTimeUs": 11365,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:48Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9905
+      },
+      "quantiles": {
+        "cpuTimeP50": 3931,
+        "cpuTimeP99": 9905
+      },
+      "sum": {
+        "cpuTimeUs": 20806,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:29Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8232
+      },
+      "quantiles": {
+        "cpuTimeP50": 4245,
+        "cpuTimeP99": 8232
+      },
+      "sum": {
+        "cpuTimeUs": 18499,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:57Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2780
+      },
+      "quantiles": {
+        "cpuTimeP50": 1394,
+        "cpuTimeP99": 2780
+      },
+      "sum": {
+        "cpuTimeUs": 4174,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:32Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4504
+      },
+      "quantiles": {
+        "cpuTimeP50": 3273,
+        "cpuTimeP99": 4504
+      },
+      "sum": {
+        "cpuTimeUs": 14967,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:05Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5173
+      },
+      "quantiles": {
+        "cpuTimeP50": 2227,
+        "cpuTimeP99": 5173
+      },
+      "sum": {
+        "cpuTimeUs": 9265,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:14Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6271
+      },
+      "quantiles": {
+        "cpuTimeP50": 3929,
+        "cpuTimeP99": 6271
+      },
+      "sum": {
+        "cpuTimeUs": 13246,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:44Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2903
+      },
+      "quantiles": {
+        "cpuTimeP50": 1276,
+        "cpuTimeP99": 2903
+      },
+      "sum": {
+        "cpuTimeUs": 6815,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:19Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2199
+      },
+      "quantiles": {
+        "cpuTimeP50": 2143,
+        "cpuTimeP99": 2199
+      },
+      "sum": {
+        "cpuTimeUs": 6423,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:12Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8138
+      },
+      "quantiles": {
+        "cpuTimeP50": 5180,
+        "cpuTimeP99": 8138
+      },
+      "sum": {
+        "cpuTimeUs": 17860,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:34Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3208
+      },
+      "quantiles": {
+        "cpuTimeP50": 1982,
+        "cpuTimeP99": 3208
+      },
+      "sum": {
+        "cpuTimeUs": 9448,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:39Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3221
+      },
+      "quantiles": {
+        "cpuTimeP50": 2272,
+        "cpuTimeP99": 3221
+      },
+      "sum": {
+        "cpuTimeUs": 7400,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:47Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3027
+      },
+      "quantiles": {
+        "cpuTimeP50": 2991,
+        "cpuTimeP99": 3027
+      },
+      "sum": {
+        "cpuTimeUs": 7457,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:51Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8888
+      },
+      "quantiles": {
+        "cpuTimeP50": 8018,
+        "cpuTimeP99": 8888
+      },
+      "sum": {
+        "cpuTimeUs": 23216,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:46Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8264
+      },
+      "quantiles": {
+        "cpuTimeP50": 4034,
+        "cpuTimeP99": 8264
+      },
+      "sum": {
+        "cpuTimeUs": 15586,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:04Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2366
+      },
+      "quantiles": {
+        "cpuTimeP50": 1950,
+        "cpuTimeP99": 2366
+      },
+      "sum": {
+        "cpuTimeUs": 7878,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:43Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6388
+      },
+      "quantiles": {
+        "cpuTimeP50": 3745,
+        "cpuTimeP99": 6388
+      },
+      "sum": {
+        "cpuTimeUs": 12675,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:38Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3825
+      },
+      "quantiles": {
+        "cpuTimeP50": 2091,
+        "cpuTimeP99": 3825
+      },
+      "sum": {
+        "cpuTimeUs": 7279,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:36Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2773
+      },
+      "quantiles": {
+        "cpuTimeP50": 2048,
+        "cpuTimeP99": 2773
+      },
+      "sum": {
+        "cpuTimeUs": 6565,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:07Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2431
+      },
+      "quantiles": {
+        "cpuTimeP50": 1973,
+        "cpuTimeP99": 2431
+      },
+      "sum": {
+        "cpuTimeUs": 8467,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:22Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4858
+      },
+      "quantiles": {
+        "cpuTimeP50": 2503,
+        "cpuTimeP99": 4858
+      },
+      "sum": {
+        "cpuTimeUs": 11289,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:16Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3699
+      },
+      "quantiles": {
+        "cpuTimeP50": 2864,
+        "cpuTimeP99": 3699
+      },
+      "sum": {
+        "cpuTimeUs": 9273,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:02Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3967
+      },
+      "quantiles": {
+        "cpuTimeP50": 2194,
+        "cpuTimeP99": 3967
+      },
+      "sum": {
+        "cpuTimeUs": 11045,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:24Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5627
+      },
+      "quantiles": {
+        "cpuTimeP50": 3534,
+        "cpuTimeP99": 5627
+      },
+      "sum": {
+        "cpuTimeUs": 12328,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:12Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2578
+      },
+      "quantiles": {
+        "cpuTimeP50": 2097,
+        "cpuTimeP99": 2578
+      },
+      "sum": {
+        "cpuTimeUs": 8706,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:16Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2116
+      },
+      "quantiles": {
+        "cpuTimeP50": 1704,
+        "cpuTimeP99": 2116
+      },
+      "sum": {
+        "cpuTimeUs": 5212,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:04Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5864
+      },
+      "quantiles": {
+        "cpuTimeP50": 5864,
+        "cpuTimeP99": 5864
+      },
+      "sum": {
+        "cpuTimeUs": 5864,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:59Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9345
+      },
+      "quantiles": {
+        "cpuTimeP50": 4550,
+        "cpuTimeP99": 9345
+      },
+      "sum": {
+        "cpuTimeUs": 15970,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:07Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5842
+      },
+      "quantiles": {
+        "cpuTimeP50": 4996,
+        "cpuTimeP99": 5842
+      },
+      "sum": {
+        "cpuTimeUs": 15140,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:30Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2272
+      },
+      "quantiles": {
+        "cpuTimeP50": 1446,
+        "cpuTimeP99": 2272
+      },
+      "sum": {
+        "cpuTimeUs": 3718,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:21Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2193
+      },
+      "quantiles": {
+        "cpuTimeP50": 1518,
+        "cpuTimeP99": 2193
+      },
+      "sum": {
+        "cpuTimeUs": 4949,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:07Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1834
+      },
+      "quantiles": {
+        "cpuTimeP50": 1764,
+        "cpuTimeP99": 1834
+      },
+      "sum": {
+        "cpuTimeUs": 6741,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:33Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4095
+      },
+      "quantiles": {
+        "cpuTimeP50": 2240,
+        "cpuTimeP99": 4095
+      },
+      "sum": {
+        "cpuTimeUs": 8499,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:49Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2162
+      },
+      "quantiles": {
+        "cpuTimeP50": 1644,
+        "cpuTimeP99": 2162
+      },
+      "sum": {
+        "cpuTimeUs": 7337,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:50Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 11073
+      },
+      "quantiles": {
+        "cpuTimeP50": 8704,
+        "cpuTimeP99": 11073
+      },
+      "sum": {
+        "cpuTimeUs": 26224,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:46Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7757
+      },
+      "quantiles": {
+        "cpuTimeP50": 6632,
+        "cpuTimeP99": 7757
+      },
+      "sum": {
+        "cpuTimeUs": 16625,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:09Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 9446
+      },
+      "quantiles": {
+        "cpuTimeP50": 3161,
+        "cpuTimeP99": 9446
+      },
+      "sum": {
+        "cpuTimeUs": 20794,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:48Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7267
+      },
+      "quantiles": {
+        "cpuTimeP50": 5583,
+        "cpuTimeP99": 7267
+      },
+      "sum": {
+        "cpuTimeUs": 17294,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:54Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 10394
+      },
+      "quantiles": {
+        "cpuTimeP50": 5546,
+        "cpuTimeP99": 10394
+      },
+      "sum": {
+        "cpuTimeUs": 15940,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:04Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2202
+      },
+      "quantiles": {
+        "cpuTimeP50": 2188,
+        "cpuTimeP99": 2202
+      },
+      "sum": {
+        "cpuTimeUs": 6226,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:01Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3470
+      },
+      "quantiles": {
+        "cpuTimeP50": 2709,
+        "cpuTimeP99": 3470
+      },
+      "sum": {
+        "cpuTimeUs": 8050,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:52Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7102
+      },
+      "quantiles": {
+        "cpuTimeP50": 4448,
+        "cpuTimeP99": 7102
+      },
+      "sum": {
+        "cpuTimeUs": 14512,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:13Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4705
+      },
+      "quantiles": {
+        "cpuTimeP50": 4690,
+        "cpuTimeP99": 4705
+      },
+      "sum": {
+        "cpuTimeUs": 13919,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:19Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6817
+      },
+      "quantiles": {
+        "cpuTimeP50": 5536,
+        "cpuTimeP99": 6817
+      },
+      "sum": {
+        "cpuTimeUs": 14578,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:47Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4005
+      },
+      "quantiles": {
+        "cpuTimeP50": 1881,
+        "cpuTimeP99": 4005
+      },
+      "sum": {
+        "cpuTimeUs": 10330,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:13Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4524
+      },
+      "quantiles": {
+        "cpuTimeP50": 2070,
+        "cpuTimeP99": 4524
+      },
+      "sum": {
+        "cpuTimeUs": 7821,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:00Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2452
+      },
+      "quantiles": {
+        "cpuTimeP50": 2000,
+        "cpuTimeP99": 2452
+      },
+      "sum": {
+        "cpuTimeUs": 5898,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:06Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5469
+      },
+      "quantiles": {
+        "cpuTimeP50": 5469,
+        "cpuTimeP99": 5469
+      },
+      "sum": {
+        "cpuTimeUs": 5469,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:56Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6053
+      },
+      "quantiles": {
+        "cpuTimeP50": 2926,
+        "cpuTimeP99": 6053
+      },
+      "sum": {
+        "cpuTimeUs": 11582,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:13Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4532
+      },
+      "quantiles": {
+        "cpuTimeP50": 2983,
+        "cpuTimeP99": 4532
+      },
+      "sum": {
+        "cpuTimeUs": 10174,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:40Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6119
+      },
+      "quantiles": {
+        "cpuTimeP50": 4835,
+        "cpuTimeP99": 6119
+      },
+      "sum": {
+        "cpuTimeUs": 14544,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:03Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2581
+      },
+      "quantiles": {
+        "cpuTimeP50": 2207,
+        "cpuTimeP99": 2581
+      },
+      "sum": {
+        "cpuTimeUs": 6825,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:39Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2191
+      },
+      "quantiles": {
+        "cpuTimeP50": 1706,
+        "cpuTimeP99": 2191
+      },
+      "sum": {
+        "cpuTimeUs": 5457,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:30Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2449
+      },
+      "quantiles": {
+        "cpuTimeP50": 1824,
+        "cpuTimeP99": 2449
+      },
+      "sum": {
+        "cpuTimeUs": 5559,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:56Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3750
+      },
+      "quantiles": {
+        "cpuTimeP50": 1176,
+        "cpuTimeP99": 3750
+      },
+      "sum": {
+        "cpuTimeUs": 4926,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:03Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3710
+      },
+      "quantiles": {
+        "cpuTimeP50": 2546,
+        "cpuTimeP99": 3710
+      },
+      "sum": {
+        "cpuTimeUs": 11644,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:23Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2861
+      },
+      "quantiles": {
+        "cpuTimeP50": 2321,
+        "cpuTimeP99": 2861
+      },
+      "sum": {
+        "cpuTimeUs": 9544,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:43Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6539
+      },
+      "quantiles": {
+        "cpuTimeP50": 4249,
+        "cpuTimeP99": 6539
+      },
+      "sum": {
+        "cpuTimeUs": 11644,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:17Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2494
+      },
+      "quantiles": {
+        "cpuTimeP50": 1917,
+        "cpuTimeP99": 2494
+      },
+      "sum": {
+        "cpuTimeUs": 4411,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:49Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3846
+      },
+      "quantiles": {
+        "cpuTimeP50": 3221,
+        "cpuTimeP99": 3846
+      },
+      "sum": {
+        "cpuTimeUs": 9134,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:59Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6155
+      },
+      "quantiles": {
+        "cpuTimeP50": 3824,
+        "cpuTimeP99": 6155
+      },
+      "sum": {
+        "cpuTimeUs": 9979,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:35Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2777
+      },
+      "quantiles": {
+        "cpuTimeP50": 2195,
+        "cpuTimeP99": 2777
+      },
+      "sum": {
+        "cpuTimeUs": 8802,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:37Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4032
+      },
+      "quantiles": {
+        "cpuTimeP50": 2286,
+        "cpuTimeP99": 4032
+      },
+      "sum": {
+        "cpuTimeUs": 11379,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:01Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6078
+      },
+      "quantiles": {
+        "cpuTimeP50": 5796,
+        "cpuTimeP99": 6078
+      },
+      "sum": {
+        "cpuTimeUs": 15890,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:39Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2159
+      },
+      "quantiles": {
+        "cpuTimeP50": 1946,
+        "cpuTimeP99": 2159
+      },
+      "sum": {
+        "cpuTimeUs": 7445,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:37Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5165
+      },
+      "quantiles": {
+        "cpuTimeP50": 2321,
+        "cpuTimeP99": 5165
+      },
+      "sum": {
+        "cpuTimeUs": 10883,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:14Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2816
+      },
+      "quantiles": {
+        "cpuTimeP50": 2816,
+        "cpuTimeP99": 2816
+      },
+      "sum": {
+        "cpuTimeUs": 2816,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:32Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2550
+      },
+      "quantiles": {
+        "cpuTimeP50": 2529,
+        "cpuTimeP99": 2550
+      },
+      "sum": {
+        "cpuTimeUs": 7497,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:53Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2965
+      },
+      "quantiles": {
+        "cpuTimeP50": 2163,
+        "cpuTimeP99": 2965
+      },
+      "sum": {
+        "cpuTimeUs": 6541,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:28Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2842
+      },
+      "quantiles": {
+        "cpuTimeP50": 2198,
+        "cpuTimeP99": 2842
+      },
+      "sum": {
+        "cpuTimeUs": 9064,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:42Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2283
+      },
+      "quantiles": {
+        "cpuTimeP50": 2283,
+        "cpuTimeP99": 2283
+      },
+      "sum": {
+        "cpuTimeUs": 2283,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:40Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3384
+      },
+      "quantiles": {
+        "cpuTimeP50": 2383,
+        "cpuTimeP99": 3384
+      },
+      "sum": {
+        "cpuTimeUs": 7877,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:25Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2874
+      },
+      "quantiles": {
+        "cpuTimeP50": 1868,
+        "cpuTimeP99": 2874
+      },
+      "sum": {
+        "cpuTimeUs": 4742,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:10Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4264
+      },
+      "quantiles": {
+        "cpuTimeP50": 4136,
+        "cpuTimeP99": 4264
+      },
+      "sum": {
+        "cpuTimeUs": 12211,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:58Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4704
+      },
+      "quantiles": {
+        "cpuTimeP50": 3408,
+        "cpuTimeP99": 4704
+      },
+      "sum": {
+        "cpuTimeUs": 10999,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:35Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2827
+      },
+      "quantiles": {
+        "cpuTimeP50": 2474,
+        "cpuTimeP99": 2827
+      },
+      "sum": {
+        "cpuTimeUs": 7047,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:20Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3301
+      },
+      "quantiles": {
+        "cpuTimeP50": 1699,
+        "cpuTimeP99": 3301
+      },
+      "sum": {
+        "cpuTimeUs": 6587,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:40Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3235
+      },
+      "quantiles": {
+        "cpuTimeP50": 1716,
+        "cpuTimeP99": 3235
+      },
+      "sum": {
+        "cpuTimeUs": 6325,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:56Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3724
+      },
+      "quantiles": {
+        "cpuTimeP50": 3151,
+        "cpuTimeP99": 3724
+      },
+      "sum": {
+        "cpuTimeUs": 8178,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:17Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5807
+      },
+      "quantiles": {
+        "cpuTimeP50": 3522,
+        "cpuTimeP99": 5807
+      },
+      "sum": {
+        "cpuTimeUs": 9329,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:08Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5684
+      },
+      "quantiles": {
+        "cpuTimeP50": 5684,
+        "cpuTimeP99": 5684
+      },
+      "sum": {
+        "cpuTimeUs": 5684,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:14Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2604
+      },
+      "quantiles": {
+        "cpuTimeP50": 2370,
+        "cpuTimeP99": 2604
+      },
+      "sum": {
+        "cpuTimeUs": 6214,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:27Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8828
+      },
+      "quantiles": {
+        "cpuTimeP50": 3737,
+        "cpuTimeP99": 8828
+      },
+      "sum": {
+        "cpuTimeUs": 15099,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:17Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5910
+      },
+      "quantiles": {
+        "cpuTimeP50": 4214,
+        "cpuTimeP99": 5910
+      },
+      "sum": {
+        "cpuTimeUs": 10124,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:06Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7361
+      },
+      "quantiles": {
+        "cpuTimeP50": 2989,
+        "cpuTimeP99": 7361
+      },
+      "sum": {
+        "cpuTimeUs": 12552,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:16Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7164
+      },
+      "quantiles": {
+        "cpuTimeP50": 5406,
+        "cpuTimeP99": 7164
+      },
+      "sum": {
+        "cpuTimeUs": 16312,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:27Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3724
+      },
+      "quantiles": {
+        "cpuTimeP50": 2272,
+        "cpuTimeP99": 3724
+      },
+      "sum": {
+        "cpuTimeUs": 8057,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:03Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6191
+      },
+      "quantiles": {
+        "cpuTimeP50": 3565,
+        "cpuTimeP99": 6191
+      },
+      "sum": {
+        "cpuTimeUs": 9756,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:28Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3767
+      },
+      "quantiles": {
+        "cpuTimeP50": 3590,
+        "cpuTimeP99": 3767
+      },
+      "sum": {
+        "cpuTimeUs": 10791,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:31Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5612
+      },
+      "quantiles": {
+        "cpuTimeP50": 2595,
+        "cpuTimeP99": 5612
+      },
+      "sum": {
+        "cpuTimeUs": 8207,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:53Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3273
+      },
+      "quantiles": {
+        "cpuTimeP50": 1921,
+        "cpuTimeP99": 3273
+      },
+      "sum": {
+        "cpuTimeUs": 8874,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:42Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2600
+      },
+      "quantiles": {
+        "cpuTimeP50": 2224,
+        "cpuTimeP99": 2600
+      },
+      "sum": {
+        "cpuTimeUs": 6075,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:24Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3560
+      },
+      "quantiles": {
+        "cpuTimeP50": 3156,
+        "cpuTimeP99": 3560
+      },
+      "sum": {
+        "cpuTimeUs": 8167,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:19Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5112
+      },
+      "quantiles": {
+        "cpuTimeP50": 2097,
+        "cpuTimeP99": 5112
+      },
+      "sum": {
+        "cpuTimeUs": 11194,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:47Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7670
+      },
+      "quantiles": {
+        "cpuTimeP50": 3003,
+        "cpuTimeP99": 7670
+      },
+      "sum": {
+        "cpuTimeUs": 12444,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:36:33Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4326
+      },
+      "quantiles": {
+        "cpuTimeP50": 2671,
+        "cpuTimeP99": 4326
+      },
+      "sum": {
+        "cpuTimeUs": 9262,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:40:05Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5230
+      },
+      "quantiles": {
+        "cpuTimeP50": 5230,
+        "cpuTimeP99": 5230
+      },
+      "sum": {
+        "cpuTimeUs": 5230,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:48Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2766
+      },
+      "quantiles": {
+        "cpuTimeP50": 2360,
+        "cpuTimeP99": 2766
+      },
+      "sum": {
+        "cpuTimeUs": 9991,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:46Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5550
+      },
+      "quantiles": {
+        "cpuTimeP50": 2480,
+        "cpuTimeP99": 5550
+      },
+      "sum": {
+        "cpuTimeUs": 10250,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:51Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3568
+      },
+      "quantiles": {
+        "cpuTimeP50": 1955,
+        "cpuTimeP99": 3568
+      },
+      "sum": {
+        "cpuTimeUs": 7225,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:25Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2721
+      },
+      "quantiles": {
+        "cpuTimeP50": 2368,
+        "cpuTimeP99": 2721
+      },
+      "sum": {
+        "cpuTimeUs": 6775,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:41Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4741
+      },
+      "quantiles": {
+        "cpuTimeP50": 4616,
+        "cpuTimeP99": 4741
+      },
+      "sum": {
+        "cpuTimeUs": 11778,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:35:55Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 15509
+      },
+      "quantiles": {
+        "cpuTimeP50": 6302,
+        "cpuTimeP99": 15509
+      },
+      "sum": {
+        "cpuTimeUs": 23964,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:44Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5000
+      },
+      "quantiles": {
+        "cpuTimeP50": 4544,
+        "cpuTimeP99": 5000
+      },
+      "sum": {
+        "cpuTimeUs": 13080,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:15Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5495
+      },
+      "quantiles": {
+        "cpuTimeP50": 4150,
+        "cpuTimeP99": 5495
+      },
+      "sum": {
+        "cpuTimeUs": 13666,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:20Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3414
+      },
+      "quantiles": {
+        "cpuTimeP50": 1234,
+        "cpuTimeP99": 3414
+      },
+      "sum": {
+        "cpuTimeUs": 7481,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:27Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2746
+      },
+      "quantiles": {
+        "cpuTimeP50": 2569,
+        "cpuTimeP99": 2746
+      },
+      "sum": {
+        "cpuTimeUs": 6892,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:41Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2616
+      },
+      "quantiles": {
+        "cpuTimeP50": 1774,
+        "cpuTimeP99": 2616
+      },
+      "sum": {
+        "cpuTimeUs": 6108,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:13Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7546
+      },
+      "quantiles": {
+        "cpuTimeP50": 3706,
+        "cpuTimeP99": 7546
+      },
+      "sum": {
+        "cpuTimeUs": 14933,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:26Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2145
+      },
+      "quantiles": {
+        "cpuTimeP50": 1971,
+        "cpuTimeP99": 2145
+      },
+      "sum": {
+        "cpuTimeUs": 7546,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:38:11Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 7772
+      },
+      "quantiles": {
+        "cpuTimeP50": 3873,
+        "cpuTimeP99": 7772
+      },
+      "sum": {
+        "cpuTimeUs": 11645,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:34Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2401
+      },
+      "quantiles": {
+        "cpuTimeP50": 1966,
+        "cpuTimeP99": 2401
+      },
+      "sum": {
+        "cpuTimeUs": 4367,
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:37:15Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8586
+      },
+      "quantiles": {
+        "cpuTimeP50": 5099,
+        "cpuTimeP99": 8586
+      },
+      "sum": {
+        "cpuTimeUs": 16591,
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T09:39:42Z",
+        "scriptName": "gaintrace-upload-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2162
+      },
+      "quantiles": {
+        "cpuTimeP50": 1694,
+        "cpuTimeP99": 2162
+      },
+      "sum": {
+        "cpuTimeUs": 6917,
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+      }
+    }
+  ],
+  "allInvocationsIndividuallyProven": false,
+  "coldStartsProven": false,
+  "universalFreeHeadroomProven": false,
+  "units": "Official GraphQL cpuTime microseconds, not wall time or SQL duration",
+  "observation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 16.32,
+    "observedRequests": 826,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  }
+}

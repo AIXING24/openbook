@@ -1,0 +1,516 @@
+{
+  "version": "backend v0.3.6 candidate",
+  "queriedAt": "2026-11-26T07:45:08.049Z",
+  "timeRange": {
+    "start": "2026-11-26T07:43:00.000Z",
+    "end": "2026-11-26T07:45:00.000Z"
+  },
+  "clientTimeRange": {
+    "start": "2026-11-26T07:43:13.209Z",
+    "end": "2026-11-26T07:44:37.005Z"
+  },
+  "scriptName": "gaintrace-market-validation",
+  "buckets": [
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:17Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1800
+      },
+      "quantiles": {
+        "cpuTimeP50": 1800,
+        "cpuTimeP99": 1800
+      },
+      "sum": {
+        "cpuTimeUs": 1800,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:03Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2879
+      },
+      "quantiles": {
+        "cpuTimeP50": 2879,
+        "cpuTimeP99": 2879
+      },
+      "sum": {
+        "cpuTimeUs": 2879,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:37Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3079
+      },
+      "quantiles": {
+        "cpuTimeP50": 3079,
+        "cpuTimeP99": 3079
+      },
+      "sum": {
+        "cpuTimeUs": 3079,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:33Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3384
+      },
+      "quantiles": {
+        "cpuTimeP50": 3384,
+        "cpuTimeP99": 3384
+      },
+      "sum": {
+        "cpuTimeUs": 3384,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:26Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 10481
+      },
+      "quantiles": {
+        "cpuTimeP50": 10481,
+        "cpuTimeP99": 10481
+      },
+      "sum": {
+        "cpuTimeUs": 10481,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:47Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5862
+      },
+      "quantiles": {
+        "cpuTimeP50": 5862,
+        "cpuTimeP99": 5862
+      },
+      "sum": {
+        "cpuTimeUs": 5862,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:30Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4028
+      },
+      "quantiles": {
+        "cpuTimeP50": 4028,
+        "cpuTimeP99": 4028
+      },
+      "sum": {
+        "cpuTimeUs": 4028,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:33Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1413
+      },
+      "quantiles": {
+        "cpuTimeP50": 1413,
+        "cpuTimeP99": 1413
+      },
+      "sum": {
+        "cpuTimeUs": 1413,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:57Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2096
+      },
+      "quantiles": {
+        "cpuTimeP50": 2096,
+        "cpuTimeP99": 2096
+      },
+      "sum": {
+        "cpuTimeUs": 2096,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:30Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2409
+      },
+      "quantiles": {
+        "cpuTimeP50": 2409,
+        "cpuTimeP99": 2409
+      },
+      "sum": {
+        "cpuTimeUs": 2409,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:23Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 1477
+      },
+      "quantiles": {
+        "cpuTimeP50": 1477,
+        "cpuTimeP99": 1477
+      },
+      "sum": {
+        "cpuTimeUs": 1477,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:20Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2303
+      },
+      "quantiles": {
+        "cpuTimeP50": 2303,
+        "cpuTimeP99": 2303
+      },
+      "sum": {
+        "cpuTimeUs": 2303,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:23Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 5448
+      },
+      "quantiles": {
+        "cpuTimeP50": 5448,
+        "cpuTimeP99": 5448
+      },
+      "sum": {
+        "cpuTimeUs": 5448,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:13Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2631
+      },
+      "quantiles": {
+        "cpuTimeP50": 2631,
+        "cpuTimeP99": 2631
+      },
+      "sum": {
+        "cpuTimeUs": 2631,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:20Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 12217
+      },
+      "quantiles": {
+        "cpuTimeP50": 12217,
+        "cpuTimeP99": 12217
+      },
+      "sum": {
+        "cpuTimeUs": 12217,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:43Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 2217
+      },
+      "quantiles": {
+        "cpuTimeP50": 2217,
+        "cpuTimeP99": 2217
+      },
+      "sum": {
+        "cpuTimeUs": 2217,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:40Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4938
+      },
+      "quantiles": {
+        "cpuTimeP50": 4938,
+        "cpuTimeP99": 4938
+      },
+      "sum": {
+        "cpuTimeUs": 4938,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:13Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 6689
+      },
+      "quantiles": {
+        "cpuTimeP50": 6689,
+        "cpuTimeP99": 6689
+      },
+      "sum": {
+        "cpuTimeUs": 6689,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:07Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 684
+      },
+      "quantiles": {
+        "cpuTimeP50": 684,
+        "cpuTimeP99": 684
+      },
+      "sum": {
+        "cpuTimeUs": 684,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:53Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 3055
+      },
+      "quantiles": {
+        "cpuTimeP50": 3055,
+        "cpuTimeP99": 3055
+      },
+      "sum": {
+        "cpuTimeUs": 3055,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:10Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 946
+      },
+      "quantiles": {
+        "cpuTimeP50": 946,
+        "cpuTimeP99": 946
+      },
+      "sum": {
+        "cpuTimeUs": 946,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:44:00Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8838
+      },
+      "quantiles": {
+        "cpuTimeP50": 8838,
+        "cpuTimeP99": 8838
+      },
+      "sum": {
+        "cpuTimeUs": 8838,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:16Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 8918
+      },
+      "quantiles": {
+        "cpuTimeP50": 8918,
+        "cpuTimeP99": 8918
+      },
+      "sum": {
+        "cpuTimeUs": 8918,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    },
+    {
+      "dimensions": {
+        "datetime": "2026-11-26T07:43:50Z",
+        "scriptName": "gaintrace-market-validation",
+        "status": "success"
+      },
+      "max": {
+        "cpuTime": 4340
+      },
+      "quantiles": {
+        "cpuTimeP50": 4340,
+        "cpuTimeP99": 4340
+      },
+      "sum": {
+        "cpuTimeUs": 4340,
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+      }
+    }
+  ],
+  "observedRequests": 24,
+  "observedErrors": 0,
+  "maxObservedCpuMs": 12.217,
+  "expectedClientRequests": 26,
+  "reportedRequestCountMatchesClient": false,
+  "allInvocationsIndividuallyProven": false,
+  "units": "Official GraphQL CPU microseconds converted to milliseconds; bucket maximum, not network latency",
+  "universalFreeHeadroomProven": false,
+  "coldStartsProven": false,
+  "limitations": "Returned adaptive analytics buckets for a small isolated, minute-rounded window only. Matching request counts is not proof of individually complete samples. No route-specific attribution, universal cold-start guarantee or complete account billing verification.",
+  "observation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 12.217,
+    "observedRequests": 24,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  }
+}

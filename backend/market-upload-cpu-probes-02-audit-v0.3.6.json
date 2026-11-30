@@ -1,0 +1,14 @@
+{
+  "version": "backend v0.3.6 isolated CPU probes",
+  "checkedAt": "2026-11-26T11:40:12.566Z",
+  "counts": {
+    "payloads": 2,
+    "updates": 48,
+    "production_tables": 0
+  },
+  "additionalControlApiQueryMeta": {
+    "rowsRead": 8,
+    "rowsWritten": 0
+  },
+  "workerCpuExcluded": true
+}

@@ -1,0 +1,209 @@
+{
+  "version": "backend v0.3.6 bounded upload CPU candidate correlation",
+  "checkedAt": "2026-11-26T09:46:45.522Z",
+  "maxCpuMs": 16.32,
+  "cpuCountMatchesClient": false,
+  "bucketTimeGranularitySeconds": 1,
+  "exactInvocationAttributionProven": false,
+  "phaseInferredFromFixedProtocolNotServerPhaseLog": true,
+  "clockSkewNotIndependentlyMeasured": true,
+  "peaks": [
+    {
+      "bucketStart": "2026-11-26T09:38:25Z",
+      "requests": 2,
+      "maxCpuMs": 10.277,
+      "possibleClientCalls": [
+        {
+          "sequence": 506,
+          "run": 2,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 507,
+          "run": 2,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 508,
+          "run": 2,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 509,
+          "run": 2,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:37:09Z",
+      "requests": 3,
+      "maxCpuMs": 10.502,
+      "possibleClientCalls": [
+        {
+          "sequence": 270,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "instruments"
+        },
+        {
+          "sequence": 271,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "instruments"
+        },
+        {
+          "sequence": 272,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "instruments"
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:51Z",
+      "requests": 2,
+      "maxCpuMs": 16.32,
+      "possibleClientCalls": [
+        {
+          "sequence": 25,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 26,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 27,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:50Z",
+      "requests": 3,
+      "maxCpuMs": 11.073,
+      "possibleClientCalls": [
+        {
+          "sequence": 22,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 23,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 24,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 25,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "assemble"
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:36:54Z",
+      "requests": 2,
+      "maxCpuMs": 10.394,
+      "possibleClientCalls": [
+        {
+          "sequence": 226,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 227,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 228,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        },
+        {
+          "sequence": 229,
+          "run": 1,
+          "count": 50,
+          "action": "step",
+          "inferredPhase": "assemble"
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:55Z",
+      "requests": 3,
+      "maxCpuMs": 15.509,
+      "possibleClientCalls": [
+        {
+          "sequence": 36,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "instruments"
+        },
+        {
+          "sequence": 37,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "instruments"
+        },
+        {
+          "sequence": 38,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "instruments"
+        },
+        {
+          "sequence": 39,
+          "run": 0,
+          "count": 5,
+          "action": "step",
+          "inferredPhase": "finalize"
+        }
+      ]
+    }
+  ],
+  "limitations": "Time-overlapping calls are only candidates. A bucket maximum cannot be assigned to one call or interpreted as an additive CPU component. Extra/missing aggregate requests remain unresolved."
+}

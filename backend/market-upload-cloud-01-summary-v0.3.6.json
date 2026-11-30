@@ -1,0 +1,146 @@
+{
+  "version": "backend v0.3.6 bounded upload cloud summary",
+  "functionalComplete": true,
+  "measuredCalls": 917,
+  "flowCalls": 915,
+  "sdkD1Meta": {
+    "rowsRead": 24758,
+    "rowsWritten": 4462,
+    "queries": 4626,
+    "complete": true
+  },
+  "setupD1Meta": {
+    "queries": 9,
+    "rowsRead": 12,
+    "rowsWritten": 23,
+    "complete": true
+  },
+  "controlApiAndExistingAccountUsageExcluded": true,
+  "groups": [
+    {
+      "count": 5,
+      "completedRuns": 3,
+      "fullPathCalls": [
+        40,
+        40,
+        40
+      ],
+      "processingSteps": [
+        18,
+        18,
+        18
+      ],
+      "wallMs": [
+        13273,
+        12703,
+        12355
+      ],
+      "rowsRead": [
+        423,
+        439,
+        424
+      ],
+      "rowsWritten": [
+        182,
+        181,
+        181
+      ],
+      "freePlanDailyQuotaShareForOneRun": {
+        "requestsPercent": 0.04,
+        "readsPercent": 0.008780000000000001,
+        "writesPercent": 0.182
+      },
+      "gateOnlyTheoreticalDailyRunsByWriteQuota": 549,
+      "remainingProductCostsExcluded": true,
+      "capacityGuarantee": false
+    },
+    {
+      "count": 50,
+      "completedRuns": 3,
+      "fullPathCalls": [
+        265,
+        265,
+        265
+      ],
+      "processingSteps": [
+        108,
+        108,
+        108
+      ],
+      "wallMs": [
+        84743,
+        85282,
+        84615
+      ],
+      "rowsRead": [
+        7804,
+        7864,
+        7804
+      ],
+      "rowsWritten": [
+        1306,
+        1306,
+        1306
+      ],
+      "freePlanDailyQuotaShareForOneRun": {
+        "requestsPercent": 0.265,
+        "readsPercent": 0.15728,
+        "writesPercent": 1.306
+      },
+      "gateOnlyTheoreticalDailyRunsByWriteQuota": 76,
+      "remainingProductCostsExcluded": true,
+      "capacityGuarantee": false
+    }
+  ],
+  "cpuObservation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 16.32,
+    "observedRequests": 923,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "authoritativeCpuAvailable": true,
+  "allInvocationsIndividuallyProven": false,
+  "coldStartsProven": false,
+  "freeBudgetApproved": false,
+  "originalCloudFailuresSuperseded": false,
+  "cleanupVerified": true,
+  "realSourceOrDailyLedgerActivated": false,
+  "scheduledCompletionTested": false,
+  "minimumSerialProcessingMinutesAtOneStepPerMinute": 108,
+  "syntheticJobExpiryMinutes": 10,
+  "freePlanReference": {
+    "workersRequestsPerDay": 100000,
+    "workersCpuMsPerInvocation": 10,
+    "d1RowsReadPerDay": 5000000,
+    "d1RowsWrittenPerDay": 100000,
+    "d1TotalStorageGb": 5,
+    "pricePagesCheckedOn": "2026-11-26"
+  },
+  "limitations": "Quota shares describe only this evidence gate. They omit daily ledger computation, authentication, source fetches, retention/cleanup, backfill, other account traffic and logging. Client wall time includes client launch, TLS, D1 wait and local report writes; it is neither CPU nor scheduled end-to-end completion. Matching adaptive CPU request totals does not prove individual samples or cold isolates.",
+  "summarizedAt": "2026-11-26T09:46:45.420Z",
+  "isolatedDatabaseAudit": {
+    "version": "backend v0.3.6 bounded upload cloud audit",
+    "checkedAt": "2026-11-26T09:43:19.653Z",
+    "isolatedDatabaseName": "gaintrace-upload-validation-db",
+    "counts": {
+      "jobs": 6,
+      "records": 519,
+      "assembled": 165,
+      "closes": 24,
+      "production_tables": 0
+    },
+    "fileSizeBytes": 757760,
+    "additionalControlApiQueryMeta": {
+      "rowsRead": 732,
+      "rowsWritten": 0
+    },
+    "workerRequestCpuExcluded": true,
+    "productionTablesAbsent": true,
+    "storageProjectionProven": false
+  }
+}

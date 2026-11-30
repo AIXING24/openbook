@@ -1,0 +1,56 @@
+{
+  "version": "backend v0.3.6 local Workerd shard validation",
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "sourceNetworkDisabled": true,
+  "productionTablesCreated": false,
+  "scenarios": [
+    {
+      "count": 5,
+      "scenario": "valid",
+      "steps": 12,
+      "resultMatchesOriginal": true
+    },
+    {
+      "count": 50,
+      "scenario": "valid",
+      "steps": 57,
+      "resultMatchesOriginal": true
+    },
+    {
+      "count": 5,
+      "scenario": "missing-price",
+      "steps": 12,
+      "resultMatchesOriginal": true
+    },
+    {
+      "count": 5,
+      "scenario": "bad-fx",
+      "steps": 12,
+      "resultMatchesOriginal": true
+    },
+    {
+      "count": 5,
+      "scenario": "duplicate",
+      "steps": 12,
+      "resultMatchesOriginal": true
+    },
+    {
+      "count": 5,
+      "scenario": "early",
+      "steps": 12,
+      "resultMatchesOriginal": true
+    }
+  ],
+  "completedChecks": [
+    "reference-and-partial-visibility",
+    "pending-and-issue-order",
+    "atomic-rollback-and-race",
+    "owner-version-and-no-production-tables"
+  ],
+  "runtimeDisposed": true,
+  "complete": true,
+  "checkedAt": "2026-11-26T08:44:28.867Z"
+}

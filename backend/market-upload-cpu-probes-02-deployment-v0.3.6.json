@@ -1,0 +1,74 @@
+{
+  "version": "backend v0.3.6 isolated CPU probes",
+  "startedAt": "2026-11-26T11:30:18.321Z",
+  "expiresAt": "2026-11-26T12:30:18.321Z",
+  "deployed": [
+    {
+      "mode": "control",
+      "scriptName": "gaintrace-cpu-probe-control",
+      "cronCount": 0
+    },
+    {
+      "mode": "json4",
+      "scriptName": "gaintrace-cpu-probe-json4",
+      "cronCount": 0
+    },
+    {
+      "mode": "db1",
+      "scriptName": "gaintrace-cpu-probe-db1",
+      "cronCount": 0
+    },
+    {
+      "mode": "db4",
+      "scriptName": "gaintrace-cpu-probe-db4",
+      "cronCount": 0
+    },
+    {
+      "mode": "meter4",
+      "scriptName": "gaintrace-cpu-probe-meter4",
+      "cronCount": 0
+    },
+    {
+      "mode": "large4",
+      "scriptName": "gaintrace-cpu-probe-large4",
+      "cronCount": 0
+    },
+    {
+      "mode": "write4",
+      "scriptName": "gaintrace-cpu-probe-write4",
+      "cronCount": 0
+    },
+    {
+      "mode": "gate",
+      "scriptName": "gaintrace-cpu-probe-gate",
+      "cronCount": 0
+    }
+  ],
+  "complete": true,
+  "setupD1Meta": [
+    {
+      "rowsRead": 1,
+      "rowsWritten": 3
+    },
+    {
+      "rowsRead": 1,
+      "rowsWritten": 3
+    },
+    {
+      "rowsRead": 0,
+      "rowsWritten": 2
+    },
+    {
+      "rowsRead": 0,
+      "rowsWritten": 2
+    },
+    {
+      "rowsRead": 0,
+      "rowsWritten": 2
+    }
+  ],
+  "entryHash": "d8d5dd87bbf9e407178753f24eae458258da949d7f8dd068ec63ff3a7d476516",
+  "syntheticOnly": true,
+  "sourceSecrets": false,
+  "productionChanged": false
+}

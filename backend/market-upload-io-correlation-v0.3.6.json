@@ -1,0 +1,336 @@
+{
+  "version": "backend v0.3.6 old cloud peaks versus local native IO",
+  "comparedAt": "2026-11-30T06:24:23.324Z",
+  "baselineCallsCompared": 915,
+  "allActionAndSqlCountsMatch": true,
+  "cloudCountsMatched": false,
+  "recordedCloudMaxCpuMs": 16.32,
+  "cloudCpuMeasuredThisRun": false,
+  "exactInvocationAttributionProven": false,
+  "nativeByteSizesAreNotHistoricalCloudMeasurements": true,
+  "baselineRequestsMatchingFourLargeReads": 0,
+  "peakCandidates": [
+    {
+      "bucketStart": "2026-11-26T09:38:25Z",
+      "recordedCloudMaxCpuMs": 10.277,
+      "candidates": [
+        {
+          "sequence": 506,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3141,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 507,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1764,
+          "sdkJsonBytes": 3175,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 508,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3148,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 509,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3148,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:37:09Z",
+      "recordedCloudMaxCpuMs": 10.502,
+      "candidates": [
+        {
+          "sequence": 270,
+          "count": 50,
+          "phase": "instruments",
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "selectStatements": 4,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1882,
+          "sdkJsonBytes": 2933,
+          "largestReadRowJsonBytes": 905,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 271,
+          "count": 50,
+          "phase": "instruments",
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "selectStatements": 4,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1855,
+          "sdkJsonBytes": 2906,
+          "largestReadRowJsonBytes": 905,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 272,
+          "count": 50,
+          "phase": "instruments",
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "selectStatements": 4,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1855,
+          "sdkJsonBytes": 2906,
+          "largestReadRowJsonBytes": 905,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:51Z",
+      "recordedCloudMaxCpuMs": 16.32,
+      "candidates": [
+        {
+          "sequence": 25,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1732,
+          "sdkJsonBytes": 3117,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 26,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1732,
+          "sdkJsonBytes": 3117,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 27,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 4,
+          "sqlStatements": 4,
+          "selectStatements": 3,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 917,
+          "sdkJsonBytes": 1610,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:50Z",
+      "recordedCloudMaxCpuMs": 11.073,
+      "candidates": [
+        {
+          "sequence": 22,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1732,
+          "sdkJsonBytes": 3124,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 23,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1759,
+          "sdkJsonBytes": 3144,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 24,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1732,
+          "sdkJsonBytes": 3117,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 25,
+          "count": 5,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1732,
+          "sdkJsonBytes": 3117,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:36:54Z",
+      "recordedCloudMaxCpuMs": 10.394,
+      "candidates": [
+        {
+          "sequence": 226,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1764,
+          "sdkJsonBytes": 3167,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 227,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3140,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 228,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3140,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 229,
+          "count": 50,
+          "phase": "assemble",
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "selectStatements": 6,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1737,
+          "sdkJsonBytes": 3140,
+          "largestReadRowJsonBytes": 902,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    },
+    {
+      "bucketStart": "2026-11-26T09:35:55Z",
+      "recordedCloudMaxCpuMs": 15.509,
+      "candidates": [
+        {
+          "sequence": 36,
+          "count": 5,
+          "phase": "instruments",
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "selectStatements": 4,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1850,
+          "sdkJsonBytes": 2889,
+          "largestReadRowJsonBytes": 903,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 37,
+          "count": 5,
+          "phase": "instruments",
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "selectStatements": 4,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 1850,
+          "sdkJsonBytes": 2889,
+          "largestReadRowJsonBytes": 903,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 38,
+          "count": 5,
+          "phase": "instruments",
+          "sdkCalls": 3,
+          "sqlStatements": 3,
+          "selectStatements": 2,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 907,
+          "sdkJsonBytes": 1427,
+          "largestReadRowJsonBytes": 903,
+          "readsAtLeast32000RowBytes": 0
+        },
+        {
+          "sequence": 39,
+          "count": 5,
+          "phase": "finalize",
+          "sdkCalls": 2,
+          "sqlStatements": 3,
+          "selectStatements": 1,
+          "batchCalls": 1,
+          "returnedRowJsonBytes": 904,
+          "sdkJsonBytes": 1426,
+          "largestReadRowJsonBytes": 900,
+          "readsAtLeast32000RowBytes": 0
+        }
+      ]
+    }
+  ]
+}

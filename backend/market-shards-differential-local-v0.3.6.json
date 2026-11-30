@@ -1,0 +1,12 @@
+{
+  "version": "backend v0.3.6 local shard differential",
+  "checkedAt": "2026-11-26T09:11:24.859Z",
+  "totalCases": 584,
+  "comparedThroughSqlShards": 441,
+  "rejectedOutsidePrototypeShapeOrSize": 143,
+  "matchedResultsAndIssueOrder": true,
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false
+}

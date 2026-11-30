@@ -1,0 +1,23 @@
+{
+  "version": "backend v0.3.6 candidate",
+  "name": "gaintrace-market-validation",
+  "startedAt": "2026-11-26T07:41:59.533Z",
+  "expiresAt": "2026-11-26T08:41:59.533Z",
+  "deployedAt": "2026-11-26T07:42:13.105Z",
+  "isolated": true,
+  "officialCliDeployment": true,
+  "sourceSecretStoredInCloudflare": false,
+  "noDatabaseBinding": true,
+  "noCron": true,
+  "realLedgerWrites": false,
+  "productionDeploymentChanged": false,
+  "sourceModuleHash": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af",
+  "runId": "cpu-date-ab-01",
+  "entry": "market-date-validation.mjs",
+  "entryHash": "1c5b1e15d3f6d07c571ac7eee4503a5e7af2662e207b31e21479b74861c1e3fc",
+  "originalGateHash": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+  "candidateGateHash": "73cb875a2fcdec6eb8abdf20ea2fe65d1e96bca078c67b260efc7459ba226e23",
+  "prebuiltFixturesAtModuleScope": true,
+  "outboundSourceRoutesBlocked": true,
+  "comparedChange": "request-local string date syntax cache only"
+}

@@ -1,0 +1,4000 @@
+{
+  "version": "backend v0.3.6 isolated CPU probes",
+  "queriedAt": "2026-11-26T11:42:26.385Z",
+  "attempt": 3,
+  "timeRange": {
+    "start": "2026-11-26T11:35:00.000Z",
+    "end": "2026-11-26T11:41:00.000Z"
+  },
+  "conditions": [
+    {
+      "mode": "control",
+      "scriptName": "gaintrace-cpu-probe-control",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:35:59Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1245
+          },
+          "quantiles": {
+            "cpuTimeP50": 1245,
+            "cpuTimeP99": 1245
+          },
+          "sum": {
+            "cpuTimeUs": 1245,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:12Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 553
+          },
+          "quantiles": {
+            "cpuTimeP50": 553,
+            "cpuTimeP99": 553
+          },
+          "sum": {
+            "cpuTimeUs": 553,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:34Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3669
+          },
+          "quantiles": {
+            "cpuTimeP50": 3669,
+            "cpuTimeP99": 3669
+          },
+          "sum": {
+            "cpuTimeUs": 3669,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:39Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 786
+          },
+          "quantiles": {
+            "cpuTimeP50": 786,
+            "cpuTimeP99": 786
+          },
+          "sum": {
+            "cpuTimeUs": 786,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:44Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 438
+          },
+          "quantiles": {
+            "cpuTimeP50": 438,
+            "cpuTimeP99": 438
+          },
+          "sum": {
+            "cpuTimeUs": 438,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:02Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1856
+          },
+          "quantiles": {
+            "cpuTimeP50": 1856,
+            "cpuTimeP99": 1856
+          },
+          "sum": {
+            "cpuTimeUs": 1856,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:00Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1041
+          },
+          "quantiles": {
+            "cpuTimeP50": 1041,
+            "cpuTimeP99": 1041
+          },
+          "sum": {
+            "cpuTimeUs": 1041,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:51Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 861
+          },
+          "quantiles": {
+            "cpuTimeP50": 861,
+            "cpuTimeP99": 861
+          },
+          "sum": {
+            "cpuTimeUs": 861,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:56Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 755
+          },
+          "quantiles": {
+            "cpuTimeP50": 755,
+            "cpuTimeP99": 755
+          },
+          "sum": {
+            "cpuTimeUs": 755,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:55Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1500
+          },
+          "quantiles": {
+            "cpuTimeP50": 1500,
+            "cpuTimeP99": 1500
+          },
+          "sum": {
+            "cpuTimeUs": 1500,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:49Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 485
+          },
+          "quantiles": {
+            "cpuTimeP50": 485,
+            "cpuTimeP99": 485
+          },
+          "sum": {
+            "cpuTimeUs": 485,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:46Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 567
+          },
+          "quantiles": {
+            "cpuTimeP50": 567,
+            "cpuTimeP99": 567
+          },
+          "sum": {
+            "cpuTimeUs": 567,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:20Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1634
+          },
+          "quantiles": {
+            "cpuTimeP50": 1634,
+            "cpuTimeP99": 1634
+          },
+          "sum": {
+            "cpuTimeUs": 1634,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:31Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1703
+          },
+          "quantiles": {
+            "cpuTimeP50": 1703,
+            "cpuTimeP99": 1703
+          },
+          "sum": {
+            "cpuTimeUs": 1703,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:14Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 692
+          },
+          "quantiles": {
+            "cpuTimeP50": 692,
+            "cpuTimeP99": 692
+          },
+          "sum": {
+            "cpuTimeUs": 692,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:28Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 633
+          },
+          "quantiles": {
+            "cpuTimeP50": 633,
+            "cpuTimeP99": 633
+          },
+          "sum": {
+            "cpuTimeUs": 633,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:23Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 804
+          },
+          "quantiles": {
+            "cpuTimeP50": 804,
+            "cpuTimeP99": 804
+          },
+          "sum": {
+            "cpuTimeUs": 804,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:25Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 779
+          },
+          "quantiles": {
+            "cpuTimeP50": 779,
+            "cpuTimeP99": 779
+          },
+          "sum": {
+            "cpuTimeUs": 779,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:41Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 548
+          },
+          "quantiles": {
+            "cpuTimeP50": 548,
+            "cpuTimeP99": 548
+          },
+          "sum": {
+            "cpuTimeUs": 548,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:18Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 672
+          },
+          "quantiles": {
+            "cpuTimeP50": 672,
+            "cpuTimeP99": 672
+          },
+          "sum": {
+            "cpuTimeUs": 672,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:10Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 986
+          },
+          "quantiles": {
+            "cpuTimeP50": 986,
+            "cpuTimeP99": 986
+          },
+          "sum": {
+            "cpuTimeUs": 986,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:07Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1670
+          },
+          "quantiles": {
+            "cpuTimeP50": 1670,
+            "cpuTimeP99": 1670
+          },
+          "sum": {
+            "cpuTimeUs": 1670,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:35Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 914
+          },
+          "quantiles": {
+            "cpuTimeP50": 914,
+            "cpuTimeP99": 914
+          },
+          "sum": {
+            "cpuTimeUs": 914,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:09Z",
+            "scriptName": "gaintrace-cpu-probe-control",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2745
+          },
+          "quantiles": {
+            "cpuTimeP50": 2745,
+            "cpuTimeP99": 2745
+          },
+          "sum": {
+            "cpuTimeUs": 2745,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 3.669,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "json4",
+      "scriptName": "gaintrace-cpu-probe-json4",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:24Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 846
+          },
+          "quantiles": {
+            "cpuTimeP50": 846,
+            "cpuTimeP99": 846
+          },
+          "sum": {
+            "cpuTimeUs": 846,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:35Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1756
+          },
+          "quantiles": {
+            "cpuTimeP50": 1756,
+            "cpuTimeP99": 1756
+          },
+          "sum": {
+            "cpuTimeUs": 1756,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:09Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 925
+          },
+          "quantiles": {
+            "cpuTimeP50": 925,
+            "cpuTimeP99": 925
+          },
+          "sum": {
+            "cpuTimeUs": 925,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:44Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1834
+          },
+          "quantiles": {
+            "cpuTimeP50": 1834,
+            "cpuTimeP99": 1834
+          },
+          "sum": {
+            "cpuTimeUs": 1834,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:53Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 722
+          },
+          "quantiles": {
+            "cpuTimeP50": 722,
+            "cpuTimeP99": 722
+          },
+          "sum": {
+            "cpuTimeUs": 722,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:23Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1022
+          },
+          "quantiles": {
+            "cpuTimeP50": 1022,
+            "cpuTimeP99": 1022
+          },
+          "sum": {
+            "cpuTimeUs": 1022,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:03Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1133
+          },
+          "quantiles": {
+            "cpuTimeP50": 1133,
+            "cpuTimeP99": 1133
+          },
+          "sum": {
+            "cpuTimeUs": 1133,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:55Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2097
+          },
+          "quantiles": {
+            "cpuTimeP50": 2097,
+            "cpuTimeP99": 2097
+          },
+          "sum": {
+            "cpuTimeUs": 2097,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:56Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 992
+          },
+          "quantiles": {
+            "cpuTimeP50": 992,
+            "cpuTimeP99": 992
+          },
+          "sum": {
+            "cpuTimeUs": 992,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:11Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1066
+          },
+          "quantiles": {
+            "cpuTimeP50": 1066,
+            "cpuTimeP99": 1066
+          },
+          "sum": {
+            "cpuTimeUs": 1066,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:32Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 836
+          },
+          "quantiles": {
+            "cpuTimeP50": 836,
+            "cpuTimeP99": 836
+          },
+          "sum": {
+            "cpuTimeUs": 836,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:21Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1445
+          },
+          "quantiles": {
+            "cpuTimeP50": 1445,
+            "cpuTimeP99": 1445
+          },
+          "sum": {
+            "cpuTimeUs": 1445,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:13Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 827
+          },
+          "quantiles": {
+            "cpuTimeP50": 827,
+            "cpuTimeP99": 827
+          },
+          "sum": {
+            "cpuTimeUs": 827,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:34Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1941
+          },
+          "quantiles": {
+            "cpuTimeP50": 1941,
+            "cpuTimeP99": 1941
+          },
+          "sum": {
+            "cpuTimeUs": 1941,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:00Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1690
+          },
+          "quantiles": {
+            "cpuTimeP50": 1690,
+            "cpuTimeP99": 1690
+          },
+          "sum": {
+            "cpuTimeUs": 1690,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:37Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 796
+          },
+          "quantiles": {
+            "cpuTimeP50": 796,
+            "cpuTimeP99": 796
+          },
+          "sum": {
+            "cpuTimeUs": 796,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:46Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1415
+          },
+          "quantiles": {
+            "cpuTimeP50": 1415,
+            "cpuTimeP99": 1415
+          },
+          "sum": {
+            "cpuTimeUs": 1415,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:42Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1262
+          },
+          "quantiles": {
+            "cpuTimeP50": 1262,
+            "cpuTimeP99": 1262
+          },
+          "sum": {
+            "cpuTimeUs": 1262,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:06Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1342
+          },
+          "quantiles": {
+            "cpuTimeP50": 1342,
+            "cpuTimeP99": 1342
+          },
+          "sum": {
+            "cpuTimeUs": 1342,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:14Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1109
+          },
+          "quantiles": {
+            "cpuTimeP50": 1109,
+            "cpuTimeP99": 1109
+          },
+          "sum": {
+            "cpuTimeUs": 1109,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:16Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 991
+          },
+          "quantiles": {
+            "cpuTimeP50": 991,
+            "cpuTimeP99": 991
+          },
+          "sum": {
+            "cpuTimeUs": 991,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:58Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1906
+          },
+          "quantiles": {
+            "cpuTimeP50": 1906,
+            "cpuTimeP99": 1906
+          },
+          "sum": {
+            "cpuTimeUs": 1906,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:27Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 755
+          },
+          "quantiles": {
+            "cpuTimeP50": 755,
+            "cpuTimeP99": 755
+          },
+          "sum": {
+            "cpuTimeUs": 755,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:48Z",
+            "scriptName": "gaintrace-cpu-probe-json4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1227
+          },
+          "quantiles": {
+            "cpuTimeP50": 1227,
+            "cpuTimeP99": 1227
+          },
+          "sum": {
+            "cpuTimeUs": 1227,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 2.097,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "db1",
+      "scriptName": "gaintrace-cpu-probe-db1",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:25Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1015
+          },
+          "quantiles": {
+            "cpuTimeP50": 1015,
+            "cpuTimeP99": 1015
+          },
+          "sum": {
+            "cpuTimeUs": 1015,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:15Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5321
+          },
+          "quantiles": {
+            "cpuTimeP50": 5321,
+            "cpuTimeP99": 5321
+          },
+          "sum": {
+            "cpuTimeUs": 5321,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:01Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3673
+          },
+          "quantiles": {
+            "cpuTimeP50": 3673,
+            "cpuTimeP99": 3673
+          },
+          "sum": {
+            "cpuTimeUs": 3673,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:43Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4027
+          },
+          "quantiles": {
+            "cpuTimeP50": 4027,
+            "cpuTimeP99": 4027
+          },
+          "sum": {
+            "cpuTimeUs": 4027,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:57Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2783
+          },
+          "quantiles": {
+            "cpuTimeP50": 2783,
+            "cpuTimeP99": 2783
+          },
+          "sum": {
+            "cpuTimeUs": 2783,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:54Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2040
+          },
+          "quantiles": {
+            "cpuTimeP50": 2040,
+            "cpuTimeP99": 2040
+          },
+          "sum": {
+            "cpuTimeUs": 2040,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:15Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3992
+          },
+          "quantiles": {
+            "cpuTimeP50": 3992,
+            "cpuTimeP99": 3992
+          },
+          "sum": {
+            "cpuTimeUs": 3992,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:22Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1415
+          },
+          "quantiles": {
+            "cpuTimeP50": 1415,
+            "cpuTimeP99": 1415
+          },
+          "sum": {
+            "cpuTimeUs": 1415,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:54Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3114
+          },
+          "quantiles": {
+            "cpuTimeP50": 3114,
+            "cpuTimeP99": 3114
+          },
+          "sum": {
+            "cpuTimeUs": 3114,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:04Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1314
+          },
+          "quantiles": {
+            "cpuTimeP50": 1314,
+            "cpuTimeP99": 1314
+          },
+          "sum": {
+            "cpuTimeUs": 1314,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:57Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3268
+          },
+          "quantiles": {
+            "cpuTimeP50": 3268,
+            "cpuTimeP99": 3268
+          },
+          "sum": {
+            "cpuTimeUs": 3268,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:37Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2520
+          },
+          "quantiles": {
+            "cpuTimeP50": 2520,
+            "cpuTimeP99": 2520
+          },
+          "sum": {
+            "cpuTimeUs": 2520,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:04Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2390
+          },
+          "quantiles": {
+            "cpuTimeP50": 2390,
+            "cpuTimeP99": 2390
+          },
+          "sum": {
+            "cpuTimeUs": 2390,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:26Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1700
+          },
+          "quantiles": {
+            "cpuTimeP50": 1700,
+            "cpuTimeP99": 1700
+          },
+          "sum": {
+            "cpuTimeUs": 1700,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:23Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3042
+          },
+          "quantiles": {
+            "cpuTimeP50": 3042,
+            "cpuTimeP99": 3042
+          },
+          "sum": {
+            "cpuTimeUs": 3042,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:08Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6386
+          },
+          "quantiles": {
+            "cpuTimeP50": 6386,
+            "cpuTimeP99": 6386
+          },
+          "sum": {
+            "cpuTimeUs": 6386,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:33Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 904
+          },
+          "quantiles": {
+            "cpuTimeP50": 904,
+            "cpuTimeP99": 904
+          },
+          "sum": {
+            "cpuTimeUs": 904,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:33Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1447
+          },
+          "quantiles": {
+            "cpuTimeP50": 1447,
+            "cpuTimeP99": 1447
+          },
+          "sum": {
+            "cpuTimeUs": 1447,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:47Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2280
+          },
+          "quantiles": {
+            "cpuTimeP50": 2280,
+            "cpuTimeP99": 2280
+          },
+          "sum": {
+            "cpuTimeUs": 2280,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:44Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5835
+          },
+          "quantiles": {
+            "cpuTimeP50": 5835,
+            "cpuTimeP99": 5835
+          },
+          "sum": {
+            "cpuTimeUs": 5835,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:36Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1142
+          },
+          "quantiles": {
+            "cpuTimeP50": 1142,
+            "cpuTimeP99": 1142
+          },
+          "sum": {
+            "cpuTimeUs": 1142,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:12Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1948
+          },
+          "quantiles": {
+            "cpuTimeP50": 1948,
+            "cpuTimeP99": 1948
+          },
+          "sum": {
+            "cpuTimeUs": 1948,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:47Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3683
+          },
+          "quantiles": {
+            "cpuTimeP50": 3683,
+            "cpuTimeP99": 3683
+          },
+          "sum": {
+            "cpuTimeUs": 3683,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:12Z",
+            "scriptName": "gaintrace-cpu-probe-db1",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1951
+          },
+          "quantiles": {
+            "cpuTimeP50": 1951,
+            "cpuTimeP99": 1951
+          },
+          "sum": {
+            "cpuTimeUs": 1951,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 6.386,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "db4",
+      "scriptName": "gaintrace-cpu-probe-db4",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:03Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3932
+          },
+          "quantiles": {
+            "cpuTimeP50": 3932,
+            "cpuTimeP99": 3932
+          },
+          "sum": {
+            "cpuTimeUs": 3932,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:16Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3108
+          },
+          "quantiles": {
+            "cpuTimeP50": 3108,
+            "cpuTimeP99": 3108
+          },
+          "sum": {
+            "cpuTimeUs": 3108,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:24Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3020
+          },
+          "quantiles": {
+            "cpuTimeP50": 3020,
+            "cpuTimeP99": 3020
+          },
+          "sum": {
+            "cpuTimeUs": 3020,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:06Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7901
+          },
+          "quantiles": {
+            "cpuTimeP50": 7901,
+            "cpuTimeP99": 7901
+          },
+          "sum": {
+            "cpuTimeUs": 7901,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:56Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4127
+          },
+          "quantiles": {
+            "cpuTimeP50": 4127,
+            "cpuTimeP99": 4127
+          },
+          "sum": {
+            "cpuTimeUs": 4127,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:27Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3915
+          },
+          "quantiles": {
+            "cpuTimeP50": 3915,
+            "cpuTimeP99": 3915
+          },
+          "sum": {
+            "cpuTimeUs": 3915,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:55Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4602
+          },
+          "quantiles": {
+            "cpuTimeP50": 4602,
+            "cpuTimeP99": 4602
+          },
+          "sum": {
+            "cpuTimeUs": 4602,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:10Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2307
+          },
+          "quantiles": {
+            "cpuTimeP50": 2307,
+            "cpuTimeP99": 2307
+          },
+          "sum": {
+            "cpuTimeUs": 2307,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:13Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1758
+          },
+          "quantiles": {
+            "cpuTimeP50": 1758,
+            "cpuTimeP99": 1758
+          },
+          "sum": {
+            "cpuTimeUs": 1758,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:45Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3456
+          },
+          "quantiles": {
+            "cpuTimeP50": 3456,
+            "cpuTimeP99": 3456
+          },
+          "sum": {
+            "cpuTimeUs": 3456,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:59Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2606
+          },
+          "quantiles": {
+            "cpuTimeP50": 2606,
+            "cpuTimeP99": 2606
+          },
+          "sum": {
+            "cpuTimeUs": 2606,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:38Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3821
+          },
+          "quantiles": {
+            "cpuTimeP50": 3821,
+            "cpuTimeP99": 3821
+          },
+          "sum": {
+            "cpuTimeUs": 3821,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:03Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2953
+          },
+          "quantiles": {
+            "cpuTimeP50": 2953,
+            "cpuTimeP99": 2953
+          },
+          "sum": {
+            "cpuTimeUs": 2953,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:13Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4935
+          },
+          "quantiles": {
+            "cpuTimeP50": 4935,
+            "cpuTimeP99": 4935
+          },
+          "sum": {
+            "cpuTimeUs": 4935,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:52Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8133
+          },
+          "quantiles": {
+            "cpuTimeP50": 8133,
+            "cpuTimeP99": 8133
+          },
+          "sum": {
+            "cpuTimeUs": 8133,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:48Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2526
+          },
+          "quantiles": {
+            "cpuTimeP50": 2526,
+            "cpuTimeP99": 2526
+          },
+          "sum": {
+            "cpuTimeUs": 2526,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:24Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3034
+          },
+          "quantiles": {
+            "cpuTimeP50": 3034,
+            "cpuTimeP99": 3034
+          },
+          "sum": {
+            "cpuTimeUs": 3034,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:06Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4590
+          },
+          "quantiles": {
+            "cpuTimeP50": 4590,
+            "cpuTimeP99": 4590
+          },
+          "sum": {
+            "cpuTimeUs": 4590,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:34Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2423
+          },
+          "quantiles": {
+            "cpuTimeP50": 2423,
+            "cpuTimeP99": 2423
+          },
+          "sum": {
+            "cpuTimeUs": 2423,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:31Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8291
+          },
+          "quantiles": {
+            "cpuTimeP50": 8291,
+            "cpuTimeP99": 8291
+          },
+          "sum": {
+            "cpuTimeUs": 8291,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:21Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2521
+          },
+          "quantiles": {
+            "cpuTimeP50": 2521,
+            "cpuTimeP99": 2521
+          },
+          "sum": {
+            "cpuTimeUs": 2521,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:45Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4450
+          },
+          "quantiles": {
+            "cpuTimeP50": 4450,
+            "cpuTimeP99": 4450
+          },
+          "sum": {
+            "cpuTimeUs": 4450,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:42Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2567
+          },
+          "quantiles": {
+            "cpuTimeP50": 2567,
+            "cpuTimeP99": 2567
+          },
+          "sum": {
+            "cpuTimeUs": 2567,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:35Z",
+            "scriptName": "gaintrace-cpu-probe-db4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2580
+          },
+          "quantiles": {
+            "cpuTimeP50": 2580,
+            "cpuTimeP99": 2580
+          },
+          "sum": {
+            "cpuTimeUs": 2580,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 8.291,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "meter4",
+      "scriptName": "gaintrace-cpu-probe-meter4",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:23Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5673
+          },
+          "quantiles": {
+            "cpuTimeP50": 5673,
+            "cpuTimeP99": 5673
+          },
+          "sum": {
+            "cpuTimeUs": 5673,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:30Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5965
+          },
+          "quantiles": {
+            "cpuTimeP50": 5965,
+            "cpuTimeP99": 5965
+          },
+          "sum": {
+            "cpuTimeUs": 5965,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:41Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3772
+          },
+          "quantiles": {
+            "cpuTimeP50": 3772,
+            "cpuTimeP99": 3772
+          },
+          "sum": {
+            "cpuTimeUs": 3772,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:20Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4887
+          },
+          "quantiles": {
+            "cpuTimeP50": 4887,
+            "cpuTimeP99": 4887
+          },
+          "sum": {
+            "cpuTimeUs": 4887,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:00Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7827
+          },
+          "quantiles": {
+            "cpuTimeP50": 7827,
+            "cpuTimeP99": 7827
+          },
+          "sum": {
+            "cpuTimeUs": 7827,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:54Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2705
+          },
+          "quantiles": {
+            "cpuTimeP50": 2705,
+            "cpuTimeP99": 2705
+          },
+          "sum": {
+            "cpuTimeUs": 2705,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:56Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5191
+          },
+          "quantiles": {
+            "cpuTimeP50": 5191,
+            "cpuTimeP99": 5191
+          },
+          "sum": {
+            "cpuTimeUs": 5191,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:46Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2568
+          },
+          "quantiles": {
+            "cpuTimeP50": 2568,
+            "cpuTimeP99": 2568
+          },
+          "sum": {
+            "cpuTimeUs": 2568,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:39Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2642
+          },
+          "quantiles": {
+            "cpuTimeP50": 2642,
+            "cpuTimeP99": 2642
+          },
+          "sum": {
+            "cpuTimeUs": 2642,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:44Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4511
+          },
+          "quantiles": {
+            "cpuTimeP50": 4511,
+            "cpuTimeP99": 4511
+          },
+          "sum": {
+            "cpuTimeUs": 4511,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:18Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6590
+          },
+          "quantiles": {
+            "cpuTimeP50": 6590,
+            "cpuTimeP99": 6590
+          },
+          "sum": {
+            "cpuTimeUs": 6590,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:50Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3948
+          },
+          "quantiles": {
+            "cpuTimeP50": 3948,
+            "cpuTimeP99": 3948
+          },
+          "sum": {
+            "cpuTimeUs": 3948,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:04Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6604
+          },
+          "quantiles": {
+            "cpuTimeP50": 6604,
+            "cpuTimeP99": 6604
+          },
+          "sum": {
+            "cpuTimeUs": 6604,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:12Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2624
+          },
+          "quantiles": {
+            "cpuTimeP50": 2624,
+            "cpuTimeP99": 2624
+          },
+          "sum": {
+            "cpuTimeUs": 2624,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:36Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3464
+          },
+          "quantiles": {
+            "cpuTimeP50": 3464,
+            "cpuTimeP99": 3464
+          },
+          "sum": {
+            "cpuTimeUs": 3464,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:02Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3966
+          },
+          "quantiles": {
+            "cpuTimeP50": 3966,
+            "cpuTimeP99": 3966
+          },
+          "sum": {
+            "cpuTimeUs": 3966,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:28Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8497
+          },
+          "quantiles": {
+            "cpuTimeP50": 8497,
+            "cpuTimeP99": 8497
+          },
+          "sum": {
+            "cpuTimeUs": 8497,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:33Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5028
+          },
+          "quantiles": {
+            "cpuTimeP50": 5028,
+            "cpuTimeP99": 5028
+          },
+          "sum": {
+            "cpuTimeUs": 5028,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:07Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5213
+          },
+          "quantiles": {
+            "cpuTimeP50": 5213,
+            "cpuTimeP99": 5213
+          },
+          "sum": {
+            "cpuTimeUs": 5213,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:51Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4251
+          },
+          "quantiles": {
+            "cpuTimeP50": 4251,
+            "cpuTimeP99": 4251
+          },
+          "sum": {
+            "cpuTimeUs": 4251,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:25Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8676
+          },
+          "quantiles": {
+            "cpuTimeP50": 8676,
+            "cpuTimeP99": 8676
+          },
+          "sum": {
+            "cpuTimeUs": 8676,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:05Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2020
+          },
+          "quantiles": {
+            "cpuTimeP50": 2020,
+            "cpuTimeP99": 2020
+          },
+          "sum": {
+            "cpuTimeUs": 2020,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:09Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3564
+          },
+          "quantiles": {
+            "cpuTimeP50": 3564,
+            "cpuTimeP99": 3564
+          },
+          "sum": {
+            "cpuTimeUs": 3564,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:15Z",
+            "scriptName": "gaintrace-cpu-probe-meter4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7984
+          },
+          "quantiles": {
+            "cpuTimeP50": 7984,
+            "cpuTimeP99": 7984
+          },
+          "sum": {
+            "cpuTimeUs": 7984,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 8.676,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "large4",
+      "scriptName": "gaintrace-cpu-probe-large4",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:30Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 10588
+          },
+          "quantiles": {
+            "cpuTimeP50": 10588,
+            "cpuTimeP99": 10588
+          },
+          "sum": {
+            "cpuTimeUs": 10588,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:08Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4745
+          },
+          "quantiles": {
+            "cpuTimeP50": 4745,
+            "cpuTimeP99": 4745
+          },
+          "sum": {
+            "cpuTimeUs": 4745,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:27Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3718
+          },
+          "quantiles": {
+            "cpuTimeP50": 3718,
+            "cpuTimeP99": 3718
+          },
+          "sum": {
+            "cpuTimeUs": 3718,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:51Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5912
+          },
+          "quantiles": {
+            "cpuTimeP50": 5912,
+            "cpuTimeP99": 5912
+          },
+          "sum": {
+            "cpuTimeUs": 5912,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:21Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6029
+          },
+          "quantiles": {
+            "cpuTimeP50": 6029,
+            "cpuTimeP99": 6029
+          },
+          "sum": {
+            "cpuTimeUs": 6029,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:39Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8527
+          },
+          "quantiles": {
+            "cpuTimeP50": 8527,
+            "cpuTimeP99": 8527
+          },
+          "sum": {
+            "cpuTimeUs": 8527,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:37Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3987
+          },
+          "quantiles": {
+            "cpuTimeP50": 3987,
+            "cpuTimeP99": 3987
+          },
+          "sum": {
+            "cpuTimeUs": 3987,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:18Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6005
+          },
+          "quantiles": {
+            "cpuTimeP50": 6005,
+            "cpuTimeP99": 6005
+          },
+          "sum": {
+            "cpuTimeUs": 6005,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:16Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4475
+          },
+          "quantiles": {
+            "cpuTimeP50": 4475,
+            "cpuTimeP99": 4475
+          },
+          "sum": {
+            "cpuTimeUs": 4475,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:32Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3748
+          },
+          "quantiles": {
+            "cpuTimeP50": 3748,
+            "cpuTimeP99": 3748
+          },
+          "sum": {
+            "cpuTimeUs": 3748,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:08Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4551
+          },
+          "quantiles": {
+            "cpuTimeP50": 4551,
+            "cpuTimeP99": 4551
+          },
+          "sum": {
+            "cpuTimeUs": 4551,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:43Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2714
+          },
+          "quantiles": {
+            "cpuTimeP50": 2714,
+            "cpuTimeP99": 2714
+          },
+          "sum": {
+            "cpuTimeUs": 2714,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:00Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8369
+          },
+          "quantiles": {
+            "cpuTimeP50": 8369,
+            "cpuTimeP99": 8369
+          },
+          "sum": {
+            "cpuTimeUs": 8369,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:29Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3113
+          },
+          "quantiles": {
+            "cpuTimeP50": 3113,
+            "cpuTimeP99": 3113
+          },
+          "sum": {
+            "cpuTimeUs": 3113,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:40Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7090
+          },
+          "quantiles": {
+            "cpuTimeP50": 7090,
+            "cpuTimeP99": 7090
+          },
+          "sum": {
+            "cpuTimeUs": 7090,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:58Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5912
+          },
+          "quantiles": {
+            "cpuTimeP50": 5912,
+            "cpuTimeP99": 5912
+          },
+          "sum": {
+            "cpuTimeUs": 5912,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:50Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6099
+          },
+          "quantiles": {
+            "cpuTimeP50": 6099,
+            "cpuTimeP99": 6099
+          },
+          "sum": {
+            "cpuTimeUs": 6099,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:47Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3314
+          },
+          "quantiles": {
+            "cpuTimeP50": 3314,
+            "cpuTimeP99": 3314
+          },
+          "sum": {
+            "cpuTimeUs": 3314,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:53Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5918
+          },
+          "quantiles": {
+            "cpuTimeP50": 5918,
+            "cpuTimeP99": 5918
+          },
+          "sum": {
+            "cpuTimeUs": 5918,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:01Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4127
+          },
+          "quantiles": {
+            "cpuTimeP50": 4127,
+            "cpuTimeP99": 4127
+          },
+          "sum": {
+            "cpuTimeUs": 4127,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:05Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7709
+          },
+          "quantiles": {
+            "cpuTimeP50": 7709,
+            "cpuTimeP99": 7709
+          },
+          "sum": {
+            "cpuTimeUs": 7709,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:19Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6702
+          },
+          "quantiles": {
+            "cpuTimeP50": 6702,
+            "cpuTimeP99": 6702
+          },
+          "sum": {
+            "cpuTimeUs": 6702,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:04Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8815
+          },
+          "quantiles": {
+            "cpuTimeP50": 8815,
+            "cpuTimeP99": 8815
+          },
+          "sum": {
+            "cpuTimeUs": 8815,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:11Z",
+            "scriptName": "gaintrace-cpu-probe-large4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6150
+          },
+          "quantiles": {
+            "cpuTimeP50": 6150,
+            "cpuTimeP99": 6150
+          },
+          "sum": {
+            "cpuTimeUs": 6150,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "peak-reproduced",
+        "thresholdMs": 10,
+        "maxCpuMs": 10.588,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "write4",
+      "scriptName": "gaintrace-cpu-probe-write4",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:31Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3852
+          },
+          "quantiles": {
+            "cpuTimeP50": 3852,
+            "cpuTimeP99": 3852
+          },
+          "sum": {
+            "cpuTimeUs": 3852,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:52Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4342
+          },
+          "quantiles": {
+            "cpuTimeP50": 4342,
+            "cpuTimeP99": 4342
+          },
+          "sum": {
+            "cpuTimeUs": 4342,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:07Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2871
+          },
+          "quantiles": {
+            "cpuTimeP50": 2871,
+            "cpuTimeP99": 2871
+          },
+          "sum": {
+            "cpuTimeUs": 2871,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:20Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4879
+          },
+          "quantiles": {
+            "cpuTimeP50": 4879,
+            "cpuTimeP99": 4879
+          },
+          "sum": {
+            "cpuTimeUs": 4879,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:59Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5271
+          },
+          "quantiles": {
+            "cpuTimeP50": 5271,
+            "cpuTimeP99": 5271
+          },
+          "sum": {
+            "cpuTimeUs": 5271,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:41Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3898
+          },
+          "quantiles": {
+            "cpuTimeP50": 3898,
+            "cpuTimeP99": 3898
+          },
+          "sum": {
+            "cpuTimeUs": 3898,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:52Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5097
+          },
+          "quantiles": {
+            "cpuTimeP50": 5097,
+            "cpuTimeP99": 5097
+          },
+          "sum": {
+            "cpuTimeUs": 5097,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:49Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5031
+          },
+          "quantiles": {
+            "cpuTimeP50": 5031,
+            "cpuTimeP99": 5031
+          },
+          "sum": {
+            "cpuTimeUs": 5031,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:42Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 7147
+          },
+          "quantiles": {
+            "cpuTimeP50": 7147,
+            "cpuTimeP99": 7147
+          },
+          "sum": {
+            "cpuTimeUs": 7147,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:09Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5159
+          },
+          "quantiles": {
+            "cpuTimeP50": 5159,
+            "cpuTimeP99": 5159
+          },
+          "sum": {
+            "cpuTimeUs": 5159,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:31Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5201
+          },
+          "quantiles": {
+            "cpuTimeP50": 5201,
+            "cpuTimeP99": 5201
+          },
+          "sum": {
+            "cpuTimeUs": 5201,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:38Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8009
+          },
+          "quantiles": {
+            "cpuTimeP50": 8009,
+            "cpuTimeP99": 8009
+          },
+          "sum": {
+            "cpuTimeUs": 8009,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:28Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5111
+          },
+          "quantiles": {
+            "cpuTimeP50": 5111,
+            "cpuTimeP99": 5111
+          },
+          "sum": {
+            "cpuTimeUs": 5111,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:03Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6319
+          },
+          "quantiles": {
+            "cpuTimeP50": 6319,
+            "cpuTimeP99": 6319
+          },
+          "sum": {
+            "cpuTimeUs": 6319,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:17Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5192
+          },
+          "quantiles": {
+            "cpuTimeP50": 5192,
+            "cpuTimeP99": 5192
+          },
+          "sum": {
+            "cpuTimeUs": 5192,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:48Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2083
+          },
+          "quantiles": {
+            "cpuTimeP50": 2083,
+            "cpuTimeP99": 2083
+          },
+          "sum": {
+            "cpuTimeUs": 2083,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:07Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 8802
+          },
+          "quantiles": {
+            "cpuTimeP50": 8802,
+            "cpuTimeP99": 8802
+          },
+          "sum": {
+            "cpuTimeUs": 8802,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:38Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4745
+          },
+          "quantiles": {
+            "cpuTimeP50": 4745,
+            "cpuTimeP99": 4745
+          },
+          "sum": {
+            "cpuTimeUs": 4745,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:20Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5661
+          },
+          "quantiles": {
+            "cpuTimeP50": 5661,
+            "cpuTimeP99": 5661
+          },
+          "sum": {
+            "cpuTimeUs": 5661,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:17Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4264
+          },
+          "quantiles": {
+            "cpuTimeP50": 4264,
+            "cpuTimeP99": 4264
+          },
+          "sum": {
+            "cpuTimeUs": 4264,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:02Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4098
+          },
+          "quantiles": {
+            "cpuTimeP50": 4098,
+            "cpuTimeP99": 4098
+          },
+          "sum": {
+            "cpuTimeUs": 4098,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:59Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 6792
+          },
+          "quantiles": {
+            "cpuTimeP50": 6792,
+            "cpuTimeP99": 6792
+          },
+          "sum": {
+            "cpuTimeUs": 6792,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:10Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 5201
+          },
+          "quantiles": {
+            "cpuTimeP50": 5201,
+            "cpuTimeP99": 5201
+          },
+          "sum": {
+            "cpuTimeUs": 5201,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:27Z",
+            "scriptName": "gaintrace-cpu-probe-write4",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 4566
+          },
+          "quantiles": {
+            "cpuTimeP50": 4566,
+            "cpuTimeP99": 4566
+          },
+          "sum": {
+            "cpuTimeUs": 4566,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 8.802,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    },
+    {
+      "mode": "gate",
+      "scriptName": "gaintrace-cpu-probe-gate",
+      "expectedClientRequests": 24,
+      "buckets": [
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:29Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1730
+          },
+          "quantiles": {
+            "cpuTimeP50": 1730,
+            "cpuTimeP99": 1730
+          },
+          "sum": {
+            "cpuTimeUs": 1730,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:37Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1453
+          },
+          "quantiles": {
+            "cpuTimeP50": 1453,
+            "cpuTimeP99": 1453
+          },
+          "sum": {
+            "cpuTimeUs": 1453,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:40Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2623
+          },
+          "quantiles": {
+            "cpuTimeP50": 2623,
+            "cpuTimeP99": 2623
+          },
+          "sum": {
+            "cpuTimeUs": 2623,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:40:01Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 917
+          },
+          "quantiles": {
+            "cpuTimeP50": 917,
+            "cpuTimeP99": 917
+          },
+          "sum": {
+            "cpuTimeUs": 917,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:16Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 944
+          },
+          "quantiles": {
+            "cpuTimeP50": 944,
+            "cpuTimeP99": 944
+          },
+          "sum": {
+            "cpuTimeUs": 944,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:47Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1759
+          },
+          "quantiles": {
+            "cpuTimeP50": 1759,
+            "cpuTimeP99": 1759
+          },
+          "sum": {
+            "cpuTimeUs": 1759,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:05Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2763
+          },
+          "quantiles": {
+            "cpuTimeP50": 2763,
+            "cpuTimeP99": 2763
+          },
+          "sum": {
+            "cpuTimeUs": 2763,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:58Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 773
+          },
+          "quantiles": {
+            "cpuTimeP50": 773,
+            "cpuTimeP99": 773
+          },
+          "sum": {
+            "cpuTimeUs": 773,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:01Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1121
+          },
+          "quantiles": {
+            "cpuTimeP50": 1121,
+            "cpuTimeP99": 1121
+          },
+          "sum": {
+            "cpuTimeUs": 1121,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:19Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1297
+          },
+          "quantiles": {
+            "cpuTimeP50": 1297,
+            "cpuTimeP99": 1297
+          },
+          "sum": {
+            "cpuTimeUs": 1297,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:26Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 3988
+          },
+          "quantiles": {
+            "cpuTimeP50": 3988,
+            "cpuTimeP99": 3988
+          },
+          "sum": {
+            "cpuTimeUs": 3988,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:40Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1464
+          },
+          "quantiles": {
+            "cpuTimeP50": 1464,
+            "cpuTimeP99": 1464
+          },
+          "sum": {
+            "cpuTimeUs": 1464,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:54Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1224
+          },
+          "quantiles": {
+            "cpuTimeP50": 1224,
+            "cpuTimeP99": 1224
+          },
+          "sum": {
+            "cpuTimeUs": 1224,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:29Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2472
+          },
+          "quantiles": {
+            "cpuTimeP50": 2472,
+            "cpuTimeP99": 2472
+          },
+          "sum": {
+            "cpuTimeUs": 2472,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:38:04Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1085
+          },
+          "quantiles": {
+            "cpuTimeP50": 1085,
+            "cpuTimeP99": 1085
+          },
+          "sum": {
+            "cpuTimeUs": 1085,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:08Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 829
+          },
+          "quantiles": {
+            "cpuTimeP50": 829,
+            "cpuTimeP99": 829
+          },
+          "sum": {
+            "cpuTimeUs": 829,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:08Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1552
+          },
+          "quantiles": {
+            "cpuTimeP50": 1552,
+            "cpuTimeP99": 1552
+          },
+          "sum": {
+            "cpuTimeUs": 1552,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:39:50Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1396
+          },
+          "quantiles": {
+            "cpuTimeP50": 1396,
+            "cpuTimeP99": 1396
+          },
+          "sum": {
+            "cpuTimeUs": 1396,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:22Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1485
+          },
+          "quantiles": {
+            "cpuTimeP50": 1485,
+            "cpuTimeP99": 1485
+          },
+          "sum": {
+            "cpuTimeUs": 1485,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:19Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2446
+          },
+          "quantiles": {
+            "cpuTimeP50": 2446,
+            "cpuTimeP99": 2446
+          },
+          "sum": {
+            "cpuTimeUs": 2446,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:43Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 966
+          },
+          "quantiles": {
+            "cpuTimeP50": 966,
+            "cpuTimeP99": 966
+          },
+          "sum": {
+            "cpuTimeUs": 966,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:33Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1879
+          },
+          "quantiles": {
+            "cpuTimeP50": 1879,
+            "cpuTimeP99": 1879
+          },
+          "sum": {
+            "cpuTimeUs": 1879,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:37:11Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 2932
+          },
+          "quantiles": {
+            "cpuTimeP50": 2932,
+            "cpuTimeP99": 2932
+          },
+          "sum": {
+            "cpuTimeUs": 2932,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "datetime": "2026-11-26T11:36:50Z",
+            "scriptName": "gaintrace-cpu-probe-gate",
+            "status": "success"
+          },
+          "max": {
+            "cpuTime": 1657
+          },
+          "quantiles": {
+            "cpuTimeP50": 1657,
+            "cpuTimeP99": 1657
+          },
+          "sum": {
+            "cpuTimeUs": 1657,
+            "errors": 0,
+            "requests": 1,
+            "subrequests": 0
+          }
+        }
+      ],
+      "observation": {
+        "status": "no-peak-observed",
+        "thresholdMs": 10,
+        "maxCpuMs": 3.988,
+        "observedRequests": 24,
+        "observedErrors": 0,
+        "observedSubrequests": 0,
+        "countsMatched": true,
+        "coldStartsProven": false,
+        "universalFreeHeadroomProven": false
+      }
+    }
+  ],
+  "complete": true,
+  "units": "Official GraphQL CPU microseconds, not wall time or SQL duration",
+  "allInvocationsIndividuallyProven": false,
+  "coldStartsProven": false,
+  "universalFreeHeadroomProven": false
+}

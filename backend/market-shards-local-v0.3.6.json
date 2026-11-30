@@ -1,0 +1,1984 @@
+{
+  "version": "backend v0.3.6 local shard prototype",
+  "measuredAt": "2026-11-26T08:34:10.833Z",
+  "runtime": {
+    "name": "Node.js and local SQLite",
+    "node": "v25.9.0",
+    "architecture": "arm64"
+  },
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "productionAlgorithmChanged": false,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "sourceHashes": {
+    "gate": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "validation": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af",
+    "preparedGate": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8"
+  },
+  "limitations": "Proof of a durable seam only, not a production migration. Mock staging uploads the full fixture outside measured step calls and is not yet bounded ingestion. Metadata limited to 24KB, each stored input to 12KB, lists to 50; step reads metadata and at most one instrument. Final aggregation is SQL over all up-to-50 results, not constant database work; local statement/changed-row counts exclude index charges and are not D1 billing. Node process CPU includes instrumentation and SQLite, not Cloudflare CPU. One Node process keeps module caches across six runs; no cold-isolate or cloud peak-fix claim. Version labels model ledger/approval/evidence epochs but actual invalidation producers and authentication are not integrated. New diagnostic tables only; no gt_* tables or live accounts.",
+  "runs": [
+    {
+      "instruments": 5,
+      "steps": 12,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 11,
+        "changedRows": 11
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 45,
+        "writes": 33,
+        "changedRows": 33
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.122,
+            "median": 0.187,
+            "p95": 0.836,
+            "max": 0.836
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 6,
+            "min": 0.069,
+            "median": 0.2005,
+            "p95": 0.454,
+            "max": 0.454
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.259,
+            "median": 0.259,
+            "p95": 0.259,
+            "max": 0.259
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.8793340000000001,
+          "cpuMs": 0.836
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.21170800000000156,
+          "cpuMs": 0.201
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.19116699999999298,
+          "cpuMs": 0.187
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.19537499999999852,
+          "cpuMs": 0.186
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.0822080000000085,
+          "cpuMs": 0.122
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.47091599999998834,
+          "cpuMs": 0.454
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.18179100000000403,
+          "cpuMs": 0.173
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.17300000000000182,
+          "cpuMs": 0.228
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.14837500000000148,
+          "cpuMs": 0.146
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1343339999999955,
+          "cpuMs": 0.274
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.06995899999999722,
+          "cpuMs": 0.069
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.26454200000000583,
+          "cpuMs": 0.259
+        }
+      ]
+    },
+    {
+      "instruments": 50,
+      "steps": 57,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 56,
+        "changedRows": 56
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 270,
+        "writes": 168,
+        "changedRows": 168
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.066,
+            "median": 0.089,
+            "p95": 0.126,
+            "max": 0.126
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 51,
+            "min": 0.051,
+            "median": 0.099,
+            "p95": 0.217,
+            "max": 1.195
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.378,
+            "median": 0.378,
+            "p95": 0.378,
+            "max": 0.378
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.13145799999999497,
+          "cpuMs": 0.126
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.11329200000000128,
+          "cpuMs": 0.109
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.08729200000000503,
+          "cpuMs": 0.086
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.09241699999999753,
+          "cpuMs": 0.089
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.06775000000000375,
+          "cpuMs": 0.066
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.15399999999999636,
+          "cpuMs": 0.163
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.15466700000000344,
+          "cpuMs": 0.217
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1109170000000006,
+          "cpuMs": 0.11
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.4844590000000011,
+          "cpuMs": 0.348
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.26924999999999955,
+          "cpuMs": 0.209
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.19341599999999914,
+          "cpuMs": 0.164
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11583400000000665,
+          "cpuMs": 0.114
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09820799999999963,
+          "cpuMs": 0.098
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13383300000000986,
+          "cpuMs": 0.13
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11041699999999821,
+          "cpuMs": 0.108
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0993750000000091,
+          "cpuMs": 0.098
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09062500000000284,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09241699999999753,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09516600000000608,
+          "cpuMs": 0.094
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10933300000000656,
+          "cpuMs": 0.128
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08799999999999386,
+          "cpuMs": 0.092
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08891700000000924,
+          "cpuMs": 0.087
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10316600000000165,
+          "cpuMs": 0.1
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10829099999999414,
+          "cpuMs": 0.103
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1439590000000095,
+          "cpuMs": 0.163
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09649999999999181,
+          "cpuMs": 0.093
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0879589999999979,
+          "cpuMs": 0.088
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09900000000000375,
+          "cpuMs": 0.095
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10054200000000435,
+          "cpuMs": 0.099
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.8452919999999864,
+          "cpuMs": 1.195
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.22149999999999181,
+          "cpuMs": 0.168
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13241700000000378,
+          "cpuMs": 0.116
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1282499999999942,
+          "cpuMs": 0.101
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08258299999999963,
+          "cpuMs": 0.081
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0815419999999989,
+          "cpuMs": 0.08
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10687500000000227,
+          "cpuMs": 0.104
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10066600000000392,
+          "cpuMs": 0.098
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09779199999999832,
+          "cpuMs": 0.094
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.12408299999999883,
+          "cpuMs": 0.109
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10258400000000734,
+          "cpuMs": 0.097
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10116700000000378,
+          "cpuMs": 0.093
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11354200000000958,
+          "cpuMs": 0.099
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10833300000000179,
+          "cpuMs": 0.175
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.17758399999999597,
+          "cpuMs": 0.194
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.12258300000000588,
+          "cpuMs": 0.103
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.20083300000000293,
+          "cpuMs": 0.128
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0908330000000035,
+          "cpuMs": 0.091
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13891699999999219,
+          "cpuMs": 0.107
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1006670000000014,
+          "cpuMs": 0.095
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09041600000000471,
+          "cpuMs": 0.088
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09291699999999992,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08829099999999812,
+          "cpuMs": 0.086
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08716700000000799,
+          "cpuMs": 0.086
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07900000000000773,
+          "cpuMs": 0.078
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0991250000000008,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.05216699999999719,
+          "cpuMs": 0.051
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.37999999999999545,
+          "cpuMs": 0.378
+        }
+      ]
+    },
+    {
+      "instruments": 50,
+      "steps": 57,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 56,
+        "changedRows": 56
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 270,
+        "writes": 168,
+        "changedRows": 168
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.066,
+            "median": 0.079,
+            "p95": 0.112,
+            "max": 0.112
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 51,
+            "min": 0.044,
+            "median": 0.096,
+            "p95": 0.242,
+            "max": 0.499
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.397,
+            "median": 0.397,
+            "p95": 0.397,
+            "max": 0.397
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.11616700000000435,
+          "cpuMs": 0.112
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.08304200000000606,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.0691670000000073,
+          "cpuMs": 0.068
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.08516699999999844,
+          "cpuMs": 0.081
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.07174999999999443,
+          "cpuMs": 0.066
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11462500000000375,
+          "cpuMs": 0.111
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11112500000000125,
+          "cpuMs": 0.105
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09449999999999648,
+          "cpuMs": 0.094
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09012500000000045,
+          "cpuMs": 0.091
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08283299999999372,
+          "cpuMs": 0.095
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09074999999999989,
+          "cpuMs": 0.187
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07945800000000247,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09970800000000679,
+          "cpuMs": 0.103
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09783400000000597,
+          "cpuMs": 0.315
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09816700000000367,
+          "cpuMs": 0.101
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0902499999999975,
+          "cpuMs": 0.091
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08608300000000213,
+          "cpuMs": 0.142
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08950000000000102,
+          "cpuMs": 0.224
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08145799999999781,
+          "cpuMs": 0.08
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07995900000000233,
+          "cpuMs": 0.08
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.15887500000000898,
+          "cpuMs": 0.115
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.21825000000001182,
+          "cpuMs": 0.137
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.18675000000000352,
+          "cpuMs": 0.133
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1011660000000063,
+          "cpuMs": 0.096
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11512500000000614,
+          "cpuMs": 0.1
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.22862499999999386,
+          "cpuMs": 0.136
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10150000000000148,
+          "cpuMs": 0.095
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.18979199999999707,
+          "cpuMs": 0.136
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.20279100000000483,
+          "cpuMs": 0.145
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08804100000000403,
+          "cpuMs": 0.087
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09108399999999506,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08387500000000614,
+          "cpuMs": 0.083
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.4832499999999982,
+          "cpuMs": 0.499
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09887500000000671,
+          "cpuMs": 0.094
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10220800000000452,
+          "cpuMs": 0.101
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08954199999999446,
+          "cpuMs": 0.087
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0817079999999919,
+          "cpuMs": 0.082
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0798329999999936,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07824999999999704,
+          "cpuMs": 0.077
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07641699999999219,
+          "cpuMs": 0.075
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1332089999999937,
+          "cpuMs": 0.116
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.12641600000000608,
+          "cpuMs": 0.231
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0953750000000042,
+          "cpuMs": 0.242
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08699999999998909,
+          "cpuMs": 0.084
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0872500000000116,
+          "cpuMs": 0.086
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08441700000000196,
+          "cpuMs": 0.082
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08329100000000267,
+          "cpuMs": 0.082
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10224999999999795,
+          "cpuMs": 0.096
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08825000000000216,
+          "cpuMs": 0.087
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.2216669999999965,
+          "cpuMs": 0.128
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.14704100000000153,
+          "cpuMs": 0.113
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07854200000001299,
+          "cpuMs": 0.077
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.338791999999998,
+          "cpuMs": 0.134
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.12920900000000302,
+          "cpuMs": 0.101
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07933300000000543,
+          "cpuMs": 0.077
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.04508400000000279,
+          "cpuMs": 0.044
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.40491699999999753,
+          "cpuMs": 0.397
+        }
+      ]
+    },
+    {
+      "instruments": 5,
+      "steps": 12,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 11,
+        "changedRows": 11
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 45,
+        "writes": 33,
+        "changedRows": 33
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.045,
+            "median": 0.076,
+            "p95": 0.099,
+            "max": 0.099
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 6,
+            "min": 0.053,
+            "median": 0.077,
+            "p95": 0.093,
+            "max": 0.093
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.171,
+            "median": 0.171,
+            "p95": 0.171,
+            "max": 0.171
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.10366599999998982,
+          "cpuMs": 0.099
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.08529199999999548,
+          "cpuMs": 0.084
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.07641599999999471,
+          "cpuMs": 0.076
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.06645799999999724,
+          "cpuMs": 0.066
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.04600000000000648,
+          "cpuMs": 0.045
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0927910000000054,
+          "cpuMs": 0.093
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0904159999999905,
+          "cpuMs": 0.089
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07904100000000369,
+          "cpuMs": 0.078
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07591600000000653,
+          "cpuMs": 0.076
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07733299999999588,
+          "cpuMs": 0.076
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.05724999999999625,
+          "cpuMs": 0.053
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.17108399999999335,
+          "cpuMs": 0.171
+        }
+      ]
+    },
+    {
+      "instruments": 5,
+      "steps": 12,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 11,
+        "changedRows": 11
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 45,
+        "writes": 33,
+        "changedRows": 33
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.05,
+            "median": 0.075,
+            "p95": 0.088,
+            "max": 0.088
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 6,
+            "min": 0.042,
+            "median": 0.08299999999999999,
+            "p95": 0.097,
+            "max": 0.097
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.186,
+            "median": 0.186,
+            "p95": 0.186,
+            "max": 0.186
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.0918750000000017,
+          "cpuMs": 0.088
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.07720899999999631,
+          "cpuMs": 0.075
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.07254100000000108,
+          "cpuMs": 0.072
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.0793340000000029,
+          "cpuMs": 0.077
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.05283300000000679,
+          "cpuMs": 0.05
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10250000000000625,
+          "cpuMs": 0.097
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09166600000000358,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07683400000000518,
+          "cpuMs": 0.076
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07504200000001049,
+          "cpuMs": 0.074
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09533400000000825,
+          "cpuMs": 0.092
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.04316699999999685,
+          "cpuMs": 0.042
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.19091600000000142,
+          "cpuMs": 0.186
+        }
+      ]
+    },
+    {
+      "instruments": 50,
+      "steps": 57,
+      "maxCloseConversionsPerStep": 1,
+      "maxInstrumentsPerStep": 1,
+      "resultMatchesOriginal": true,
+      "stagingMetrics": {
+        "reads": 0,
+        "writes": 56,
+        "changedRows": 56
+      },
+      "totalMetricsIncludingVisibilityChecks": {
+        "reads": 270,
+        "writes": 168,
+        "changedRows": 168
+      },
+      "phases": [
+        {
+          "phase": "closes",
+          "cpuMs": {
+            "count": 5,
+            "min": 0.055,
+            "median": 0.065,
+            "p95": 0.198,
+            "max": 0.198
+          }
+        },
+        {
+          "phase": "instruments",
+          "cpuMs": {
+            "count": 51,
+            "min": 0.079,
+            "median": 0.097,
+            "p95": 0.46,
+            "max": 0.488
+          }
+        },
+        {
+          "phase": "finalize",
+          "cpuMs": {
+            "count": 1,
+            "min": 0.766,
+            "median": 0.766,
+            "p95": 0.766,
+            "max": 0.766
+          }
+        }
+      ],
+      "samples": [
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.10275000000000034,
+          "cpuMs": 0.198
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.07545900000000927,
+          "cpuMs": 0.091
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.06616700000000719,
+          "cpuMs": 0.065
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 1,
+          "closeConversions": 1,
+          "wallMs": 0.06479199999999707,
+          "cpuMs": 0.065
+        },
+        {
+          "status": "progress",
+          "phase": "closes",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.05854200000000276,
+          "cpuMs": 0.055
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.2663340000000005,
+          "cpuMs": 0.2
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1825410000000005,
+          "cpuMs": 0.147
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.21987500000000182,
+          "cpuMs": 0.16
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.14291699999999707,
+          "cpuMs": 0.125
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09262499999999818,
+          "cpuMs": 0.091
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.33783400000000086,
+          "cpuMs": 0.46
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.2892079999999879,
+          "cpuMs": 0.485
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.26616700000001003,
+          "cpuMs": 0.182
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10837499999999523,
+          "cpuMs": 0.105
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09054199999999923,
+          "cpuMs": 0.088
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09941700000000253,
+          "cpuMs": 0.095
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1148330000000044,
+          "cpuMs": 0.104
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08679199999998843,
+          "cpuMs": 0.087
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1430830000000043,
+          "cpuMs": 0.227
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09608399999999051,
+          "cpuMs": 0.103
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10037499999999966,
+          "cpuMs": 0.09
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.308125000000004,
+          "cpuMs": 0.488
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13145800000000918,
+          "cpuMs": 0.115
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09866599999999437,
+          "cpuMs": 0.094
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.085125000000005,
+          "cpuMs": 0.083
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07841700000000174,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0798329999999936,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0802500000000066,
+          "cpuMs": 0.08
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11400000000000432,
+          "cpuMs": 0.098
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09466700000000117,
+          "cpuMs": 0.089
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11608300000000327,
+          "cpuMs": 0.103
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.18441699999999628,
+          "cpuMs": 0.136
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08574999999999022,
+          "cpuMs": 0.084
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11258300000000077,
+          "cpuMs": 0.093
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.07987500000000125,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08779200000000742,
+          "cpuMs": 0.085
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1681250000000034,
+          "cpuMs": 0.155
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09783299999999429,
+          "cpuMs": 0.099
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.1061250000000058,
+          "cpuMs": 0.097
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0941660000000013,
+          "cpuMs": 0.089
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.10483299999999929,
+          "cpuMs": 0.098
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08920900000001097,
+          "cpuMs": 0.089
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13254100000000335,
+          "cpuMs": 0.105
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08279100000000028,
+          "cpuMs": 0.082
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.15749999999999886,
+          "cpuMs": 0.115
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.16537499999999739,
+          "cpuMs": 0.127
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09895800000001032,
+          "cpuMs": 0.092
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.13741699999999923,
+          "cpuMs": 0.102
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08020799999999895,
+          "cpuMs": 0.079
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.11337500000000489,
+          "cpuMs": 0.096
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09858300000000497,
+          "cpuMs": 0.092
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.0934999999999917,
+          "cpuMs": 0.085
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.2049999999999983,
+          "cpuMs": 0.118
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.08791700000000446,
+          "cpuMs": 0.085
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 1,
+          "closeConversions": 0,
+          "wallMs": 0.09412499999999113,
+          "cpuMs": 0.088
+        },
+        {
+          "status": "progress",
+          "phase": "instruments",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.08258400000001132,
+          "cpuMs": 0.137
+        },
+        {
+          "status": "finished",
+          "phase": "finalize",
+          "processed": 0,
+          "closeConversions": 0,
+          "wallMs": 0.5163750000000107,
+          "cpuMs": 0.766
+        }
+      ]
+    }
+  ]
+}

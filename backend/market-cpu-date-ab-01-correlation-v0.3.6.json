@@ -1,0 +1,567 @@
+{
+  "version": "backend v0.3.6 candidate",
+  "runId": "cpu-date-ab-01",
+  "source": "Offline correlation of sanitized visible Workers Logs, known client stages and official single-request CPU buckets",
+  "limitations": "Whole-request CPU with shared status authorization and identical response schema. Both fixtures prebuilt at module scope; original and date-only gates share the unchanged IANA formatter module. Six samples per condition, interleaved forward/reverse order; same isolate or cold start not proven. No production replacement, source or ledger. Small observed distributions and paired differences are not causal estimates, long-run headroom or billing verification.",
+  "expectedClientCalls": 26,
+  "displayedCalls": 26,
+  "sequenceComplete": true,
+  "displayedCpuComplete": true,
+  "bucketCorrelationComplete": true,
+  "maxDisplayedCpuMs": 12,
+  "maxCorrelatedBucketCpuMs": 12.217,
+  "maxAggregateCpuMs": 12.217,
+  "status": "peak-reproduced",
+  "missingBucketCorrelations": [],
+  "coldStartsProven": false,
+  "universalFreeHeadroomProven": false,
+  "calls": [
+    {
+      "loggedAt": "2026-11-26T07:43:13.582Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 1,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 91,
+      "correlatedBucketMaximumCpuMs": 2.631,
+      "correlatedBucketTime": "2026-11-26T07:43:13Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:16.905Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 8,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 2,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 64,
+      "correlatedBucketMaximumCpuMs": 8.918,
+      "correlatedBucketTime": "2026-11-26T07:43:16Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:20.263Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 3,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 91,
+      "correlatedBucketMaximumCpuMs": 2.303,
+      "correlatedBucketTime": "2026-11-26T07:43:20Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:23.562Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 5,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 4,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 80,
+      "correlatedBucketMaximumCpuMs": 5.448,
+      "correlatedBucketTime": "2026-11-26T07:43:23Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:26.974Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 10,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 5,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 79,
+      "correlatedBucketMaximumCpuMs": 10.481,
+      "correlatedBucketTime": "2026-11-26T07:43:26Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:30.592Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 4,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 6,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 93,
+      "correlatedBucketMaximumCpuMs": 4.028,
+      "correlatedBucketTime": "2026-11-26T07:43:30Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:33.890Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 3,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 7,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 69,
+      "correlatedBucketMaximumCpuMs": 3.384,
+      "correlatedBucketTime": "2026-11-26T07:43:33Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:37.189Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 3,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 8,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 93,
+      "correlatedBucketMaximumCpuMs": 3.079,
+      "correlatedBucketTime": "2026-11-26T07:43:37Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:40.536Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 4,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 9,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 90,
+      "correlatedBucketMaximumCpuMs": 4.938,
+      "correlatedBucketTime": "2026-11-26T07:43:40Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:43.843Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 10,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 89,
+      "correlatedBucketMaximumCpuMs": 2.217,
+      "correlatedBucketTime": "2026-11-26T07:43:43Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:47.142Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 5,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 11,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 83,
+      "correlatedBucketMaximumCpuMs": 5.862,
+      "correlatedBucketTime": "2026-11-26T07:43:47Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:50.511Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 4,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 12,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 79,
+      "correlatedBucketMaximumCpuMs": 4.34,
+      "correlatedBucketTime": "2026-11-26T07:43:50Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:53.829Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 3,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 13,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 91,
+      "correlatedBucketMaximumCpuMs": 3.055,
+      "correlatedBucketTime": "2026-11-26T07:43:53Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:43:57.099Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 14,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 95,
+      "correlatedBucketMaximumCpuMs": 2.096,
+      "correlatedBucketTime": "2026-11-26T07:43:57Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:00.445Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 8,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 15,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 11,
+      "correlatedBucketMaximumCpuMs": 8.838,
+      "correlatedBucketTime": "2026-11-26T07:44:00Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:03.818Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 16,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 85,
+      "correlatedBucketMaximumCpuMs": 2.879,
+      "correlatedBucketTime": "2026-11-26T07:44:03Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:07.097Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 0,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 17,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 67,
+      "correlatedBucketMaximumCpuMs": 0.684,
+      "correlatedBucketTime": "2026-11-26T07:44:07Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:10.420Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 0,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 18,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 94,
+      "correlatedBucketMaximumCpuMs": 0.946,
+      "correlatedBucketTime": "2026-11-26T07:44:10Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:13.808Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 6,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 19,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 84,
+      "correlatedBucketMaximumCpuMs": 6.689,
+      "correlatedBucketTime": "2026-11-26T07:44:13Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:17.116Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 1,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 20,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 89,
+      "correlatedBucketMaximumCpuMs": 1.8,
+      "correlatedBucketTime": "2026-11-26T07:44:17Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:20.484Z",
+      "requestKind": "dateonly-50",
+      "cpuDisplayMs": 12,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 21,
+      "clientKind": "dateonly-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 61,
+      "correlatedBucketMaximumCpuMs": 12.217,
+      "correlatedBucketTime": "2026-11-26T07:44:20Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:23.823Z",
+      "requestKind": "baseline-50",
+      "cpuDisplayMs": 1,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 22,
+      "clientKind": "baseline-50",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 90,
+      "correlatedBucketMaximumCpuMs": 1.477,
+      "correlatedBucketTime": "2026-11-26T07:44:23Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:27.120Z",
+      "requestKind": "dateonly-5",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 23,
+      "clientKind": "dateonly-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 77,
+      "correlatedBucketMaximumCpuMs": 2.276,
+      "correlatedBucketTime": "2026-11-26T07:44:27Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:30.489Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 2,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 24,
+      "clientKind": "baseline-5",
+      "clientHttpStatus": 200,
+      "clientClockDeltaMs": 91,
+      "correlatedBucketMaximumCpuMs": 2.409,
+      "correlatedBucketTime": "2026-11-26T07:44:30Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:33.818Z",
+      "requestKind": "baseline-5",
+      "cpuDisplayMs": 1,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 25,
+      "clientKind": "unauthorized",
+      "clientHttpStatus": 401,
+      "clientClockDeltaMs": 92,
+      "correlatedBucketMaximumCpuMs": 1.413,
+      "correlatedBucketTime": "2026-11-26T07:44:33Z"
+    },
+    {
+      "loggedAt": "2026-11-26T07:44:37.094Z",
+      "requestKind": "summary",
+      "cpuDisplayMs": 0,
+      "logLevel": "info",
+      "outcome": "ok",
+      "clientSequence": 26,
+      "clientKind": "blocked-source",
+      "clientHttpStatus": 404,
+      "clientClockDeltaMs": 90,
+      "correlatedBucketMaximumCpuMs": 0.394,
+      "correlatedBucketTime": "2026-11-26T07:44:37Z"
+    }
+  ],
+  "comparison": {
+    "groups": [
+      {
+        "kind": "baseline-5",
+        "expectedCalls": 6,
+        "observedCalls": 6,
+        "samplesMs": [
+          2.631,
+          3.079,
+          4.938,
+          2.879,
+          0.684,
+          2.409
+        ],
+        "complete": true,
+        "maxCpuMs": 4.938,
+        "medianCpuMs": 2.755,
+        "status": "no-peak-observed"
+      },
+      {
+        "kind": "dateonly-5",
+        "expectedCalls": 6,
+        "observedCalls": 6,
+        "samplesMs": [
+          8.918,
+          3.384,
+          2.217,
+          8.838,
+          0.946,
+          2.276
+        ],
+        "complete": true,
+        "maxCpuMs": 8.918,
+        "medianCpuMs": 2.83,
+        "status": "no-peak-observed"
+      },
+      {
+        "kind": "baseline-50",
+        "expectedCalls": 6,
+        "observedCalls": 6,
+        "samplesMs": [
+          2.303,
+          4.028,
+          5.862,
+          2.096,
+          6.689,
+          1.477
+        ],
+        "complete": true,
+        "maxCpuMs": 6.689,
+        "medianCpuMs": 3.1654999999999998,
+        "status": "no-peak-observed"
+      },
+      {
+        "kind": "dateonly-50",
+        "expectedCalls": 6,
+        "observedCalls": 6,
+        "samplesMs": [
+          5.448,
+          10.481,
+          4.34,
+          3.055,
+          1.8,
+          12.217
+        ],
+        "complete": true,
+        "maxCpuMs": 12.217,
+        "medianCpuMs": 4.894,
+        "status": "peak-reproduced"
+      }
+    ],
+    "pairs": [
+      {
+        "sequences": [
+          1,
+          2
+        ],
+        "instruments": 5,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 2.631,
+        "candidateCpuMs": 8.918,
+        "candidateMinusBaselineMs": 6.286999999999999
+      },
+      {
+        "sequences": [
+          3,
+          4
+        ],
+        "instruments": 50,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 2.303,
+        "candidateCpuMs": 5.448,
+        "candidateMinusBaselineMs": 3.1450000000000005
+      },
+      {
+        "sequences": [
+          5,
+          6
+        ],
+        "instruments": 50,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 4.028,
+        "candidateCpuMs": 10.481,
+        "candidateMinusBaselineMs": 6.453
+      },
+      {
+        "sequences": [
+          7,
+          8
+        ],
+        "instruments": 5,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 3.079,
+        "candidateCpuMs": 3.384,
+        "candidateMinusBaselineMs": 0.3049999999999997
+      },
+      {
+        "sequences": [
+          9,
+          10
+        ],
+        "instruments": 5,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 4.938,
+        "candidateCpuMs": 2.217,
+        "candidateMinusBaselineMs": -2.7209999999999996
+      },
+      {
+        "sequences": [
+          11,
+          12
+        ],
+        "instruments": 50,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 5.862,
+        "candidateCpuMs": 4.34,
+        "candidateMinusBaselineMs": -1.5220000000000002
+      },
+      {
+        "sequences": [
+          13,
+          14
+        ],
+        "instruments": 50,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 2.096,
+        "candidateCpuMs": 3.055,
+        "candidateMinusBaselineMs": 0.9590000000000001
+      },
+      {
+        "sequences": [
+          15,
+          16
+        ],
+        "instruments": 5,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 2.879,
+        "candidateCpuMs": 8.838,
+        "candidateMinusBaselineMs": 5.959
+      },
+      {
+        "sequences": [
+          17,
+          18
+        ],
+        "instruments": 5,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 0.684,
+        "candidateCpuMs": 0.946,
+        "candidateMinusBaselineMs": 0.2619999999999999
+      },
+      {
+        "sequences": [
+          19,
+          20
+        ],
+        "instruments": 50,
+        "firstVariant": "baseline",
+        "baselineCpuMs": 6.689,
+        "candidateCpuMs": 1.8,
+        "candidateMinusBaselineMs": -4.889
+      },
+      {
+        "sequences": [
+          21,
+          22
+        ],
+        "instruments": 50,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 1.477,
+        "candidateCpuMs": 12.217,
+        "candidateMinusBaselineMs": 10.74
+      },
+      {
+        "sequences": [
+          23,
+          24
+        ],
+        "instruments": 5,
+        "firstVariant": "dateonly",
+        "baselineCpuMs": 2.409,
+        "candidateCpuMs": 2.276,
+        "candidateMinusBaselineMs": -0.133
+      }
+    ],
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false,
+    "rootCauseProven": false
+  }
+}

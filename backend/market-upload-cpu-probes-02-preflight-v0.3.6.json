@@ -1,0 +1,9 @@
+{
+  "version": "backend v0.3.6 isolated CPU probes",
+  "checkedAt": "2026-11-26T11:30:18.305Z",
+  "freshIsolation": true,
+  "originalWorkerPresent": true,
+  "originalCronCount": 0,
+  "syntheticOnly": true,
+  "paymentOrPlanChange": false
+}

@@ -1,6 +1,7 @@
 import {phaseKinds} from './market-cpu-phases.mjs';
-const requestKinds = [...phaseKinds, 'summary', 'history', 'fx', 'today-readiness'];
-const targetKind = (stage, checks) => stage.kind === 'unauthorized' && checks.runId === 'cpu-phases-01' ? 'evidence-5' : ['unauthorized', 'source-secret-missing', 'blocked-source'].includes(stage.kind) ? 'summary' : stage.kind;
+import {dateAbKinds} from './market-date-ab.mjs';
+const requestKinds = [...phaseKinds, ...dateAbKinds, 'summary', 'history', 'fx', 'today-readiness'];
+const targetKind = (stage, checks) => stage.kind === 'unauthorized' && checks.runId === 'cpu-date-ab-01' ? 'baseline-5' : stage.kind === 'unauthorized' && checks.runId === 'cpu-phases-01' ? 'evidence-5' : ['unauthorized', 'source-secret-missing', 'blocked-source'].includes(stage.kind) ? 'summary' : stage.kind;
 
 export function analyzeHistoricalWindow(rows, checks, cpu) {
   if (!Array.isArray(rows) || !Array.isArray(checks?.stages) || !checks.stages.length || !Array.isArray(cpu?.buckets)) throw Error('Invalid historical evidence');

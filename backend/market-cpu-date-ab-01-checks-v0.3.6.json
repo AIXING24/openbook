@@ -1,0 +1,421 @@
+{
+  "version": "backend v0.3.6 candidate",
+  "runId": "cpu-date-ab-01",
+  "startedAt": "2026-11-26T07:43:13.209Z",
+  "synthetic": true,
+  "sourceSecretStoredInCloudflare": false,
+  "firstRequestColdStartProven": false,
+  "mobileBrowserAccessProven": false,
+  "intervalMs": 3000,
+  "productionWrites": false,
+  "stages": [
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:43:13.210Z",
+      "completedAt": "2026-11-26T07:43:13.491Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:43:16.494Z",
+      "completedAt": "2026-11-26T07:43:16.841Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:43:19.843Z",
+      "completedAt": "2026-11-26T07:43:20.172Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:43:23.174Z",
+      "completedAt": "2026-11-26T07:43:23.482Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:43:26.484Z",
+      "completedAt": "2026-11-26T07:43:26.895Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:43:29.898Z",
+      "completedAt": "2026-11-26T07:43:30.499Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:43:33.500Z",
+      "completedAt": "2026-11-26T07:43:33.821Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:43:36.823Z",
+      "completedAt": "2026-11-26T07:43:37.096Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:43:40.098Z",
+      "completedAt": "2026-11-26T07:43:40.446Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:43:43.448Z",
+      "completedAt": "2026-11-26T07:43:43.754Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:43:46.757Z",
+      "completedAt": "2026-11-26T07:43:47.059Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:43:50.062Z",
+      "completedAt": "2026-11-26T07:43:50.432Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:43:53.434Z",
+      "completedAt": "2026-11-26T07:43:53.738Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:43:56.741Z",
+      "completedAt": "2026-11-26T07:43:57.004Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:44:00.006Z",
+      "completedAt": "2026-11-26T07:44:00.434Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:44:03.436Z",
+      "completedAt": "2026-11-26T07:44:03.733Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:44:06.735Z",
+      "completedAt": "2026-11-26T07:44:07.030Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:44:10.032Z",
+      "completedAt": "2026-11-26T07:44:10.326Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:44:13.328Z",
+      "completedAt": "2026-11-26T07:44:13.724Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:44:16.726Z",
+      "completedAt": "2026-11-26T07:44:17.027Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-50",
+      "startedAt": "2026-11-26T07:44:20.029Z",
+      "completedAt": "2026-11-26T07:44:20.423Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-50",
+      "startedAt": "2026-11-26T07:44:23.426Z",
+      "completedAt": "2026-11-26T07:44:23.733Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-50",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 50,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "dateonly-5",
+      "startedAt": "2026-11-26T07:44:26.735Z",
+      "completedAt": "2026-11-26T07:44:27.043Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "dateonly-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "baseline-5",
+      "startedAt": "2026-11-26T07:44:30.045Z",
+      "completedAt": "2026-11-26T07:44:30.398Z",
+      "httpStatus": 200,
+      "payload": {
+        "version": "market-date-ab v0.3.6",
+        "kind": "baseline-5",
+        "synthetic": true,
+        "status": "verified-candidate",
+        "instruments": 5,
+        "issues": 0,
+        "realLedgerWrites": false
+      },
+      "passed": true
+    },
+    {
+      "kind": "unauthorized",
+      "startedAt": "2026-11-26T07:44:33.411Z",
+      "completedAt": "2026-11-26T07:44:33.726Z",
+      "httpStatus": 401,
+      "payload": {
+        "error": "Isolated validation authorization required"
+      },
+      "passed": true
+    },
+    {
+      "kind": "blocked-source",
+      "startedAt": "2026-11-26T07:44:36.730Z",
+      "completedAt": "2026-11-26T07:44:37.004Z",
+      "httpStatus": 404,
+      "payload": {
+        "error": "Synthetic date comparison route only"
+      },
+      "passed": true
+    }
+  ],
+  "completedAt": "2026-11-26T07:44:37.005Z",
+  "cpuMeasured": false,
+  "limitations": "Elapsed request time is not CPU; authoritative CPU is captured separately. Fresh deployment is not proof of cold start. Synthetic fixtures only; no real source or production ledger.",
+  "comparisonLimitations": "Whole-request CPU with shared status authorization and identical response schema. Both fixtures prebuilt at module scope; original and date-only gates share the unchanged IANA formatter module. Six samples per condition, interleaved forward/reverse order; same isolate or cold start not proven. No production replacement, source or ledger. Small observed distributions and paired differences are not causal estimates, long-run headroom or billing verification."
+}

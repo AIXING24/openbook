@@ -1,0 +1,11 @@
+{
+  "version": "backend v0.3.6 bounded upload differential",
+  "checkedAt": "2026-11-30T06:53:14.961Z",
+  "syntheticOnly": true,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "totalCases": 584,
+  "comparedThroughUploadAndSql": 441,
+  "rejectedOutsideBounds": 143,
+  "resultAndIssueOrderMatch": true
+}

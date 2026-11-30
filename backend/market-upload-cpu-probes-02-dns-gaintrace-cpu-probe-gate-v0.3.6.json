@@ -1,0 +1,12 @@
+{
+  "version": "backend v0.3.6 isolated CPU probes",
+  "observations": [
+    {
+      "attempt": 1,
+      "checkedAt": "2026-11-26T11:35:58.841Z",
+      "httpStatus": 200,
+      "dnsStatus": 0,
+      "ipv4Present": true
+    }
+  ]
+}

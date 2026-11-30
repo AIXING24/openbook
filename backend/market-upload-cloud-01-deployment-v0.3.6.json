@@ -1,0 +1,22 @@
+{
+  "version": "backend v0.3.6 bounded upload cloud",
+  "name": "gaintrace-upload-validation",
+  "dbName": "gaintrace-upload-validation-db",
+  "deployedAt": "2026-11-26T09:35:42.784Z",
+  "startedAt": "2026-11-26T09:35:20.549Z",
+  "expiresAt": "2026-11-26T10:35:20.549Z",
+  "isolated": true,
+  "syntheticOnly": true,
+  "sourceSecrets": false,
+  "cronCount": 0,
+  "productionChanged": false,
+  "setupD1Meta": {
+    "queries": 9,
+    "rowsRead": 12,
+    "rowsWritten": 23,
+    "complete": true
+  },
+  "entryHash": "8050a47d126a9c7cdbfddbca1d7662fc7b06c2be0caf74fe79a69b51f74e0883",
+  "schemaHash": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+  "firstRequestColdStartProven": false
+}
