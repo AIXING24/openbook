@@ -1,0 +1,51 @@
+backend/README.md
+  s_954afabfda404a::t_b7c2bc6dbcbdd0 13-14
+backend/diagnostics/pair-ab-control.mjs
+  s_954afabfda404a::t_181c04c2848629 1-95
+backend/diagnostics/pair-ab-entry.mjs
+  s_954afabfda404a::t_e1698e4334ee9b 1-43
+backend/diagnostics/pair-ab-plan.mjs
+  s_954afabfda404a::t_888ad13eeabbe6 1-42
+backend/market-pair-ab-preparation-local-v0.3.6.json
+  s_954afabfda404a::t_ef9f988560b5df 1-1055
+backend/scripts/cloud-pair-ab-control.mjs
+  s_954afabfda404a::t_fed5cd2a00e964 1-215
+backend/scripts/rehearse-pair-ab.mjs
+  s_954afabfda404a::t_54faafaf4c98b6 1-70
+backend/scripts/run-pair-ab-checks.mjs
+  s_954afabfda404a::t_82d7787adb715a 1-147
+backend/scripts/with-cloudflare-trust.mjs
+  s_954afabfda404a::t_040ca50b2cca31 44
+backend/tests/cloudflare-trust.test.mjs
+  s_954afabfda404a::t_56131ad61db521 13
+backend/tests/market-pair-ab-control.test.mjs
+  s_954afabfda404a::t_f2b5cb3dfd6a52 1-63
+backend/tests/market-pair-ab-report.test.mjs
+  s_954afabfda404a::t_d7dccf0d813a78 1-23
+backend/tests/market-pair-ab-sqlite.test.mjs
+  s_954afabfda404a::t_b88402da8f3b8d 1-26
+backend/tests/market-pair-ab-workerd.test.mjs
+  s_954afabfda404a::t_63fb88c9e786c9 1-16
+backend/tests/market-pair-ab.test.mjs
+  s_954afabfda404a::t_485458893b0e7f 1-140
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_1936f393d26286 3-4
+docs/backend/pair-ab-preparation-v0.3.6.md
+  s_954afabfda404a::t_f4d98a5931b2d0 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "9e5c4bd4daf71795d79a1b9dfdfc2060c6fb5dcf",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
