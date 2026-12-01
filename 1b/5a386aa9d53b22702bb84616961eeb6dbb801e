@@ -1,0 +1,45 @@
+backend/diagnostics/assembly-pair.mjs
+  s_954afabfda404a::t_fc8ef1d30043b4 1-35
+backend/diagnostics/assembly-return-fixtures.mjs
+  s_954afabfda404a::t_21e75a0010e372 1-20
+backend/diagnostics/upload-candidate-io-runtime.mjs
+  s_954afabfda404a::t_189ea0f9f50e42 5,8,11
+backend/market-assembly-pair-checks-v0.3.6.json
+  s_954afabfda404a::t_0f8f296154b7b3 1-25
+backend/scripts/compare-assembly-pair.mjs
+  s_954afabfda404a::t_17ea0efd23b728 1-40
+backend/scripts/compare-upload-candidates.mjs
+  s_954afabfda404a::t_27e4851b4b903f 11,17,22,38,56
+backend/scripts/profile-upload-io.mjs
+  s_954afabfda404a::t_3a6623547731af 10,31,33-34,42,48,56,78
+backend/tests/market-assembly-pair-report.test.mjs
+  s_954afabfda404a::t_0561b4b49b2944 1-34
+backend/tests/market-assembly-pair-workerd.test.mjs
+  s_954afabfda404a::t_fffb66ba4ce59b 1-62
+backend/tests/market-assembly-pair.test.mjs
+  s_954afabfda404a::t_4985b9796c638e 1-134
+backend/tests/market-upload-candidate-comparison.test.mjs
+  s_954afabfda404a::t_c98fd46992b1bc 48
+backend/tests/market-upload-candidates.test.mjs
+  s_954afabfda404a::t_94ad25c90de21a 18-19,23,107
+docs/backend/assembly-pair-local-v0.3.6.md
+  s_954afabfda404a::t_18c82d0099e21b 1-59
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_5577b5824760b4 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "1b5a386aa9d53b22702bb84616961eeb6dbb801e",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
