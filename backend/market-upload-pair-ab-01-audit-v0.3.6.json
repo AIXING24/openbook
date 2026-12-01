@@ -1,0 +1,41 @@
+{
+  "version": "backend v0.3.6 isolated assembly pair cloud",
+  "checkedAt": "2026-12-01T11:54:47.514Z",
+  "targets": [
+    {
+      "mode": "baseline",
+      "databaseId": "f10b8dd2-fde7-47f5-aded-70c18a760fd7",
+      "counts": {
+        "jobs": 8,
+        "records": 566,
+        "assembled": 175,
+        "closes": 32,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 3096576,
+      "controlApiD1Meta": {
+        "rowsRead": 799,
+        "rowsWritten": 0
+      }
+    },
+    {
+      "mode": "assembly-pair",
+      "databaseId": "ebe3b8f3-6f1f-4ce0-9214-2d9cef68a1a2",
+      "counts": {
+        "jobs": 8,
+        "records": 566,
+        "assembled": 175,
+        "closes": 32,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 3096576,
+      "controlApiD1Meta": {
+        "rowsRead": 799,
+        "rowsWritten": 0
+      }
+    }
+  ],
+  "additionalControlQueriesExcludedFromWorkerCpu": true,
+  "productionTablesAbsent": true,
+  "productionChanged": false
+}

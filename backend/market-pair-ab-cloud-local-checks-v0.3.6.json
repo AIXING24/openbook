@@ -1,0 +1,31 @@
+{
+  "version": "backend v0.3.6 isolated pair cloud summary checks",
+  "checkedAt": "2026-12-01T11:49:50.462Z",
+  "workingDirectory": "repository root",
+  "command": "node --test --test-reporter=tap backend/tests/market-pair-ab.test.mjs backend/tests/market-pair-ab-control.test.mjs backend/tests/market-pair-ab-sqlite.test.mjs backend/tests/market-pair-ab-report.test.mjs backend/tests/cloudflare-trust.test.mjs backend/tests/market-pair-ab-summary.test.mjs",
+  "tests": 25,
+  "pass": 25,
+  "fail": 0,
+  "skipped": 0,
+  "durationMs": 2024.439334,
+  "fullSuiteExecuted": false,
+  "nativeWorkerdRerunInThisTestCommand": false,
+  "cloudCpuMeasuredByTheseTests": false,
+  "cloudRequestsDispatchedByThisTestCommand": 0,
+  "fixtures": "Socket-free SQLite and synthetic CPU/control-plane evidence; not actual cloud acceptance",
+  "initialSummaryFixtureFailures": [
+    "Removed last attempt was baseline, not candidate, due to alternating dispatch order",
+    "Cross-mode duplicate attempt corruption correctly rejected before completion assessment"
+  ],
+  "fixes": "Corrected synthetic fixture assumptions; deployed comparison source and production algorithms unchanged",
+  "sourceHashes": {
+    "diagnostics/pair-ab-summary.mjs": "33b80ccf3102b1da638ca179766dd9df9e589a859f53d4048aab9738f74fd510",
+    "scripts/summarize-pair-ab-cloud.mjs": "c188c6cd908a5c6cf904078fa1322f8b3c66f9667edfbf53c11ac94fb581132e",
+    "tests/market-pair-ab.test.mjs": "fa6d4270afe36a0138ca34f8d94bcf96a880e6dbabd7f594536237f9d909243a",
+    "tests/market-pair-ab-control.test.mjs": "15c061d7da6d161354100bcd4dc61456da198a6a07bdf1c1cf6efccdcaf8cd5e",
+    "tests/market-pair-ab-sqlite.test.mjs": "db90425db29da240526d9d1fab7fbb06dea6d574943d65a932f13a678ef81f40",
+    "tests/market-pair-ab-report.test.mjs": "457cb58cb7b1702617e82d1aa4ba74cba4ff58fe9227a61a2e7f2ad8080a5460",
+    "tests/cloudflare-trust.test.mjs": "cc86669b611b3444deb59dcf24c10d89cc26adca9745b6023f4fe9e36b8953a5",
+    "tests/market-pair-ab-summary.test.mjs": "fa5d993a57d3f1868acbe08a02b363a0b934333d8fa881c1af73aca437e099bd"
+  }
+}

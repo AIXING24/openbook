@@ -1,0 +1,26 @@
+{
+  "version": "backend v0.3.6 isolated assembly pair cloud",
+  "checkedAt": "2026-12-01T11:40:29.916Z",
+  "targets": [
+    {
+      "mode": "baseline",
+      "name": "gaintrace-pair-baseline-01",
+      "dbName": "gaintrace-pair-baseline-db-01"
+    },
+    {
+      "mode": "assembly-pair",
+      "name": "gaintrace-pair-read-01",
+      "dbName": "gaintrace-pair-read-db-01"
+    }
+  ],
+  "freshIsolation": true,
+  "originalWorkerPresent": true,
+  "originalCronCount": 0,
+  "originalSettingsHash": "a901bbb6f79cbf76a8d76e02b2ee8a0a94fd7cf415b741ead9d7083d25f21530",
+  "productionHashes": {
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  },
+  "paymentOrPlanChange": false,
+  "productionChanged": false
+}

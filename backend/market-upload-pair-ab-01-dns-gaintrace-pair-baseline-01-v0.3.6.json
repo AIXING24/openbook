@@ -1,0 +1,20 @@
+{
+  "version": "backend v0.3.6 isolated assembly pair cloud",
+  "observations": [
+    {
+      "resolver": "cloudflare",
+      "attempt": 1,
+      "checkedAt": "2026-12-01T11:41:17.486Z",
+      "transportFailed": true
+    },
+    {
+      "resolver": "google",
+      "attempt": 1,
+      "checkedAt": "2026-12-01T11:41:17.801Z",
+      "httpStatus": 200,
+      "dnsStatus": 0,
+      "ipv4Present": true
+    }
+  ],
+  "verifiedTlsHostnamePreserved": true
+}

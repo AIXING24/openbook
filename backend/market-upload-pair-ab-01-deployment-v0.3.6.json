@@ -1,0 +1,62 @@
+{
+  "version": "backend v0.3.6 isolated assembly pair cloud",
+  "startedAt": "2026-12-01T11:40:29.917Z",
+  "expiresAt": "2026-12-01T12:40:29.917Z",
+  "targets": [
+    {
+      "mode": "baseline",
+      "name": "gaintrace-pair-baseline-01",
+      "dbName": "gaintrace-pair-baseline-db-01",
+      "databaseId": "f10b8dd2-fde7-47f5-aded-70c18a760fd7",
+      "deployedAt": "2026-12-01T11:40:55.334Z",
+      "setupD1Meta": {
+        "queries": 9,
+        "rowsRead": 12,
+        "rowsWritten": 23
+      },
+      "bindingsVerified": true,
+      "cronCount": 0
+    },
+    {
+      "mode": "assembly-pair",
+      "name": "gaintrace-pair-read-01",
+      "dbName": "gaintrace-pair-read-db-01",
+      "databaseId": "ebe3b8f3-6f1f-4ce0-9214-2d9cef68a1a2",
+      "deployedAt": "2026-12-01T11:41:17.257Z",
+      "setupD1Meta": {
+        "queries": 9,
+        "rowsRead": 12,
+        "rowsWritten": 23
+      },
+      "bindingsVerified": true,
+      "cronCount": 0
+    }
+  ],
+  "syntheticOnly": true,
+  "sourceSecrets": false,
+  "productionChanged": false,
+  "entryHash": "47828c1eb2f197c6432dca825c5ee179f95882ed84e206148e95dedd115c0acf",
+  "schemaHash": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+  "complete": true,
+  "sourceHashes": {
+    "diagnostics/pair-ab-entry.mjs": "47828c1eb2f197c6432dca825c5ee179f95882ed84e206148e95dedd115c0acf",
+    "diagnostics/pair-ab-plan.mjs": "cf6ec6709b8266bb0d2abef2d0cc2475059a4d2caa5e2e9422651a3d0b5b555c",
+    "diagnostics/pair-ab-control.mjs": "b4fa84ed9716cf2d42ccf360bea5db12ea0fa0fd3666439cf6f469bc98dc1f47",
+    "diagnostics/upload-cloud.mjs": "aba14746b2c23f40de1324561a1641b8d14a652b25acb0882c6f33f97d281762",
+    "diagnostics/upload-runtime.mjs": "ac18ba75e354cdf73e6480115d11a2449b658530e8b93459191a5300e5a02440",
+    "diagnostics/assembly-pair.mjs": "bc15ddb41d2c38332f7e4658fcf8d0709bd3be6e2e5537817dd5c9f5a6668aad",
+    "diagnostics/assembly-return-fixtures.mjs": "8aee64d8cc0cfb599d19e33a205eb5a9090ad14d96ff0d4dd972d160292ceefc",
+    "diagnostics/upload-io-profile.mjs": "f324cce46589ae444e573a2590e2f4c83bc31d1848646f5eeb4fa8c99ef13b7c",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "diagnostics/prepared-evidence.mjs": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8",
+    "storage.mjs": "1ac19d0f6881170810e513f834cfa67a20eb7382651261c9878603e40c1f0432",
+    "validation.mjs": "5cc42fbebdd125f47f1cc40b8668bed774068c4a883c8aa404f267afb03451a0",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af",
+    "market-cpu-repeat.mjs": "597fedc6520d313c2af438bf524336914c363f48a7cfedd101b712cc011929af",
+    "scripts/profile-upload-io.mjs": "ee79b849509546c59047d818319c650f41ae3ad3dc5f269896b228cc5dfae86d",
+    "scripts/cloud-pair-ab-control.mjs": "ab1b81d6722aecd8afbcb3f42b0d72c068a10b84dfeb8b3f5ddede963c4e4a31",
+    "scripts/run-pair-ab-checks.mjs": "d4a24589d736e6c3e1db75f619736a373a1b52b81c1ba4a2ff415dc8fc99386e"
+  }
+}
