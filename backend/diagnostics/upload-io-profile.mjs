@@ -67,21 +67,27 @@ export function summarizeUploadIo(samples) {
     if (!profile.bytesComplete || profile.calls.length !== profile.sdkCalls || profile.sqlStatements !== profile.calls.reduce((sum, call) => sum + call.statements.length, 0)) throw Error('Incomplete IO evidence');
     const stage = sample.action === 'step' ? profile.phaseAtEntry : sample.action;
     if (!stage || sample.action === 'step' && stage !== sample.returnedPhase) throw Error('Server phase mismatch');
-    const current = {sdkCalls: profile.sdkCalls, sqlStatements: profile.sqlStatements, batchCalls: profile.batchCalls, rowJsonBytes: 0, sdkJsonBytes: 0, maxReadRowJsonBytes: 0, sqlBytes: 0, boundJsonBytes: 0, metadataBytes: 0, headerBytes: 0, resultBytes: 0, payloadBytes: 0};
+    const current = {sdkCalls: profile.sdkCalls, sqlStatements: profile.sqlStatements, batchCalls: profile.batchCalls, rowJsonBytes: 0, sdkJsonBytes: 0, maxReadRowJsonBytes: 0, maxSdkReadRowJsonBytes: 0, maxSdkReadJsonBytes: 0, maxRecordReadRowJsonBytes: 0, maxRecordSdkReadRowJsonBytes: 0, sqlBytes: 0, boundJsonBytes: 0, metadataBytes: 0, headerBytes: 0, resultBytes: 0, payloadBytes: 0};
     for (const call of profile.calls) {
       if (![call.sdkJsonBytes, call.rowJsonBytes].every(value => Number.isSafeInteger(value) && value >= 0)) throw Error('Unknown IO byte size');
       current.rowJsonBytes += call.rowJsonBytes; current.sdkJsonBytes += call.sdkJsonBytes;
+      if (call.statements.every(statement => statement.verb === 'SELECT')) {
+        current.maxSdkReadRowJsonBytes = Math.max(current.maxSdkReadRowJsonBytes, call.rowJsonBytes);
+        current.maxSdkReadJsonBytes = Math.max(current.maxSdkReadJsonBytes, call.sdkJsonBytes);
+        if (call.statements.every(statement => statement.table === 'diag_records')) current.maxRecordSdkReadRowJsonBytes = Math.max(current.maxRecordSdkReadRowJsonBytes, call.rowJsonBytes);
+      }
       for (const statement of call.statements) {
         if (![statement.sqlBytes, statement.boundJsonBytes, statement.rowJsonBytes].every(value => Number.isSafeInteger(value) && value >= 0)) throw Error('Unknown statement byte size');
         current.sqlBytes += statement.sqlBytes; current.boundJsonBytes += statement.boundJsonBytes;
         if (statement.verb === 'SELECT') current.maxReadRowJsonBytes = Math.max(current.maxReadRowJsonBytes, statement.rowJsonBytes);
+        if (statement.verb === 'SELECT' && statement.table === 'diag_records') current.maxRecordReadRowJsonBytes = Math.max(current.maxRecordReadRowJsonBytes, statement.rowJsonBytes);
         for (const name of jsonColumns) current[name + 'Bytes'] += statement.jsonColumnBytes[name];
       }
     }
     if (!groups.has(stage)) groups.set(stage, {stage, requests: 0, totals: Object.fromEntries(Object.keys(current).map(name => [name, 0])), perRequest: Object.fromEntries(Object.keys(current).map(name => [name, {min: Infinity, max: 0}]))});
     const group = groups.get(stage); group.requests++;
     for (const [name, value] of Object.entries(current)) {
-      group.totals[name] = name === 'maxReadRowJsonBytes' ? Math.max(group.totals[name], value) : group.totals[name] + value;
+      group.totals[name] = name.startsWith('max') ? Math.max(group.totals[name], value) : group.totals[name] + value;
       group.perRequest[name].min = Math.min(group.perRequest[name].min, value); group.perRequest[name].max = Math.max(group.perRequest[name].max, value);
     }
   }

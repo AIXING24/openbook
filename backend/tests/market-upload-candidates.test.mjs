@@ -14,10 +14,12 @@ import {gateCases} from '../diagnostics/gate-cases.mjs';
 
 const baseline = process.env.UPLOAD_CANDIDATE_BASELINE === '1';
 const candidates = baseline ? null : await import('../diagnostics/upload-io-candidates.mjs');
+const batchCandidate = baseline ? null : await import('../diagnostics/assembly-batch.mjs');
+const independentModes = ['assembly-read', 'assembly-batch', 'state-projection'];
 const schema = readFileSync(new URL('../diagnostics/shard-schema.sql', import.meta.url), 'utf8');
 const owner = 'fixture-alice', clock = 1000000;
 function database(mode, raw) {return mode === 'state-projection' && candidates ? candidates.projectUploadStateDatabase(raw) : raw;}
-function step(db, id, mode, options = {}) {return diagnosticEvidenceStep(db, owner, id, clock, {...options, ...(mode === 'assembly-read' && candidates ? {assemble: candidates.assembleCombinedUpload} : {})});}
+function step(db, id, mode, options = {}) {return diagnosticEvidenceStep(db, owner, id, clock, {...options, ...(mode === 'assembly-read' && candidates ? {assemble: candidates.assembleCombinedUpload} : {}), ...(mode === 'assembly-batch' && batchCandidate ? {assemble: batchCandidate.assembleBatchedUpload} : {})});}
 async function stage(db, input, key = 'fixture') {
   const packed = await upload.packDiagnosticUpload(input);
   const {id} = await upload.beginDiagnosticUpload(db, owner, key, packed.header, 'version', clock);
@@ -66,13 +68,13 @@ async function evaluate(input, mode) {
   } finally {raw.close();}
 }
 
-test('both independent candidates preserve every bounded fixed and seeded gate case and exact assembly', async () => {
+test('independent candidates preserve every bounded fixed and seeded gate case and exact assembly', async () => {
   let compared = 0, rejected = 0;
   for (const entry of gateCases()) {
     try {await upload.packDiagnosticUpload(entry.input);} catch {rejected++; continue;}
     const reference = await evaluate(entry.input, 'baseline');
     assert.deepEqual(reference.result, assessValuationEvidence(entry.input), entry.name);
-    for (const mode of ['assembly-read', 'state-projection']) assert.deepEqual(await evaluate(entry.input, mode), reference, mode + ': ' + entry.name);
+    for (const mode of independentModes) assert.deepEqual(await evaluate(entry.input, mode), reference, mode + ': ' + entry.name);
     compared++;
   }
   assert.ok(compared >= 400);
@@ -96,12 +98,12 @@ test('specific precedence, generic fallback, null keys and first-two duplicate o
   for (const mutate of mutations) {
     const input = mockMarketEvidence(5); mutate(input);
     const reference = await evaluate(input, 'baseline');
-    for (const mode of ['assembly-read', 'state-projection']) assert.deepEqual(await evaluate(input, mode), reference);
+    for (const mode of independentModes) assert.deepEqual(await evaluate(input, mode), reference);
   }
 });
 
 test('combined reader does not parse unselected generic or third duplicate payloads', async () => {
-  for (const mode of ['baseline', 'assembly-read']) {
+  for (const mode of ['baseline', 'assembly-read', 'assembly-batch']) {
     const raw = localDiagnosticDatabase(); raw.exec(schema);
     try {
       const input = mockMarketEvidence(5);
@@ -116,7 +118,7 @@ test('combined reader does not parse unselected generic or third duplicate paylo
   }
 });
 
-for (const mode of ['assembly-read', 'state-projection']) {
+for (const mode of independentModes) {
   test(mode + ' preserves atomic assembly rollback, cursor race and revision invalidation', async () => {
     const raw = localDiagnosticDatabase(); raw.exec(schema);
     try {
@@ -182,8 +184,8 @@ for (const mode of ['assembly-read', 'state-projection']) {
   });
 }
 
-test('both candidates retain missing assembly and UTF8 size guards before committing', async () => {
-  for (const mode of ['baseline', 'assembly-read', 'state-projection']) {
+test('independent candidates retain missing assembly and UTF8 size guards before committing', async () => {
+  for (const mode of ['baseline', ...independentModes]) {
     const raw = localDiagnosticDatabase(); raw.exec(schema);
     try {
       const db = database(mode, raw), {id} = await stage(db, mockMarketEvidence(5));

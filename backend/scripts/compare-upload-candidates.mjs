@@ -8,7 +8,7 @@ export function compareCandidateIo(baseline, candidate) {
   assert.ok(baseline.complete && candidate.complete && baseline.runtimeDisposed && candidate.runtimeDisposed);
   assert.ok(baseline.productionTablesAbsent && candidate.productionTablesAbsent);
   assert.equal(baseline.candidate, 'baseline');
-  assert.ok(['assembly-read', 'state-projection'].includes(candidate.candidate));
+  assert.ok(['assembly-read', 'assembly-batch', 'state-projection'].includes(candidate.candidate));
   assert.deepEqual(candidate.sourceHashes, baseline.sourceHashes);
   assert.equal(baseline.samples.length, candidate.samples.length);
   assert.equal(baseline.runs.length, candidate.runs.length);
@@ -24,7 +24,7 @@ export function compareCandidateIo(baseline, candidate) {
     assert.equal(current.database.rowsWritten, previous.database.rowsWritten);
     const stage = current.action === 'step' ? current.profile.phaseAtEntry : current.action;
     assert.equal(current.profile.phaseAtEntry, previous.profile.phaseAtEntry);
-    const changedStage = candidate.candidate === 'assembly-read' ? stage === 'assemble' : ['append', 'seal', 'state'].includes(stage);
+    const changedStage = candidate.candidate.startsWith('assembly-') ? stage === 'assemble' : ['append', 'seal', 'state'].includes(stage);
     if (!changedStage) {
       assert.equal(current.profile.sdkCalls, previous.profile.sdkCalls);
       assert.equal(current.profile.sqlStatements, previous.profile.sqlStatements);
@@ -35,6 +35,10 @@ export function compareCandidateIo(baseline, candidate) {
     }
     const previousBytes = previous.profile.calls.reduce((sum, call) => sum + call.rowJsonBytes, 0);
     const currentBytes = current.profile.calls.reduce((sum, call) => sum + call.rowJsonBytes, 0);
+    if (candidate.candidate === 'assembly-batch') {
+      assert.equal(current.profile.sqlStatements, previous.profile.sqlStatements);
+      assert.equal(currentBytes, previousBytes);
+    }
     differences.push({sequence: current.sequence, run: current.run, stage, sdkCallsBefore: previous.profile.sdkCalls, sdkCallsAfter: current.profile.sdkCalls, sqlStatementsBefore: previous.profile.sqlStatements, sqlStatementsAfter: current.profile.sqlStatements, rowBytesBefore: previousBytes, rowBytesAfter: currentBytes, rowsReadBefore: previous.database.rowsRead, rowsReadAfter: current.database.rowsRead, rowsWritten: current.database.rowsWritten});
   }
   return {candidate: candidate.candidate, comparisons: differences.length, writesUnchanged: true, resultAndProtocolMatchReference: true, differences};
@@ -48,9 +52,10 @@ function compact(report) {
   })};
 }
 
-export async function collectCandidateComparison(options = {}) {
+export async function collectCandidateComparison({modes = ['baseline', 'assembly-read', 'state-projection'], ...options} = {}) {
+  assert.ok(Array.isArray(modes) && modes.length >= 2 && modes.length <= 4 && modes[0] === 'baseline' && new Set(modes).size === modes.length && modes.slice(1).every(mode => ['assembly-read', 'assembly-batch', 'state-projection'].includes(mode)));
   const reports = [];
-  for (const candidate of ['baseline', 'assembly-read', 'state-projection']) reports.push(await collectLocalUploadIo({...options, candidate}));
+  for (const candidate of modes) reports.push(await collectLocalUploadIo({...options, candidate}));
   const comparisons = reports.slice(1).map(candidate => compareCandidateIo(reports[0], candidate));
   const comparisonSourceHash = createHash('sha256').update(readFileSync(new URL('./compare-upload-candidates.mjs', import.meta.url))).digest('hex');
   return {version: 'backend v0.3.6 independent local IO candidates', checkedAt: new Date().toISOString(), comparisonSourceHash, syntheticOnly: true, cloudRequests: 0, cloudCpuMeasured: false, freeBudgetApproved: false, productionChanged: false, modesNotCombined: true, complete: true, reports: reports.map(compact), comparisons};

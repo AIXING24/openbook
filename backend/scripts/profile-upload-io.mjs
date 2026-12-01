@@ -29,7 +29,7 @@ export async function paddedUploadFixture(count, ambiguous = false) {
 
 export async function collectLocalUploadIo({counts = [5, 50, 50, 5, 5, 50], stress = true, candidate = 'baseline'} = {}) {
   assert.ok(Array.isArray(counts) && counts.length > 0 && counts.length <= 6 && counts.every(count => [5, 50].includes(count)) && typeof stress === 'boolean');
-  assert.ok(['baseline', 'assembly-read', 'state-projection'].includes(candidate));
+  assert.ok(['baseline', 'assembly-read', 'assembly-batch', 'state-projection'].includes(candidate));
   const fetchMock = createFetchMock(); fetchMock.disableNetConnect();
   const now = Date.now(), token = 'b'.repeat(64);
   const entry = candidate === 'baseline' ? 'upload-io-runtime.mjs' : 'upload-candidate-io-runtime.mjs';
@@ -37,7 +37,7 @@ export async function collectLocalUploadIo({counts = [5, 50, 50, 5, 5, 50], stre
   const report = {version: 'backend v0.3.6 local upload IO profile', measuredAt: new Date().toISOString(), runtime: 'Local native Workerd and D1, driver ' + process.version, syntheticOnly: true, sourceNetworkDisabled: true, cloudRequests: 0, cloudCpuMeasured: false, physicalNetworkRoundTripsMeasured: false, productionChanged: false, freeBudgetApproved: false, byteUnits: 'UTF8 JSON encoding of SDK-visible objects and returned row arrays, not transport wire bytes', measurementsIncludeInstrumentation: true, runtimeStdioDiscardedInDriver: true, originalCloudMeteringRetained: true, phaseFromServerJobRowNotProtocolInference: true, sourceHashes: {}, runs: [], samples: [], complete: false, runtimeDisposed: false};
   for (const name of ['market-evidence.mjs', 'market-validation.mjs', 'diagnostics/upload-cloud.mjs', 'diagnostics/upload-runtime.mjs', 'diagnostics/evidence-upload.mjs', 'diagnostics/evidence-shards.mjs', 'diagnostics/prepared-evidence.mjs', 'diagnostics/shard-schema.sql', 'diagnostics/upload-io-profile.mjs', 'diagnostics/upload-io-runtime.mjs', 'scripts/profile-upload-io.mjs']) report.sourceHashes[name] = createHash('sha256').update(readFileSync(new URL('../' + name, import.meta.url))).digest('hex');
   report.candidate = candidate;
-  for (const name of ['diagnostics/upload-io-candidates.mjs', 'diagnostics/upload-candidate-io-runtime.mjs']) report.sourceHashes[name] = createHash('sha256').update(readFileSync(new URL('../' + name, import.meta.url))).digest('hex');
+  for (const name of ['diagnostics/upload-io-candidates.mjs', 'diagnostics/upload-candidate-io-runtime.mjs', 'diagnostics/assembly-batch.mjs']) report.sourceHashes[name] = createHash('sha256').update(readFileSync(new URL('../' + name, import.meta.url))).digest('hex');
   try {
     const {DB: database} = await runtime.getBindings();
     await database.exec(readFileSync(new URL('../diagnostics/shard-schema.sql', import.meta.url), 'utf8'));

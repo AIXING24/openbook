@@ -19,7 +19,25 @@ test('IO profiler counts SDK calls separately from batch statements and preserve
   assert.equal(measured.profile.calls[0].statements[0].jsonColumnBytes.payload, new TextEncoder().encode(row.payload).byteLength);
   const summary = summarizeUploadIo([{action: 'step', returnedPhase: 'assemble', profile: measured.profile}]);
   assert.equal(summary[0].perRequest.sdkCalls.max, 2); assert.equal(summary[0].perRequest.sqlStatements.max, 3);
+  assert.equal(summary[0].perRequest.maxRecordReadRowJsonBytes.max, utf8JsonBytes([row]));
+  assert.equal(summary[0].perRequest.maxRecordSdkReadRowJsonBytes.max, utf8JsonBytes([row]));
+  assert.equal(summary[0].perRequest.maxSdkReadJsonBytes.max, utf8JsonBytes(readResult));
   assert.doesNotMatch(JSON.stringify(measured.profile), /fixture|SELECT payload|"value"|"汉"/);
+});
+test('IO peaks distinguish a SELECT statement from its grouped SDK batch without summing maxima', async () => {
+  const first = {results: [{payload: '汉'}]}, second = {results: [{payload: 'fixture'}]};
+  const raw = {prepare() {return {bind() {return this;}};}, async batch() {return [first, second];}};
+  const measured = profileUploadDatabase(raw);
+  await measured.database.batch([1, 2].map(() => measured.database.prepare('SELECT payload FROM diag_records')));
+  measured.profile.phaseAtEntry = 'assemble';
+  const sample = {action: 'step', returnedPhase: 'assemble', profile: measured.profile};
+  const stage = summarizeUploadIo([sample, sample])[0];
+  const statementPeak = Math.max(utf8JsonBytes(first.results), utf8JsonBytes(second.results));
+  const batchPeak = utf8JsonBytes(first.results) + utf8JsonBytes(second.results);
+  assert.equal(stage.totals.maxRecordReadRowJsonBytes, statementPeak);
+  assert.equal(stage.totals.maxRecordSdkReadRowJsonBytes, batchPeak);
+  assert.equal(stage.totals.maxSdkReadJsonBytes, utf8JsonBytes([first, second]));
+  assert.ok(batchPeak > statementPeak);
 });
 test('IO measurement uses UTF8, distinguishes missing size and rejects phase/count mismatches', async () => {
   assert.equal(utf8JsonBytes('汉'), 5);

@@ -1,0 +1,29 @@
+{
+  "version": "backend v0.3.6 independent assembly batch local checks",
+  "complete": true,
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false,
+  "pureSqliteAndReportTests": 60,
+  "nativeWorkerdD1Tests": 2,
+  "uniqueTargetedTestsPassed": 62,
+  "fullBackendRegression": false,
+  "uploadableGateCasesComparedInFourIndependentModes": 441,
+  "casesRejectedOutsideUploadBounds": 143,
+  "nativeComparisonRequests": 3669,
+  "nativeReportSha256": "b43362471f36685417acac7a5c161b9a720093ea592340056330aeac2852b0ea",
+  "initialFailuresRetained": [
+    "Baseline SDK budget failed with assembly SDK calls: 7",
+    "Native scan equality assumption failed with rowsRead 11 versus 12; subsequent report retains every scan delta"
+  ],
+  "historicalReportsRestoredAfterTimestampOnlyTestSideEffects": true,
+  "modelBoundaryEvidenceNotNativeD1OrCloud": [
+    {"variant": "UTF8-specific-duplicates", "previousSdkReadRowPeak": 7715, "batchSdkReadRowPeak": 23101, "assemblyBytes": 26662},
+    {"variant": "escaped-specific-duplicates", "previousSdkReadRowPeak": 14923, "batchSdkReadRowPeak": 44545, "assemblyBytes": 26662}
+  ],
+  "cpuFixProven": false,
+  "scanSavingsProven": false,
+  "nextStep": "Compare smaller read batches locally before seeking a new bounded cloud validation scope"
+}

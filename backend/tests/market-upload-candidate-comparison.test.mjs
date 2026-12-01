@@ -26,6 +26,18 @@ test('comparison rejects incomplete runs, changed source, protocol, writes and r
   }
 });
 
+test('assembly batching comparison refuses extra SQL or returned rows while retaining scan differences', () => {
+  const baseline = fixture('baseline'); baseline.samples[0].action = 'step'; baseline.samples[0].returnedPhase = 'assemble'; baseline.samples[0].profile.phaseAtEntry = 'assemble'; baseline.samples[0].profile.sdkCalls = 3;
+  for (const mutate of [value => {}, value => value.samples[0].profile.sqlStatements++, value => value.samples[0].profile.calls[0].rowJsonBytes++]) {
+    const candidate = structuredClone(baseline); candidate.candidate = 'assembly-batch'; candidate.samples[0].profile.sdkCalls = 1; mutate(candidate);
+    if (candidate.samples[0].database.rowsRead === 11 && candidate.samples[0].profile.sqlStatements === 1 && candidate.samples[0].profile.calls[0].rowJsonBytes === 1000) assert.doesNotThrow(() => compareCandidateIo(baseline, candidate));
+    else assert.throws(() => compareCandidateIo(baseline, candidate));
+  }
+  const candidate = structuredClone(baseline); candidate.candidate = 'assembly-batch'; candidate.samples[0].database.rowsRead++;
+  const difference = compareCandidateIo(baseline, candidate).differences[0];
+  assert.equal(difference.rowsReadAfter - difference.rowsReadBefore, 1);
+});
+
 test('candidate entry requires explicit local mode and retains cloud authentication and body guards', async () => {
   const token = 'b'.repeat(64), now = Date.now();
   let touched = false;
@@ -33,7 +45,7 @@ test('candidate entry requires explicit local mode and retains cloud authenticat
   const env = {DB: db, LOCAL_PROFILE_MODE: 'isolated-upload-io-only', VALIDATION_MODE: 'isolated-upload-only', VALIDATION_TOKEN: token, VALIDATION_STARTED_AT: new Date(now - 1000).toISOString(), VALIDATION_EXPIRES_AT: new Date(now + 60000).toISOString()};
   function request(body = '{}', headers = {authorization: 'Bearer ' + token, 'x-validation-sequence': '1'}) {return new Request('https://fixture.invalid/local-upload', {method: 'POST', headers, body});}
   assert.equal((await runtime.fetch(request(), {...env, LOCAL_IO_CANDIDATE: 'combined'})).status, 404);
-  for (const mode of ['assembly-read', 'state-projection']) {
+  for (const mode of ['assembly-read', 'assembly-batch', 'state-projection']) {
     const current = {...env, LOCAL_IO_CANDIDATE: mode};
     assert.equal((await runtime.fetch(request(), {...current, LOCAL_PROFILE_MODE: undefined})).status, 404);
     assert.equal((await (await runtime.fetch(request('{}', {}), current)).json()).status, 401);
