@@ -25,7 +25,13 @@ macOS官方`security verify-cert -p ssl -s dash.cloudflare.com -P ...`成功构�
 
 - 4项本机测试通过：固定命令白名单、无效链/未知主机/CA冒充叶子拒绝、临时文件权限/环境隔离、成功与失败清理、关闭TLS时在OS读取前拒绝。没有将这些测试当真实OAuth登录成功。
 - 原报错确切地址和官方API无凭据GET，在临时可信CA子进程内均通过TLS并返回HTTP404；临时CA已清理。同一默认Node路径此前为证书错误，形成红/绿反馈，不用HTTP时间代替CPU。
-- 真实OAuth流程还需新一次官方授权并确认CLI成功退出；此前一次性码不复用。授权后使用同一包装执行有界云测，才能验证真实CPU、D1读写及时效。本次没有新Worker/D1/secret/测试会话，也无Worker业务请求。
+- 上述修复验证结束时，真实OAuth流程仍未完成，且没有新Worker/D1/secret/测试会话或Worker业务请求；这些是当时的证据边界，不回写为云验收。
 - 既有 `market-evidence.mjs`、`market-validation.mjs` SHA与此前相同，main和正式App未改。旧CPU超线/缺样仍有效，免费预算未通过。
 
 在 `backend/` 下执行 `node scripts/with-cloudflare-trust.mjs probe` 复测；准备好在浏览器确认后执行 `node scripts/with-cloudflare-trust.mjs login`，必须由用户亲自允许。云测 `validate-state-ab` 另按固定隔离资源、最多2000合成请求/一小时、finally清理的既有方案审批，不能以证书修复作为新的生产部署授权。
+
+## 后续真实登录
+
+2026-12-01用户在新一轮官方页面亲自允许后，同一可信CA包装下的Wrangler明确输出 `Successfully logged in.` 并退出0。旧失效授权页不复用，也不需要重新注册、重新发送验证码或再次授权。
+
+随后跳转的 `welcome.developers.workers.dev/wrangler-oauth-consent-granted` 是授权后的欢迎页。用户当前网络打不开该页，但CLI已完成授权码交换；欢迎页可达性不能推翻命令行成功，也不代表业务API或手机后端访问失败。有界隔离云批次已另获审批并开始实际请求；CPU、D1和清理结论以独立云报告为准，不从登录成功推断免费预算通过。

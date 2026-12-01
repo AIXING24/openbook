@@ -1,0 +1,41 @@
+{
+  "version": "backend v0.3.6 isolated state projection cloud",
+  "checkedAt": "2026-12-01T05:44:17.416Z",
+  "targets": [
+    {
+      "mode": "baseline",
+      "databaseId": "108a4f96-f1f5-44b9-abb5-8c5d5cddc6fb",
+      "counts": {
+        "jobs": 5,
+        "records": 500,
+        "assembled": 160,
+        "closes": 20,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 2420736,
+      "controlApiD1Meta": {
+        "rowsRead": 703,
+        "rowsWritten": 0
+      }
+    },
+    {
+      "mode": "state-projection",
+      "databaseId": "176ea1c0-2bda-4861-9800-6e364ae1edb3",
+      "counts": {
+        "jobs": 5,
+        "records": 500,
+        "assembled": 160,
+        "closes": 20,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 2428928,
+      "controlApiD1Meta": {
+        "rowsRead": 703,
+        "rowsWritten": 0
+      }
+    }
+  ],
+  "additionalControlQueriesExcludedFromWorkerCpu": true,
+  "productionTablesAbsent": true,
+  "productionChanged": false
+}

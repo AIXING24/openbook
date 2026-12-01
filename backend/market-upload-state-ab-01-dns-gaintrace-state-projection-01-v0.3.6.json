@@ -1,0 +1,20 @@
+{
+  "version": "backend v0.3.6 isolated state projection cloud",
+  "observations": [
+    {
+      "resolver": "cloudflare",
+      "attempt": 1,
+      "checkedAt": "2026-12-01T05:32:54.438Z",
+      "transportFailed": true
+    },
+    {
+      "resolver": "google",
+      "attempt": 1,
+      "checkedAt": "2026-12-01T05:32:54.536Z",
+      "httpStatus": 200,
+      "dnsStatus": 0,
+      "ipv4Present": true
+    }
+  ],
+  "verifiedTlsHostnamePreserved": true
+}

@@ -1,0 +1,543 @@
+{
+  "version": "backend v0.3.6 isolated state projection cloud summary",
+  "functionalComplete": true,
+  "deploymentComplete": true,
+  "cleanupVerified": true,
+  "clientRequests": 1816,
+  "completedPairs": 908,
+  "flowCountsMatched": true,
+  "metadataCompleteForVerifiedPairs": true,
+  "groups": [
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-state-baseline-01",
+      "verifiedPairedStages": {
+        "requests": 908,
+        "queries": 4470,
+        "rowsRead": 24407,
+        "rowsWritten": 4281,
+        "requestBytes": 773745,
+        "responseBytes": 277682,
+        "sumClientWallMs": 316438,
+        "metadataComplete": true
+      },
+      "actions": [
+        {
+          "mode": "baseline",
+          "action": "begin",
+          "requests": 6,
+          "queries": 20,
+          "rowsRead": 4,
+          "rowsWritten": 31,
+          "requestBytes": 7180,
+          "responseBytes": 573,
+          "sumClientWallMs": 1845,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "append",
+          "requests": 500,
+          "queries": 2020,
+          "rowsRead": 4073,
+          "rowsWritten": 3060,
+          "requestBytes": 731620,
+          "responseBytes": 10500,
+          "sumClientWallMs": 164785,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "seal",
+          "requests": 5,
+          "queries": 10,
+          "rowsRead": 531,
+          "rowsWritten": 5,
+          "requestBytes": 435,
+          "responseBytes": 95,
+          "sumClientWallMs": 1641,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "step",
+          "requests": 360,
+          "queries": 2385,
+          "rowsRead": 19701,
+          "rowsWritten": 1185,
+          "requestBytes": 31320,
+          "responseBytes": 27445,
+          "sumClientWallMs": 136216,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "result",
+          "requests": 5,
+          "queries": 5,
+          "rowsRead": 10,
+          "rowsWritten": 0,
+          "requestBytes": 445,
+          "responseBytes": 234435,
+          "sumClientWallMs": 1796,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "state",
+          "requests": 31,
+          "queries": 30,
+          "rowsRead": 88,
+          "rowsWritten": 0,
+          "requestBytes": 2699,
+          "responseBytes": 4590,
+          "sumClientWallMs": 9899,
+          "metadataComplete": true
+        },
+        {
+          "mode": "baseline",
+          "action": "failure",
+          "requests": 1,
+          "queries": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "requestBytes": 46,
+          "responseBytes": 44,
+          "sumClientWallMs": 256,
+          "metadataComplete": true
+        }
+      ],
+      "dispatchedAttempts": 908,
+      "unpairedAttempts": 0
+    },
+    {
+      "mode": "state-projection",
+      "scriptName": "gaintrace-state-projection-01",
+      "verifiedPairedStages": {
+        "requests": 908,
+        "queries": 4470,
+        "rowsRead": 24527,
+        "rowsWritten": 4281,
+        "requestBytes": 773745,
+        "responseBytes": 277682,
+        "sumClientWallMs": 322027,
+        "metadataComplete": true
+      },
+      "actions": [
+        {
+          "mode": "state-projection",
+          "action": "begin",
+          "requests": 6,
+          "queries": 20,
+          "rowsRead": 4,
+          "rowsWritten": 31,
+          "requestBytes": 7180,
+          "responseBytes": 573,
+          "sumClientWallMs": 2032,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "append",
+          "requests": 500,
+          "queries": 2020,
+          "rowsRead": 4079,
+          "rowsWritten": 3060,
+          "requestBytes": 731620,
+          "responseBytes": 10500,
+          "sumClientWallMs": 164420,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "seal",
+          "requests": 5,
+          "queries": 10,
+          "rowsRead": 533,
+          "rowsWritten": 5,
+          "requestBytes": 435,
+          "responseBytes": 95,
+          "sumClientWallMs": 1593,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "step",
+          "requests": 360,
+          "queries": 2385,
+          "rowsRead": 19813,
+          "rowsWritten": 1185,
+          "requestBytes": 31320,
+          "responseBytes": 27445,
+          "sumClientWallMs": 142483,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "result",
+          "requests": 5,
+          "queries": 5,
+          "rowsRead": 10,
+          "rowsWritten": 0,
+          "requestBytes": 445,
+          "responseBytes": 234435,
+          "sumClientWallMs": 1856,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "state",
+          "requests": 31,
+          "queries": 30,
+          "rowsRead": 88,
+          "rowsWritten": 0,
+          "requestBytes": 2699,
+          "responseBytes": 4590,
+          "sumClientWallMs": 9345,
+          "metadataComplete": true
+        },
+        {
+          "mode": "state-projection",
+          "action": "failure",
+          "requests": 1,
+          "queries": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "requestBytes": 46,
+          "responseBytes": 44,
+          "sumClientWallMs": 298,
+          "metadataComplete": true
+        }
+      ],
+      "dispatchedAttempts": 908,
+      "unpairedAttempts": 0
+    }
+  ],
+  "runs": [
+    {
+      "index": 0,
+      "count": 5,
+      "kind": "normal",
+      "referenceMatches": true,
+      "fullPathCallsPerWorker": 41,
+      "processingSteps": 18,
+      "pairedClientWallMs": 30935,
+      "groups": [
+        {
+          "mode": "baseline",
+          "database": {
+            "queries": 187,
+            "rowsRead": 426,
+            "rowsWritten": 182
+          },
+          "sumRequestWallMs": 14688,
+          "observedPairedCompletionMs": 30576,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.041,
+            "reads": 0.00852,
+            "writes": 0.182
+          }
+        },
+        {
+          "mode": "state-projection",
+          "database": {
+            "queries": 187,
+            "rowsRead": 426,
+            "rowsWritten": 182
+          },
+          "sumRequestWallMs": 14399,
+          "observedPairedCompletionMs": 30600,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.041,
+            "reads": 0.00852,
+            "writes": 0.182
+          }
+        }
+      ],
+      "minimumProcessingMinutesIfExactlyOneStepPerMinute": 18,
+      "syntheticExpiryMinutes": 10,
+      "oneStepPerMinuteWouldExceedExpiry": true
+    },
+    {
+      "index": 1,
+      "count": 50,
+      "kind": "normal",
+      "referenceMatches": true,
+      "fullPathCallsPerWorker": 266,
+      "processingSteps": 108,
+      "pairedClientWallMs": 196713,
+      "groups": [
+        {
+          "mode": "baseline",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7867,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 92151,
+          "observedPairedCompletionMs": 195979,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15734,
+            "writes": 1.306
+          }
+        },
+        {
+          "mode": "state-projection",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7867,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 94291,
+          "observedPairedCompletionMs": 196690,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15734,
+            "writes": 1.306
+          }
+        }
+      ],
+      "minimumProcessingMinutesIfExactlyOneStepPerMinute": 108,
+      "syntheticExpiryMinutes": 10,
+      "oneStepPerMinuteWouldExceedExpiry": true
+    },
+    {
+      "index": 2,
+      "count": 50,
+      "kind": "normal",
+      "referenceMatches": true,
+      "fullPathCallsPerWorker": 266,
+      "processingSteps": 108,
+      "pairedClientWallMs": 198871,
+      "groups": [
+        {
+          "mode": "baseline",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7807,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 91355,
+          "observedPairedCompletionMs": 198208,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15614,
+            "writes": 1.306
+          }
+        },
+        {
+          "mode": "state-projection",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7867,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 94964,
+          "observedPairedCompletionMs": 198845,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15734,
+            "writes": 1.306
+          }
+        }
+      ],
+      "minimumProcessingMinutesIfExactlyOneStepPerMinute": 108,
+      "syntheticExpiryMinutes": 10,
+      "oneStepPerMinuteWouldExceedExpiry": true
+    },
+    {
+      "index": 3,
+      "count": 5,
+      "kind": "normal",
+      "referenceMatches": true,
+      "fullPathCallsPerWorker": 41,
+      "processingSteps": 18,
+      "pairedClientWallMs": 31470,
+      "groups": [
+        {
+          "mode": "baseline",
+          "database": {
+            "queries": 187,
+            "rowsRead": 427,
+            "rowsWritten": 181
+          },
+          "sumRequestWallMs": 15653,
+          "observedPairedCompletionMs": 31102,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.041,
+            "reads": 0.00854,
+            "writes": 0.181
+          }
+        },
+        {
+          "mode": "state-projection",
+          "database": {
+            "queries": 187,
+            "rowsRead": 427,
+            "rowsWritten": 181
+          },
+          "sumRequestWallMs": 13887,
+          "observedPairedCompletionMs": 31105,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.041,
+            "reads": 0.00854,
+            "writes": 0.181
+          }
+        }
+      ],
+      "minimumProcessingMinutesIfExactlyOneStepPerMinute": 18,
+      "syntheticExpiryMinutes": 10,
+      "oneStepPerMinuteWouldExceedExpiry": true
+    },
+    {
+      "index": 4,
+      "count": 50,
+      "kind": "padded-valid",
+      "referenceMatches": true,
+      "fullPathCallsPerWorker": 266,
+      "processingSteps": 108,
+      "pairedClientWallMs": 203557,
+      "groups": [
+        {
+          "mode": "baseline",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7807,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 93686,
+          "observedPairedCompletionMs": 203535,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15614,
+            "writes": 1.306
+          }
+        },
+        {
+          "mode": "state-projection",
+          "database": {
+            "queries": 1357,
+            "rowsRead": 7867,
+            "rowsWritten": 1306
+          },
+          "sumRequestWallMs": 96066,
+          "observedPairedCompletionMs": 202913,
+          "oneRunShareOfReferenceDailyQuotaPercent": {
+            "requests": 0.266,
+            "reads": 0.15734,
+            "writes": 1.306
+          }
+        }
+      ],
+      "minimumProcessingMinutesIfExactlyOneStepPerMinute": 108,
+      "syntheticExpiryMinutes": 10,
+      "oneStepPerMinuteWouldExceedExpiry": true
+    }
+  ],
+  "sdkMetaUnits": "Actual cloud D1 SDK rows_read/rows_written; totals cover verified pairs only",
+  "httpByteUnits": "UTF8 JSON business HTTP payload only, excluding headers, compression and D1 returned-row bytes",
+  "clientTimeUnits": "Milliseconds including client, TLS, D1 wait and paired ordering; not Worker CPU or independent throughput",
+  "cpuConditions": [
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-state-baseline-01",
+      "status": "peak-reproduced",
+      "thresholdMs": 10,
+      "maxCpuMs": 15.985,
+      "observedRequests": 913,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    },
+    {
+      "mode": "state-projection",
+      "scriptName": "gaintrace-state-projection-01",
+      "status": "peak-reproduced",
+      "thresholdMs": 10,
+      "maxCpuMs": 14.724,
+      "observedRequests": 896,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    }
+  ],
+  "cpuCountsMatched": false,
+  "cloudD1RowBytesMeasured": false,
+  "phaseCpuAttributed": false,
+  "individualInvocationCpuProven": false,
+  "firstCpuObservationRetained": true,
+  "coldStartsProven": false,
+  "freeBudgetApproved": false,
+  "originalCloudFailuresSuperseded": false,
+  "realSourceOrLedgerActivated": false,
+  "scheduledCompletionTested": false,
+  "setupD1Meta": [
+    {
+      "mode": "baseline",
+      "queries": 9,
+      "rowsRead": 12,
+      "rowsWritten": 23
+    },
+    {
+      "mode": "state-projection",
+      "queries": 9,
+      "rowsRead": 12,
+      "rowsWritten": 23
+    }
+  ],
+  "isolatedDatabaseAudit": [
+    {
+      "mode": "baseline",
+      "databaseId": "108a4f96-f1f5-44b9-abb5-8c5d5cddc6fb",
+      "counts": {
+        "jobs": 5,
+        "records": 500,
+        "assembled": 160,
+        "closes": 20,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 2420736,
+      "controlApiD1Meta": {
+        "rowsRead": 703,
+        "rowsWritten": 0
+      }
+    },
+    {
+      "mode": "state-projection",
+      "databaseId": "176ea1c0-2bda-4861-9800-6e364ae1edb3",
+      "counts": {
+        "jobs": 5,
+        "records": 500,
+        "assembled": 160,
+        "closes": 20,
+        "production_tables": 0
+      },
+      "fileSizeBytes": 2428928,
+      "controlApiD1Meta": {
+        "rowsRead": 703,
+        "rowsWritten": 0
+      }
+    }
+  ],
+  "controlApiQueriesExcludedFromWorkerCpu": true,
+  "quotaReference": {
+    "workersRequestsPerDay": 100000,
+    "workersCpuMsPerInvocation": 10,
+    "d1RowsReadPerDay": 5000000,
+    "d1RowsWrittenPerDay": 100000,
+    "pagesCheckedOn": "2026-11-26"
+  },
+  "limitations": [
+    "Only isolated synthetic evidence upload/gate; not production valuation or scheduled daily completion",
+    "Remaining product costs, source fetches, auth, backfill, retention and existing account usage excluded",
+    "Distinct workers share algorithm and instrumentation but do not establish same isolates or paired cold starts",
+    "Aggregate CPU buckets cannot assign a peak to a business action without individual log evidence",
+    "Any missing metadata or unpaired attempt prevents claiming complete workload costs"
+  ],
+  "summarizedAt": "2026-12-01T05:47:52.264Z"
+}
