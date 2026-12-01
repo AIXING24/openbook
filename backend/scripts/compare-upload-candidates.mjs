@@ -8,18 +8,18 @@ export function compareCandidateIo(baseline, candidate) {
   assert.ok(baseline.complete && candidate.complete && baseline.runtimeDisposed && candidate.runtimeDisposed);
   assert.ok(baseline.productionTablesAbsent && candidate.productionTablesAbsent);
   assert.equal(baseline.candidate, 'baseline');
-  assert.ok(['assembly-read', 'assembly-batch', 'state-projection'].includes(candidate.candidate));
+  assert.ok(['assembly-read', 'assembly-batch', 'assembly-pair', 'state-projection'].includes(candidate.candidate));
   assert.deepEqual(candidate.sourceHashes, baseline.sourceHashes);
   assert.equal(baseline.samples.length, candidate.samples.length);
   assert.equal(baseline.runs.length, candidate.runs.length);
   for (const [index, reference] of baseline.runs.entries()) {
     const current = candidate.runs[index];
-    for (const name of ['count', 'kind', 'fullPathCalls', 'processingSteps', 'resultStatus', 'referenceMatches']) assert.equal(current[name], reference[name]);
+    for (const name of ['count', 'kind', 'fixtureVariant', 'recordBytes', 'fullPathCalls', 'processingSteps', 'resultStatus', 'referenceMatches']) assert.equal(current[name], reference[name]);
   }
   const differences = [];
   for (const [index, previous] of baseline.samples.entries()) {
     const current = candidate.samples[index];
-    for (const name of ['sequence', 'run', 'count', 'kind', 'action', 'returnedPhase', 'httpStatus', 'requestBytes', 'responseBytes']) assert.equal(current[name], previous[name]);
+    for (const name of ['sequence', 'run', 'count', 'kind', 'fixtureVariant', 'action', 'returnedPhase', 'httpStatus', 'requestBytes', 'responseBytes']) assert.equal(current[name], previous[name]);
     assert.ok(previous.database.complete && current.database.complete);
     assert.equal(current.database.rowsWritten, previous.database.rowsWritten);
     const stage = current.action === 'step' ? current.profile.phaseAtEntry : current.action;
@@ -35,7 +35,7 @@ export function compareCandidateIo(baseline, candidate) {
     }
     const previousBytes = previous.profile.calls.reduce((sum, call) => sum + call.rowJsonBytes, 0);
     const currentBytes = current.profile.calls.reduce((sum, call) => sum + call.rowJsonBytes, 0);
-    if (candidate.candidate === 'assembly-batch') {
+    if (['assembly-batch', 'assembly-pair'].includes(candidate.candidate)) {
       assert.equal(current.profile.sqlStatements, previous.profile.sqlStatements);
       assert.equal(currentBytes, previousBytes);
     }
@@ -53,7 +53,7 @@ function compact(report) {
 }
 
 export async function collectCandidateComparison({modes = ['baseline', 'assembly-read', 'state-projection'], ...options} = {}) {
-  assert.ok(Array.isArray(modes) && modes.length >= 2 && modes.length <= 4 && modes[0] === 'baseline' && new Set(modes).size === modes.length && modes.slice(1).every(mode => ['assembly-read', 'assembly-batch', 'state-projection'].includes(mode)));
+  assert.ok(Array.isArray(modes) && modes.length >= 2 && modes.length <= 4 && modes[0] === 'baseline' && new Set(modes).size === modes.length && modes.slice(1).every(mode => ['assembly-read', 'assembly-batch', 'assembly-pair', 'state-projection'].includes(mode)));
   const reports = [];
   for (const candidate of modes) reports.push(await collectLocalUploadIo({...options, candidate}));
   const comparisons = reports.slice(1).map(candidate => compareCandidateIo(reports[0], candidate));

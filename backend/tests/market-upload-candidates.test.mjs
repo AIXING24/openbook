@@ -15,11 +15,12 @@ import {gateCases} from '../diagnostics/gate-cases.mjs';
 const baseline = process.env.UPLOAD_CANDIDATE_BASELINE === '1';
 const candidates = baseline ? null : await import('../diagnostics/upload-io-candidates.mjs');
 const batchCandidate = baseline ? null : await import('../diagnostics/assembly-batch.mjs');
-const independentModes = ['assembly-read', 'assembly-batch', 'state-projection'];
+const pairCandidate = baseline ? null : await import('../diagnostics/assembly-pair.mjs');
+const independentModes = ['assembly-read', 'assembly-batch', 'assembly-pair', 'state-projection'];
 const schema = readFileSync(new URL('../diagnostics/shard-schema.sql', import.meta.url), 'utf8');
 const owner = 'fixture-alice', clock = 1000000;
 function database(mode, raw) {return mode === 'state-projection' && candidates ? candidates.projectUploadStateDatabase(raw) : raw;}
-function step(db, id, mode, options = {}) {return diagnosticEvidenceStep(db, owner, id, clock, {...options, ...(mode === 'assembly-read' && candidates ? {assemble: candidates.assembleCombinedUpload} : {}), ...(mode === 'assembly-batch' && batchCandidate ? {assemble: batchCandidate.assembleBatchedUpload} : {})});}
+function step(db, id, mode, options = {}) {return diagnosticEvidenceStep(db, owner, id, clock, {...options, ...(mode === 'assembly-read' && candidates ? {assemble: candidates.assembleCombinedUpload} : {}), ...(mode === 'assembly-batch' && batchCandidate ? {assemble: batchCandidate.assembleBatchedUpload} : {}), ...(mode === 'assembly-pair' && pairCandidate ? {assemble: pairCandidate.assemblePairedUpload} : {})});}
 async function stage(db, input, key = 'fixture') {
   const packed = await upload.packDiagnosticUpload(input);
   const {id} = await upload.beginDiagnosticUpload(db, owner, key, packed.header, 'version', clock);
@@ -103,7 +104,7 @@ test('specific precedence, generic fallback, null keys and first-two duplicate o
 });
 
 test('combined reader does not parse unselected generic or third duplicate payloads', async () => {
-  for (const mode of ['baseline', 'assembly-read', 'assembly-batch']) {
+  for (const mode of ['baseline', 'assembly-read', 'assembly-batch', 'assembly-pair']) {
     const raw = localDiagnosticDatabase(); raw.exec(schema);
     try {
       const input = mockMarketEvidence(5);

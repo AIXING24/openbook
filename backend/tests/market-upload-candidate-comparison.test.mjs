@@ -45,7 +45,7 @@ test('candidate entry requires explicit local mode and retains cloud authenticat
   const env = {DB: db, LOCAL_PROFILE_MODE: 'isolated-upload-io-only', VALIDATION_MODE: 'isolated-upload-only', VALIDATION_TOKEN: token, VALIDATION_STARTED_AT: new Date(now - 1000).toISOString(), VALIDATION_EXPIRES_AT: new Date(now + 60000).toISOString()};
   function request(body = '{}', headers = {authorization: 'Bearer ' + token, 'x-validation-sequence': '1'}) {return new Request('https://fixture.invalid/local-upload', {method: 'POST', headers, body});}
   assert.equal((await runtime.fetch(request(), {...env, LOCAL_IO_CANDIDATE: 'combined'})).status, 404);
-  for (const mode of ['assembly-read', 'assembly-batch', 'state-projection']) {
+  for (const mode of ['assembly-read', 'assembly-batch', 'assembly-pair', 'state-projection']) {
     const current = {...env, LOCAL_IO_CANDIDATE: mode};
     assert.equal((await runtime.fetch(request(), {...current, LOCAL_PROFILE_MODE: undefined})).status, 404);
     assert.equal((await (await runtime.fetch(request('{}', {}), current)).json()).status, 401);
