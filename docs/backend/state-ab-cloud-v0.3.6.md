@@ -60,3 +60,7 @@ UTC 05:47:42核验两临时Worker/D1均删除，secret随Worker移除，私有�
 下一步先读取本窗口官方逐调用日志并关联sequence/action，解释超线与计数差异；权限或观测不足则保留不确定性，不自动扩大权限或重跑。再按证据选查询分批/载荷边界方案，本机验证后申请新有界云测。正式日终、源许可及真实迁移不在本轮放行范围。
 
 证据：`backend/market-upload-state-ab-01-{preflight,deployment,checks,audit,cpu-initial,cpu,cleanup,summary}-v0.3.6.json`，另两份DNS元数据。仅合成计量、哈希和运维标识，不含原始账本、源行情、OTP或凭据；命名空间已消耗，不覆盖重跑。
+
+## 后续逐调用补证
+
+同日只读官方导出取得双边各908明确调用和907应用计量日志，全部序号/HTTP/SDK对齐，CPU字段覆盖齐全。各5条整数CPU严格超10ms，主要在推断组装，投影还包含上传和标的校验；聚合913/896差异机制仍未知，不改写上述历史报告。原始CSV未上传且已删除。下一步转本机组装往返的独立对照，详见[逐调用关联](state-ab-log-correlation-v0.3.6.md)。
