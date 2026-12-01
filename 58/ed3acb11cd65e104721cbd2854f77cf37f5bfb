@@ -1,0 +1,29 @@
+backend/market-pair-ab-preparation-local-v0.3.6-r2.json
+  s_954afabfda404a::t_ca03cfd244f00c 1-1055
+backend/scripts/rehearse-pair-ab.mjs
+  s_954afabfda404a::t_c3e0f45f0ed8b0 61
+backend/scripts/run-pair-ab-checks.mjs
+  s_954afabfda404a::t_01f2639d39e9a2 113
+backend/tests/market-pair-ab-report.test.mjs
+  s_954afabfda404a::t_93fde450f0e6d9 8
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_42fa7d4f1db503 3
+docs/backend/pair-ab-preparation-v0.3.6.md
+  s_954afabfda404a::t_a56c7698b34d4d 46,54-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "58ed3acb11cd65e104721cbd2854f77cf37f5bfb",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
