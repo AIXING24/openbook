@@ -1,0 +1,28 @@
+backend/tests/cloudflare-trust.test.mjs
+  s_954afabfda404a::t_2c0fa31cf5cdf8 1-43
+backend/scripts/with-cloudflare-trust.mjs
+  s_954afabfda404a::t_70b458d15cc1f5 45
+  s_954afabfda404a::t_2c0fa31cf5cdf8 1-44,46-80
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_21439059719fed 3-4
+docs/backend/cloudflare-cli-trust-v0.3.6.md
+  s_954afabfda404a::t_21439059719fed 1-31
+backend/README.md
+  s_954afabfda404a::t_21439059719fed 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "bb107266fc35e965bab0357e06ebd50a67612c40",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
