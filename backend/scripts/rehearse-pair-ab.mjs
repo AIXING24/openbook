@@ -58,7 +58,7 @@ export function pairAbPreparationSummary(report) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     assert.equal(process.argv.length, 2);
-    const output = new URL('../market-pair-ab-preparation-local-v0.3.6.json', import.meta.url);
+    const output = new URL('../market-pair-ab-preparation-local-v0.3.6-r2.json', import.meta.url);
     assert.ok(!existsSync(output), 'Preparation report already exists');
     const sourceHashes = {};
     for (const file of ['diagnostics/pair-ab-plan.mjs', 'diagnostics/pair-ab-entry.mjs', 'diagnostics/pair-ab-control.mjs', 'diagnostics/assembly-pair.mjs', 'diagnostics/assembly-return-fixtures.mjs', 'diagnostics/upload-cloud.mjs', 'diagnostics/upload-runtime.mjs', 'diagnostics/upload-io-profile.mjs', 'diagnostics/local-sqlite.mjs', 'diagnostics/evidence-upload.mjs', 'diagnostics/evidence-shards.mjs', 'diagnostics/prepared-evidence.mjs', 'diagnostics/shard-schema.sql', 'scripts/run-pair-ab-checks.mjs', 'scripts/rehearse-pair-ab.mjs', 'scripts/profile-upload-io.mjs', 'scripts/cloud-pair-ab-control.mjs', 'scripts/with-cloudflare-trust.mjs', 'tests/market-pair-ab.test.mjs', 'tests/market-pair-ab-control.test.mjs', 'tests/market-pair-ab-sqlite.test.mjs', 'tests/market-pair-ab-workerd.test.mjs', 'tests/market-pair-ab-report.test.mjs', 'tests/cloudflare-trust.test.mjs', 'storage.mjs', 'validation.mjs', 'market-cpu-repeat.mjs', 'market-evidence.mjs', 'market-validation.mjs']) sourceHashes[file] = createHash('sha256').update(readFileSync(new URL('../' + file, import.meta.url))).digest('hex');

@@ -110,7 +110,7 @@ export async function runPairAbChecks({call, clock = Date.now, onUpdate = () => 
         const ownStages = selected.filter(stage => stage.mode === mode);
         return {mode, database: databaseTotal(ownStages), sdkCalls: ownStages.reduce((sum, stage) => sum + (stage.sdk?.sdkCalls ?? 0), 0), sumRequestWallMs: ownStages.reduce((sum, stage) => sum + stage.clientWallMs, 0), observedPairedCompletionMs: Date.parse(ownStages.at(-1).completedAt) - Date.parse(ownStages[0].startedAt)};
       })}); onUpdate(report);
-      
+
     }
     for (const probe of [
       {action: 'state', fields: {id: 'not-a-job'}, options: {authorized: false, expectedHttp: 401, label: 'unauthorized'}, expected: undefined},

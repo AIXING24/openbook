@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {pairAbPlan} from '../diagnostics/pair-ab-plan.mjs';
 
 test('immutable preparation evidence pins tested sources and never promotes local measurements to cloud approval', () => {
-  const report = JSON.parse(readFileSync(new URL('../market-pair-ab-preparation-local-v0.3.6.json', import.meta.url), 'utf8'));
+  const report = JSON.parse(readFileSync(new URL('../market-pair-ab-preparation-local-v0.3.6-r2.json', import.meta.url), 'utf8'));
   assert.equal(report.complete, true); assert.deepEqual(report.plan, pairAbPlan);
   for (const [file, hash] of Object.entries(report.sourceHashes)) assert.equal(createHash('sha256').update(readFileSync(new URL('../' + file, import.meta.url))).digest('hex'), hash, file);
   for (const field of ['cloudCpuMeasured', 'cloudCleanupVerified', 'deployed', 'freeBudgetApproved', 'scheduledCompletionTested', 'productionChanged']) assert.equal(report[field], false);
