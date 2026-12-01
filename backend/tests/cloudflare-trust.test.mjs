@@ -10,6 +10,7 @@ const certificate = getCACertificates('bundled')[0];
 test('trusted wrapper permits only the fixed probe, official login and isolated validation commands', () => {
   assert.deepEqual(cloudflareTrustedCommand('login'), ['node_modules/wrangler/bin/wrangler.js', 'login', '--browser=false', '--scopes', 'account:read', 'workers_scripts:write', 'd1:write']);
   assert.deepEqual(cloudflareTrustedCommand('validate-state-ab'), ['scripts/cloud-state-ab-control.mjs', 'all']);
+  assert.deepEqual(cloudflareTrustedCommand('validate-pair-ab'), ['scripts/cloud-pair-ab-control.mjs', 'all']);
   assert.equal(cloudflareTrustedCommand('probe')[0], '--input-type=module');
   for (const command of ['deploy', 'cleanup', 'eval', '', undefined]) assert.throws(() => cloudflareTrustedCommand(command));
 });

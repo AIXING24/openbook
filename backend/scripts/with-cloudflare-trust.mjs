@@ -41,6 +41,7 @@ export async function loadCloudflareAuthorities() {
 export function cloudflareTrustedCommand(command) {
   if (command === 'login') return ['node_modules/wrangler/bin/wrangler.js', 'login', '--browser=false', '--scopes', 'account:read', 'workers_scripts:write', 'd1:write'];
   if (command === 'validate-state-ab') return ['scripts/cloud-state-ab-control.mjs', 'all'];
+  if (command === 'validate-pair-ab') return ['scripts/cloud-pair-ab-control.mjs', 'all'];
   assert.equal(command, 'probe');
   const probe = 'for (const [hostname,path] of [["dash.cloudflare.com","/oauth2/token"],["api.cloudflare.com","/client/v4"]]) { try { const response = await fetch("https://" + hostname + path, {redirect:"manual",signal:AbortSignal.timeout(12000)}); console.log(JSON.stringify({hostname,tlsVerified:true,httpStatus:response.status})); await response.body?.cancel(); } catch(error) { console.log(JSON.stringify({hostname,tlsVerified:false,errorCode:error.cause?.code??error.name})); process.exitCode=1; } }';
   return ['--input-type=module', '-e', probe];
