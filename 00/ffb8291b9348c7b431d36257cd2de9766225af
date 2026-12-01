@@ -1,0 +1,30 @@
+backend/tests/market-state-ab-sqlite.test.mjs
+  s_954afabfda404a::t_b1c7861f422d86 1-11,13-42
+  s_954afabfda404a::t_6b535c04ccf4cd 12
+backend/scripts/run-state-ab-checks.mjs
+  s_954afabfda404a::t_876d0662fe458c 77-109
+backend/README.md
+  s_954afabfda404a::t_70ced8d3be9c9f 13
+docs/backend/state-ab-preparation-v0.3.6.md
+  s_954afabfda404a::t_70ced8d3be9c9f 3-16
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_70ced8d3be9c9f 3-4
+backend/market-state-ab-preparation-local-v0.3.6.json
+  s_954afabfda404a::t_876d0662fe458c 1-2,4-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "00ffb8291b9348c7b431d36257cd2de9766225af",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
