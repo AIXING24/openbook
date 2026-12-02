@@ -1,0 +1,31 @@
+backend/README.md
+  s_954afabfda404a::t_0b25fee18c96c2 13-14
+backend/diagnostics/phase-local-controls.mjs
+  s_954afabfda404a::t_3f78ce3013f56e 1-277
+backend/market-phase-local-controls-v0.3.6.json
+  s_954afabfda404a::t_b5beef78cc6720 1-4451
+backend/scripts/measure-phase-local-controls.mjs
+  s_954afabfda404a::t_189982e8da162b 1-17
+backend/tests/market-phase-local-controls.test.mjs
+  s_954afabfda404a::t_9b2313c27d9fb5 1-136
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_6982f3338b4a3c 3-4
+docs/backend/phase-local-controls-v0.3.6.md
+  s_954afabfda404a::t_ba9d73e940d708 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "ac350858dbc92700300c340e0eaa00e8a1bdd5a2",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
