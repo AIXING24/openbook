@@ -1,0 +1,4451 @@
+{
+  "version": "backend v0.3.6 bounded local phase controls",
+  "checkedAt": "2026-12-02T05:08:29.850Z",
+  "complete": true,
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "sourceNetworkRequested": false,
+  "localSqliteFixtures": 12,
+  "phaseReplayCorrectnessChecked": true,
+  "committedPairEqualityChecked": true,
+  "exactHistoricalRequestReplay": false,
+  "tokenIdentityOrCasProvenByReplay": false,
+  "cloudCpuMeasured": false,
+  "cloudCpuFixProven": false,
+  "cloudD1BytesMeasured": false,
+  "freeBudgetApproved": false,
+  "scheduledCompletionTested": false,
+  "productionChanged": false,
+  "rootCauseEstablished": false,
+  "limits": {
+    "batches": 9,
+    "iterations": 40,
+    "warmup": 10,
+    "cells": 64,
+    "timedOperations": 23040
+  },
+  "method": {
+    "timing": "Serial warmed Node process CPU and wall batches; includes harness, assertions and background threads; not Cloudflare CPU or billing",
+    "replay": "Real phase functions, frozen captured SQLite result objects or JSON.parse of the same envelopes; no SQL execution during timing; not the Cloudflare D1 SDK",
+    "bindings": "Exact SQL and non-UUID bindings checked; UUID identities normalized only for fresh replay tokens and hashes; no transactional or ownership proof",
+    "sizes": "UTF8 JSON of local SQLite result shapes, not native D1 metadata, wire bytes, physical round trips or rows scanned",
+    "controls": "Adapter-only and JSON-roundtrip controls are not full business phases; prepared gate excludes input parsing, SQL, commit, HTTP and authentication",
+    "inference": "No subtraction of timings, no latency threshold assertions, no cold-isolate/GC/JIT or cloud root-cause attribution",
+    "historicalShape": "Synthetic stage counterparts for sequences 145/23/608, not captured historic bodies or isolate state; only one ignored record field padded"
+  },
+  "sourceHashes": {
+    "diagnostics/phase-local-controls.mjs": "f9a087058fca431731b4ec9fcf293e5c7fab97b4472351018544c9461de304fa",
+    "diagnostics/local-sqlite.mjs": "c3bd82db64f1c9d92f15511b598b15ac282fabe1754b71bb415dfd1fbdf302b0",
+    "diagnostics/shard-schema.sql": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "diagnostics/assembly-pair.mjs": "bc15ddb41d2c38332f7e4658fcf8d0709bd3be6e2e5537817dd5c9f5a6668aad",
+    "diagnostics/prepared-evidence.mjs": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8",
+    "diagnostics/runtime-probes.mjs": "d07a8e15ca9488a6e4030e88be219599532e4239048cddf33120737ed31327f4",
+    "storage.mjs": "1ac19d0f6881170810e513f834cfa67a20eb7382651261c9878603e40c1f0432",
+    "validation.mjs": "5cc42fbebdd125f47f1cc40b8668bed774068c4a883c8aa404f267afb03451a0",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af",
+    "market-upload-pair-ab-01-checks-v0.3.6.json": "1772a6fb3d92027dcf977c893677083492c82f2e9102fa6522de7454810b568b",
+    "market-upload-pair-ab-01-baseline-high-cpu-log-correlation-v0.3.6.json": "95a89862509b0e0621ba622ab5eb800fd365735206d0a038ecbda12354fb8b30",
+    "scripts/measure-phase-local-controls.mjs": "1129eaec4074da6233f350c12d8c0113b24e323ea250e34bff82e45b8909e33e"
+  },
+  "fixtures": [
+    {
+      "case": "small-upload",
+      "historicalSequence": 145,
+      "phase": "uploading",
+      "count": 50,
+      "cursor": 102,
+      "mode": "baseline",
+      "padded": false,
+      "selectedRecordBytes": 157,
+      "bodyJsonBytes": 337,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "sdkResultJsonBytes": 1895,
+      "maxReadSdkResultJsonBytes": 1825,
+      "rowArrayJsonBytes": 1833,
+      "tapeSha256": "c899cb36456afabd56ad68f848a3b47e11973356ceb517414541f6be02080cc7",
+      "committedSha256": "29732c215f48640e786b2541f2cd43d69e6473f32f7b195870ffddaf1cebd50d",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 1825,
+          "rowArrayJsonBytes": 1827
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 3,
+          "read": false,
+          "sdkResultJsonBytes": 70,
+          "rowArrayJsonBytes": 6
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "historicalSequence": 145,
+      "phase": "uploading",
+      "count": 50,
+      "cursor": 102,
+      "mode": "assembly-pair",
+      "padded": false,
+      "selectedRecordBytes": 157,
+      "bodyJsonBytes": 337,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "sdkResultJsonBytes": 1895,
+      "maxReadSdkResultJsonBytes": 1825,
+      "rowArrayJsonBytes": 1833,
+      "tapeSha256": "c899cb36456afabd56ad68f848a3b47e11973356ceb517414541f6be02080cc7",
+      "committedSha256": "29732c215f48640e786b2541f2cd43d69e6473f32f7b195870ffddaf1cebd50d",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 1825,
+          "rowArrayJsonBytes": 1827
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 3,
+          "read": false,
+          "sdkResultJsonBytes": 70,
+          "rowArrayJsonBytes": 6
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "historicalSequence": 145,
+      "phase": "uploading",
+      "count": 50,
+      "cursor": 102,
+      "mode": "baseline",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 4280,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "sdkResultJsonBytes": 1895,
+      "maxReadSdkResultJsonBytes": 1825,
+      "rowArrayJsonBytes": 1833,
+      "tapeSha256": "b1f0729eb62ccc6e4ac80e86cb1e4a434585d94c7d39638e247f2045749d5969",
+      "committedSha256": "701cf4dfac022378d0a59c0a2e3aa0a332adeda567a4562e3568ba59675ec7b7",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 1825,
+          "rowArrayJsonBytes": 1827
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 3,
+          "read": false,
+          "sdkResultJsonBytes": 70,
+          "rowArrayJsonBytes": 6
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "historicalSequence": 145,
+      "phase": "uploading",
+      "count": 50,
+      "cursor": 102,
+      "mode": "assembly-pair",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 4280,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "sdkResultJsonBytes": 1895,
+      "maxReadSdkResultJsonBytes": 1825,
+      "rowArrayJsonBytes": 1833,
+      "tapeSha256": "b1f0729eb62ccc6e4ac80e86cb1e4a434585d94c7d39638e247f2045749d5969",
+      "committedSha256": "701cf4dfac022378d0a59c0a2e3aa0a332adeda567a4562e3568ba59675ec7b7",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 1825,
+          "rowArrayJsonBytes": 1827
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 3,
+          "read": false,
+          "sdkResultJsonBytes": 70,
+          "rowArrayJsonBytes": 6
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "historicalSequence": 23,
+      "phase": "assemble",
+      "count": 5,
+      "cursor": 1,
+      "mode": "baseline",
+      "padded": false,
+      "selectedRecordBytes": 253,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "sdkResultJsonBytes": 1836,
+      "maxReadSdkResultJsonBytes": 888,
+      "rowArrayJsonBytes": 1749,
+      "tapeSha256": "4195548a4a04645997326111d2e7b1375cc41be304f7537b788e7f70f07bcca4",
+      "committedSha256": "8f55d9ed2da2e5c91f03bf92ab2df0f8689a266090b1fd1b9eb2e769400c0bf1",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 888,
+          "rowArrayJsonBytes": 890
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 99,
+          "rowArrayJsonBytes": 101
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 14,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 263,
+          "rowArrayJsonBytes": 251
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 319,
+          "rowArrayJsonBytes": 307
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 206,
+          "rowArrayJsonBytes": 194
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "historicalSequence": 23,
+      "phase": "assemble",
+      "count": 5,
+      "cursor": 1,
+      "mode": "assembly-pair",
+      "padded": false,
+      "selectedRecordBytes": 253,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "sdkResultJsonBytes": 1881,
+      "maxReadSdkResultJsonBytes": 888,
+      "rowArrayJsonBytes": 1749,
+      "tapeSha256": "6153ae90b6a0517330acca2a7187e10f487dfc1a97ca67456968aa9848b1a1c4",
+      "committedSha256": "8f55d9ed2da2e5c91f03bf92ab2df0f8689a266090b1fd1b9eb2e769400c0bf1",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 888,
+          "rowArrayJsonBytes": 890
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 99,
+          "rowArrayJsonBytes": 101
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 14,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 263,
+          "rowArrayJsonBytes": 251
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": true,
+          "sdkResultJsonBytes": 570,
+          "rowArrayJsonBytes": 501
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "historicalSequence": 23,
+      "phase": "assemble",
+      "count": 5,
+      "cursor": 1,
+      "mode": "baseline",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "sdkResultJsonBytes": 5683,
+      "maxReadSdkResultJsonBytes": 4166,
+      "rowArrayJsonBytes": 5596,
+      "tapeSha256": "e3c2096ca27dc7b0b048bb8ed5eaa8699b06f194fb343f8c8d378b705d559ba4",
+      "committedSha256": "9bac9e6cc61e580b2648de174bd21972ccc6fcd555989cf37357d58e45fa6834",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 888,
+          "rowArrayJsonBytes": 890
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 99,
+          "rowArrayJsonBytes": 101
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 14,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 263,
+          "rowArrayJsonBytes": 251
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4166,
+          "rowArrayJsonBytes": 4154
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 206,
+          "rowArrayJsonBytes": 194
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "historicalSequence": 23,
+      "phase": "assemble",
+      "count": 5,
+      "cursor": 1,
+      "mode": "assembly-pair",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "sdkResultJsonBytes": 5728,
+      "maxReadSdkResultJsonBytes": 4417,
+      "rowArrayJsonBytes": 5596,
+      "tapeSha256": "84d07fc3348fa4629ff347c97ca2ddd8cbdacaf295a5281cb136d874d0356f78",
+      "committedSha256": "9bac9e6cc61e580b2648de174bd21972ccc6fcd555989cf37357d58e45fa6834",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 888,
+          "rowArrayJsonBytes": 890
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 99,
+          "rowArrayJsonBytes": 101
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 14,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "all",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 263,
+          "rowArrayJsonBytes": 251
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": true,
+          "sdkResultJsonBytes": 4417,
+          "rowArrayJsonBytes": 4348
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "historicalSequence": 608,
+      "phase": "instruments",
+      "count": 5,
+      "cursor": 2,
+      "mode": "baseline",
+      "padded": false,
+      "selectedRecordBytes": 253,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "sdkResultJsonBytes": 1879,
+      "maxReadSdkResultJsonBytes": 891,
+      "rowArrayJsonBytes": 1840,
+      "tapeSha256": "c22fae05237913d25b4d8b8d81511430aee3b3afb414f96239f51fe92681121e",
+      "committedSha256": "54ef181009ca09520f2cf477d7c60e725c482470b563fd7fdf215aeeca73256f",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 891,
+          "rowArrayJsonBytes": 893
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 843,
+          "rowArrayJsonBytes": 845
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 94,
+          "rowArrayJsonBytes": 96
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "historicalSequence": 608,
+      "phase": "instruments",
+      "count": 5,
+      "cursor": 2,
+      "mode": "assembly-pair",
+      "padded": false,
+      "selectedRecordBytes": 253,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "sdkResultJsonBytes": 1879,
+      "maxReadSdkResultJsonBytes": 891,
+      "rowArrayJsonBytes": 1840,
+      "tapeSha256": "c22fae05237913d25b4d8b8d81511430aee3b3afb414f96239f51fe92681121e",
+      "committedSha256": "54ef181009ca09520f2cf477d7c60e725c482470b563fd7fdf215aeeca73256f",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 891,
+          "rowArrayJsonBytes": 893
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 843,
+          "rowArrayJsonBytes": 845
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 94,
+          "rowArrayJsonBytes": 96
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "historicalSequence": 608,
+      "phase": "instruments",
+      "count": 5,
+      "cursor": 2,
+      "mode": "baseline",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "sdkResultJsonBytes": 5726,
+      "maxReadSdkResultJsonBytes": 4690,
+      "rowArrayJsonBytes": 5687,
+      "tapeSha256": "f6152676a31567f862e00eb4ec9d2c1e0a4a566d99d9b047a9dcee7b840ee249",
+      "committedSha256": "a9a4c5899847c6617df6a2287766bc218c86f276cc5d0cbfb9def89123c5545a",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 891,
+          "rowArrayJsonBytes": 893
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4690,
+          "rowArrayJsonBytes": 4692
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 94,
+          "rowArrayJsonBytes": 96
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "historicalSequence": 608,
+      "phase": "instruments",
+      "count": 5,
+      "cursor": 2,
+      "mode": "assembly-pair",
+      "padded": true,
+      "selectedRecordBytes": 4096,
+      "bodyJsonBytes": 87,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "sdkResultJsonBytes": 5726,
+      "maxReadSdkResultJsonBytes": 4690,
+      "rowArrayJsonBytes": 5687,
+      "tapeSha256": "f6152676a31567f862e00eb4ec9d2c1e0a4a566d99d9b047a9dcee7b840ee249",
+      "committedSha256": "a9a4c5899847c6617df6a2287766bc218c86f276cc5d0cbfb9def89123c5545a",
+      "calls": [
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 891,
+          "rowArrayJsonBytes": 893
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4690,
+          "rowArrayJsonBytes": 4692
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 4,
+          "rowArrayJsonBytes": 2
+        },
+        {
+          "operation": "first",
+          "sqlStatements": 1,
+          "read": true,
+          "sdkResultJsonBytes": 94,
+          "rowArrayJsonBytes": 96
+        },
+        {
+          "operation": "batch",
+          "sqlStatements": 2,
+          "read": false,
+          "sdkResultJsonBytes": 47,
+          "rowArrayJsonBytes": 4
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.03193542500000035,
+        "median": 0.04781042500000012,
+        "p95": 0.13159895000000005,
+        "max": 0.13159895000000005
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0337,
+        "median": 0.048125,
+        "p95": 0.08825,
+        "max": 0.08825
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.0629458249999999,
+          "processCpuMsPerOperation": 0.07112500000000001
+        },
+        {
+          "wallMsPerOperation": 0.07681042499999932,
+          "processCpuMsPerOperation": 0.062325
+        },
+        {
+          "wallMsPerOperation": 0.092806250000001,
+          "processCpuMsPerOperation": 0.07654999999999999
+        },
+        {
+          "wallMsPerOperation": 0.13159895000000005,
+          "processCpuMsPerOperation": 0.08825
+        },
+        {
+          "wallMsPerOperation": 0.045138549999998646,
+          "processCpuMsPerOperation": 0.044825
+        },
+        {
+          "wallMsPerOperation": 0.043012500000000384,
+          "processCpuMsPerOperation": 0.04195
+        },
+        {
+          "wallMsPerOperation": 0.04781042500000012,
+          "processCpuMsPerOperation": 0.048125
+        },
+        {
+          "wallMsPerOperation": 0.03193542500000035,
+          "processCpuMsPerOperation": 0.0337
+        },
+        {
+          "wallMsPerOperation": 0.043097899999997934,
+          "processCpuMsPerOperation": 0.042025
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.008396874999999682,
+        "median": 0.009691675000001964,
+        "p95": 0.021133324999999557,
+        "max": 0.021133324999999557
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.008425,
+        "median": 0.00925,
+        "p95": 0.016075,
+        "max": 0.016075
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.012939575000000047,
+          "processCpuMsPerOperation": 0.010925
+        },
+        {
+          "wallMsPerOperation": 0.010849999999999227,
+          "processCpuMsPerOperation": 0.0099
+        },
+        {
+          "wallMsPerOperation": 0.010098949999999718,
+          "processCpuMsPerOperation": 0.0093
+        },
+        {
+          "wallMsPerOperation": 0.021133324999999557,
+          "processCpuMsPerOperation": 0.016075
+        },
+        {
+          "wallMsPerOperation": 0.008410424999999578,
+          "processCpuMsPerOperation": 0.008425
+        },
+        {
+          "wallMsPerOperation": 0.009691675000001964,
+          "processCpuMsPerOperation": 0.009125
+        },
+        {
+          "wallMsPerOperation": 0.009437500000001365,
+          "processCpuMsPerOperation": 0.0092
+        },
+        {
+          "wallMsPerOperation": 0.008396874999999682,
+          "processCpuMsPerOperation": 0.008425
+        },
+        {
+          "wallMsPerOperation": 0.009292699999997467,
+          "processCpuMsPerOperation": 0.00925
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.03780414999999948,
+        "median": 0.053399999999999184,
+        "p95": 0.8037489499999999,
+        "max": 0.8037489499999999
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.040525,
+        "median": 0.0519,
+        "p95": 0.256475,
+        "max": 0.256475
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.8037489499999999,
+          "processCpuMsPerOperation": 0.256475
+        },
+        {
+          "wallMsPerOperation": 0.06731664999999794,
+          "processCpuMsPerOperation": 0.059175
+        },
+        {
+          "wallMsPerOperation": 0.07722187499999791,
+          "processCpuMsPerOperation": 0.0623
+        },
+        {
+          "wallMsPerOperation": 0.053399999999999184,
+          "processCpuMsPerOperation": 0.048325
+        },
+        {
+          "wallMsPerOperation": 0.042130199999999715,
+          "processCpuMsPerOperation": 0.040999999999999995
+        },
+        {
+          "wallMsPerOperation": 0.0609250000000003,
+          "processCpuMsPerOperation": 0.05345
+        },
+        {
+          "wallMsPerOperation": 0.04585937500000057,
+          "processCpuMsPerOperation": 0.0519
+        },
+        {
+          "wallMsPerOperation": 0.03780414999999948,
+          "processCpuMsPerOperation": 0.040525
+        },
+        {
+          "wallMsPerOperation": 0.052988550000003444,
+          "processCpuMsPerOperation": 0.048275
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.011058349999998995,
+        "median": 0.01809272499999679,
+        "p95": 0.0463552,
+        "max": 0.0463552
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.011075,
+        "median": 0.015,
+        "p95": 0.0225,
+        "max": 0.0225
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.0463552,
+          "processCpuMsPerOperation": 0.0225
+        },
+        {
+          "wallMsPerOperation": 0.027169799999998644,
+          "processCpuMsPerOperation": 0.021249999999999998
+        },
+        {
+          "wallMsPerOperation": 0.017735400000000824,
+          "processCpuMsPerOperation": 0.015
+        },
+        {
+          "wallMsPerOperation": 0.015368749999998954,
+          "processCpuMsPerOperation": 0.013300000000000001
+        },
+        {
+          "wallMsPerOperation": 0.024876050000000306,
+          "processCpuMsPerOperation": 0.02095
+        },
+        {
+          "wallMsPerOperation": 0.02495417500000201,
+          "processCpuMsPerOperation": 0.018825
+        },
+        {
+          "wallMsPerOperation": 0.0119072999999986,
+          "processCpuMsPerOperation": 0.01175
+        },
+        {
+          "wallMsPerOperation": 0.011058349999998995,
+          "processCpuMsPerOperation": 0.011075
+        },
+        {
+          "wallMsPerOperation": 0.01809272499999679,
+          "processCpuMsPerOperation": 0.014099999999999998
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.002051025000000095,
+        "median": 0.0024510250000020052,
+        "p95": 0.10980312500000053,
+        "max": 0.10980312500000053
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.00205,
+        "median": 0.00235,
+        "p95": 0.011300000000000001,
+        "max": 0.011300000000000001
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.10980312500000053,
+          "processCpuMsPerOperation": 0.011300000000000001
+        },
+        {
+          "wallMsPerOperation": 0.002282299999998827,
+          "processCpuMsPerOperation": 0.002325
+        },
+        {
+          "wallMsPerOperation": 0.004246875000001182,
+          "processCpuMsPerOperation": 0.0027
+        },
+        {
+          "wallMsPerOperation": 0.0024510250000020052,
+          "processCpuMsPerOperation": 0.00225
+        },
+        {
+          "wallMsPerOperation": 0.002522925000002374,
+          "processCpuMsPerOperation": 0.00245
+        },
+        {
+          "wallMsPerOperation": 0.0023614500000007864,
+          "processCpuMsPerOperation": 0.00235
+        },
+        {
+          "wallMsPerOperation": 0.002051025000000095,
+          "processCpuMsPerOperation": 0.00205
+        },
+        {
+          "wallMsPerOperation": 0.002148975000000064,
+          "processCpuMsPerOperation": 0.00215
+        },
+        {
+          "wallMsPerOperation": 0.003639574999999695,
+          "processCpuMsPerOperation": 0.0033250000000000003
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.03180832500000008,
+        "median": 0.061071875000001795,
+        "p95": 0.24856249999999988,
+        "max": 0.24856249999999988
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.03355,
+        "median": 0.047075,
+        "p95": 0.072175,
+        "max": 0.072175
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.24856249999999988,
+          "processCpuMsPerOperation": 0.071275
+        },
+        {
+          "wallMsPerOperation": 0.08192812499999888,
+          "processCpuMsPerOperation": 0.06755
+        },
+        {
+          "wallMsPerOperation": 0.061071875000001795,
+          "processCpuMsPerOperation": 0.04895
+        },
+        {
+          "wallMsPerOperation": 0.08755207499999926,
+          "processCpuMsPerOperation": 0.072175
+        },
+        {
+          "wallMsPerOperation": 0.05053020000000004,
+          "processCpuMsPerOperation": 0.046400000000000004
+        },
+        {
+          "wallMsPerOperation": 0.03896250000000236,
+          "processCpuMsPerOperation": 0.040225
+        },
+        {
+          "wallMsPerOperation": 0.04966042499999901,
+          "processCpuMsPerOperation": 0.047075
+        },
+        {
+          "wallMsPerOperation": 0.03180832500000008,
+          "processCpuMsPerOperation": 0.03355
+        },
+        {
+          "wallMsPerOperation": 0.06787914999999885,
+          "processCpuMsPerOperation": 0.041275
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.008475000000001388,
+        "median": 0.008901050000000054,
+        "p95": 0.02570414999999855,
+        "max": 0.02570414999999855
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0085,
+        "median": 0.0089,
+        "p95": 0.017625,
+        "max": 0.017625
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.008845850000000155,
+          "processCpuMsPerOperation": 0.0089
+        },
+        {
+          "wallMsPerOperation": 0.02570414999999855,
+          "processCpuMsPerOperation": 0.017625
+        },
+        {
+          "wallMsPerOperation": 0.008901050000000054,
+          "processCpuMsPerOperation": 0.0089
+        },
+        {
+          "wallMsPerOperation": 0.015621874999999364,
+          "processCpuMsPerOperation": 0.01145
+        },
+        {
+          "wallMsPerOperation": 0.008830224999999813,
+          "processCpuMsPerOperation": 0.00865
+        },
+        {
+          "wallMsPerOperation": 0.008549999999999613,
+          "processCpuMsPerOperation": 0.008575000000000001
+        },
+        {
+          "wallMsPerOperation": 0.01011562500000025,
+          "processCpuMsPerOperation": 0.010125
+        },
+        {
+          "wallMsPerOperation": 0.008475000000001388,
+          "processCpuMsPerOperation": 0.0085
+        },
+        {
+          "wallMsPerOperation": 0.013684375000002547,
+          "processCpuMsPerOperation": 0.01055
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.04546562500000277,
+        "median": 0.05578332499999874,
+        "p95": 0.3064718749999997,
+        "max": 0.3064718749999997
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.042075,
+        "median": 0.052700000000000004,
+        "p95": 0.09765,
+        "max": 0.09765
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.3064718749999997,
+          "processCpuMsPerOperation": 0.09765
+        },
+        {
+          "wallMsPerOperation": 0.08288644999999803,
+          "processCpuMsPerOperation": 0.068125
+        },
+        {
+          "wallMsPerOperation": 0.052078124999999885,
+          "processCpuMsPerOperation": 0.04925
+        },
+        {
+          "wallMsPerOperation": 0.06586769999999831,
+          "processCpuMsPerOperation": 0.05600000000000001
+        },
+        {
+          "wallMsPerOperation": 0.0630145749999997,
+          "processCpuMsPerOperation": 0.054575
+        },
+        {
+          "wallMsPerOperation": 0.05578332499999874,
+          "processCpuMsPerOperation": 0.047125
+        },
+        {
+          "wallMsPerOperation": 0.046343749999999774,
+          "processCpuMsPerOperation": 0.052700000000000004
+        },
+        {
+          "wallMsPerOperation": 0.04546562500000277,
+          "processCpuMsPerOperation": 0.042075
+        },
+        {
+          "wallMsPerOperation": 0.050943749999999,
+          "processCpuMsPerOperation": 0.050525
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0111916750000006,
+        "median": 0.016827100000000428,
+        "p95": 0.05615312500000016,
+        "max": 0.05615312500000016
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.011175000000000001,
+        "median": 0.014099999999999998,
+        "p95": 0.0183,
+        "max": 0.0183
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05615312500000016,
+          "processCpuMsPerOperation": 0.0183
+        },
+        {
+          "wallMsPerOperation": 0.019140625,
+          "processCpuMsPerOperation": 0.014849999999999999
+        },
+        {
+          "wallMsPerOperation": 0.014770849999999313,
+          "processCpuMsPerOperation": 0.012975
+        },
+        {
+          "wallMsPerOperation": 0.017474999999998887,
+          "processCpuMsPerOperation": 0.01545
+        },
+        {
+          "wallMsPerOperation": 0.016827100000000428,
+          "processCpuMsPerOperation": 0.014099999999999998
+        },
+        {
+          "wallMsPerOperation": 0.01985520000000065,
+          "processCpuMsPerOperation": 0.01555
+        },
+        {
+          "wallMsPerOperation": 0.0111916750000006,
+          "processCpuMsPerOperation": 0.011175000000000001
+        },
+        {
+          "wallMsPerOperation": 0.013160425000000942,
+          "processCpuMsPerOperation": 0.01305
+        },
+        {
+          "wallMsPerOperation": 0.011554150000000618,
+          "processCpuMsPerOperation": 0.011525
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0020958249999978307,
+        "median": 0.0028479250000003732,
+        "p95": 0.006203124999998977,
+        "max": 0.006203124999998977
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0021000000000000003,
+        "median": 0.0027,
+        "p95": 0.003975,
+        "max": 0.003975
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.0028479250000003732,
+          "processCpuMsPerOperation": 0.002875
+        },
+        {
+          "wallMsPerOperation": 0.003406250000000455,
+          "processCpuMsPerOperation": 0.0028
+        },
+        {
+          "wallMsPerOperation": 0.0028250000000014097,
+          "processCpuMsPerOperation": 0.0025250000000000003
+        },
+        {
+          "wallMsPerOperation": 0.0029062500000009094,
+          "processCpuMsPerOperation": 0.0027
+        },
+        {
+          "wallMsPerOperation": 0.004264600000001906,
+          "processCpuMsPerOperation": 0.00335
+        },
+        {
+          "wallMsPerOperation": 0.006203124999998977,
+          "processCpuMsPerOperation": 0.003975
+        },
+        {
+          "wallMsPerOperation": 0.0021604250000024196,
+          "processCpuMsPerOperation": 0.002175
+        },
+        {
+          "wallMsPerOperation": 0.0021447749999992994,
+          "processCpuMsPerOperation": 0.00215
+        },
+        {
+          "wallMsPerOperation": 0.0020958249999978307,
+          "processCpuMsPerOperation": 0.0021000000000000003
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.04844584999999881,
+        "median": 0.0680510499999997,
+        "p95": 0.941478124999999,
+        "max": 0.941478124999999
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0484,
+        "median": 0.061975,
+        "p95": 0.10405,
+        "max": 0.10405
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.941478124999999,
+          "processCpuMsPerOperation": 0.0989
+        },
+        {
+          "wallMsPerOperation": 0.12220209999999838,
+          "processCpuMsPerOperation": 0.09645000000000001
+        },
+        {
+          "wallMsPerOperation": 0.06465417500000115,
+          "processCpuMsPerOperation": 0.05615
+        },
+        {
+          "wallMsPerOperation": 0.0680510499999997,
+          "processCpuMsPerOperation": 0.061975
+        },
+        {
+          "wallMsPerOperation": 0.0906343750000019,
+          "processCpuMsPerOperation": 0.074375
+        },
+        {
+          "wallMsPerOperation": 0.055994799999999144,
+          "processCpuMsPerOperation": 0.053700000000000005
+        },
+        {
+          "wallMsPerOperation": 0.04844584999999881,
+          "processCpuMsPerOperation": 0.0484
+        },
+        {
+          "wallMsPerOperation": 0.053821874999999866,
+          "processCpuMsPerOperation": 0.0517
+        },
+        {
+          "wallMsPerOperation": 0.10374895000000492,
+          "processCpuMsPerOperation": 0.10405
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.014352099999999268,
+        "median": 0.0180604250000016,
+        "p95": 0.06751667499999883,
+        "max": 0.06751667499999883
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0137,
+        "median": 0.015349999999999999,
+        "p95": 0.026625,
+        "max": 0.026625
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.06751667499999883,
+          "processCpuMsPerOperation": 0.026625
+        },
+        {
+          "wallMsPerOperation": 0.01977707500000179,
+          "processCpuMsPerOperation": 0.016375
+        },
+        {
+          "wallMsPerOperation": 0.03736145000000022,
+          "processCpuMsPerOperation": 0.02595
+        },
+        {
+          "wallMsPerOperation": 0.014372925000000692,
+          "processCpuMsPerOperation": 0.0137
+        },
+        {
+          "wallMsPerOperation": 0.0165239750000012,
+          "processCpuMsPerOperation": 0.01505
+        },
+        {
+          "wallMsPerOperation": 0.014352099999999268,
+          "processCpuMsPerOperation": 0.013900000000000001
+        },
+        {
+          "wallMsPerOperation": 0.0180604250000016,
+          "processCpuMsPerOperation": 0.015349999999999999
+        },
+        {
+          "wallMsPerOperation": 0.014769774999996344,
+          "processCpuMsPerOperation": 0.014099999999999998
+        },
+        {
+          "wallMsPerOperation": 0.018764600000002928,
+          "processCpuMsPerOperation": 0.016800000000000002
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.04903437499999654,
+        "median": 0.08648125000000277,
+        "p95": 0.350002074999999,
+        "max": 0.350002074999999
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.050124999999999996,
+        "median": 0.071975,
+        "p95": 0.111425,
+        "max": 0.111425
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.350002074999999,
+          "processCpuMsPerOperation": 0.10105
+        },
+        {
+          "wallMsPerOperation": 0.10915832500000136,
+          "processCpuMsPerOperation": 0.083375
+        },
+        {
+          "wallMsPerOperation": 0.14237187500000062,
+          "processCpuMsPerOperation": 0.111425
+        },
+        {
+          "wallMsPerOperation": 0.07984375000000057,
+          "processCpuMsPerOperation": 0.06815
+        },
+        {
+          "wallMsPerOperation": 0.08790417499999989,
+          "processCpuMsPerOperation": 0.071975
+        },
+        {
+          "wallMsPerOperation": 0.08648125000000277,
+          "processCpuMsPerOperation": 0.07235
+        },
+        {
+          "wallMsPerOperation": 0.0645635249999998,
+          "processCpuMsPerOperation": 0.0626
+        },
+        {
+          "wallMsPerOperation": 0.06813750000000027,
+          "processCpuMsPerOperation": 0.0602
+        },
+        {
+          "wallMsPerOperation": 0.04903437499999654,
+          "processCpuMsPerOperation": 0.050124999999999996
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.01756460000000004,
+        "median": 0.027559374999998453,
+        "p95": 0.03381875000000036,
+        "max": 0.03381875000000036
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.017025000000000002,
+        "median": 0.018525,
+        "p95": 0.027600000000000003,
+        "max": 0.027600000000000003
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.032557300000000566,
+          "processCpuMsPerOperation": 0.01825
+        },
+        {
+          "wallMsPerOperation": 0.032696875000002026,
+          "processCpuMsPerOperation": 0.027025
+        },
+        {
+          "wallMsPerOperation": 0.03381875000000036,
+          "processCpuMsPerOperation": 0.027600000000000003
+        },
+        {
+          "wallMsPerOperation": 0.027559374999998453,
+          "processCpuMsPerOperation": 0.0224
+        },
+        {
+          "wallMsPerOperation": 0.01756460000000004,
+          "processCpuMsPerOperation": 0.017025000000000002
+        },
+        {
+          "wallMsPerOperation": 0.029311449999997307,
+          "processCpuMsPerOperation": 0.02295
+        },
+        {
+          "wallMsPerOperation": 0.020085400000002095,
+          "processCpuMsPerOperation": 0.018525
+        },
+        {
+          "wallMsPerOperation": 0.018456249999997,
+          "processCpuMsPerOperation": 0.017499999999999998
+        },
+        {
+          "wallMsPerOperation": 0.018543750000003457,
+          "processCpuMsPerOperation": 0.018
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "baseline",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.00383957500000065,
+        "median": 0.004283325000000104,
+        "p95": 0.00950625000000116,
+        "max": 0.00950625000000116
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.00385,
+        "median": 0.00405,
+        "p95": 0.009125,
+        "max": 0.009125
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.004247900000000015,
+          "processCpuMsPerOperation": 0.00405
+        },
+        {
+          "wallMsPerOperation": 0.004890625000001592,
+          "processCpuMsPerOperation": 0.00395
+        },
+        {
+          "wallMsPerOperation": 0.00950625000000116,
+          "processCpuMsPerOperation": 0.009125
+        },
+        {
+          "wallMsPerOperation": 0.005134375000000091,
+          "processCpuMsPerOperation": 0.00415
+        },
+        {
+          "wallMsPerOperation": 0.003992700000000582,
+          "processCpuMsPerOperation": 0.00395
+        },
+        {
+          "wallMsPerOperation": 0.004438550000000418,
+          "processCpuMsPerOperation": 0.004325
+        },
+        {
+          "wallMsPerOperation": 0.00383957500000065,
+          "processCpuMsPerOperation": 0.00385
+        },
+        {
+          "wallMsPerOperation": 0.003919799999999895,
+          "processCpuMsPerOperation": 0.00385
+        },
+        {
+          "wallMsPerOperation": 0.004283325000000104,
+          "processCpuMsPerOperation": 0.004175
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.05275727499999903,
+        "median": 0.09266562500000078,
+        "p95": 0.20540417500000102,
+        "max": 0.20540417500000102
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.052925,
+        "median": 0.07730000000000001,
+        "p95": 0.0878,
+        "max": 0.0878
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.20540417500000102,
+          "processCpuMsPerOperation": 0.084875
+        },
+        {
+          "wallMsPerOperation": 0.07323959999999943,
+          "processCpuMsPerOperation": 0.065025
+        },
+        {
+          "wallMsPerOperation": 0.0988958249999996,
+          "processCpuMsPerOperation": 0.0878
+        },
+        {
+          "wallMsPerOperation": 0.10486562500000218,
+          "processCpuMsPerOperation": 0.086725
+        },
+        {
+          "wallMsPerOperation": 0.09266562500000078,
+          "processCpuMsPerOperation": 0.07730000000000001
+        },
+        {
+          "wallMsPerOperation": 0.09277500000000032,
+          "processCpuMsPerOperation": 0.08305
+        },
+        {
+          "wallMsPerOperation": 0.07440207500000043,
+          "processCpuMsPerOperation": 0.063925
+        },
+        {
+          "wallMsPerOperation": 0.05275727499999903,
+          "processCpuMsPerOperation": 0.052925
+        },
+        {
+          "wallMsPerOperation": 0.06751562499999864,
+          "processCpuMsPerOperation": 0.060024999999999995
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.01318437500000016,
+        "median": 0.019721874999999046,
+        "p95": 0.06441875000000011,
+        "max": 0.06441875000000011
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.013175000000000001,
+        "median": 0.01685,
+        "p95": 0.0392,
+        "max": 0.0392
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.06441875000000011,
+          "processCpuMsPerOperation": 0.027525
+        },
+        {
+          "wallMsPerOperation": 0.024393749999998705,
+          "processCpuMsPerOperation": 0.020025
+        },
+        {
+          "wallMsPerOperation": 0.02054582499999924,
+          "processCpuMsPerOperation": 0.01685
+        },
+        {
+          "wallMsPerOperation": 0.017078125000000454,
+          "processCpuMsPerOperation": 0.016125
+        },
+        {
+          "wallMsPerOperation": 0.014238524999998958,
+          "processCpuMsPerOperation": 0.013900000000000001
+        },
+        {
+          "wallMsPerOperation": 0.023864575000001765,
+          "processCpuMsPerOperation": 0.0392
+        },
+        {
+          "wallMsPerOperation": 0.01318437500000016,
+          "processCpuMsPerOperation": 0.013175000000000001
+        },
+        {
+          "wallMsPerOperation": 0.013512499999995953,
+          "processCpuMsPerOperation": 0.01345
+        },
+        {
+          "wallMsPerOperation": 0.019721874999999046,
+          "processCpuMsPerOperation": 0.016925000000000003
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0569791500000008,
+        "median": 0.07456562500000104,
+        "p95": 0.1524458249999981,
+        "max": 0.1524458249999981
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0578,
+        "median": 0.07765,
+        "p95": 0.20895000000000002,
+        "max": 0.20895000000000002
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.07456562500000104,
+          "processCpuMsPerOperation": 0.07765
+        },
+        {
+          "wallMsPerOperation": 0.12767499999999926,
+          "processCpuMsPerOperation": 0.104525
+        },
+        {
+          "wallMsPerOperation": 0.11781249999999943,
+          "processCpuMsPerOperation": 0.09459999999999999
+        },
+        {
+          "wallMsPerOperation": 0.1524458249999981,
+          "processCpuMsPerOperation": 0.12855
+        },
+        {
+          "wallMsPerOperation": 0.05986874999999827,
+          "processCpuMsPerOperation": 0.0578
+        },
+        {
+          "wallMsPerOperation": 0.12022499999999922,
+          "processCpuMsPerOperation": 0.20895000000000002
+        },
+        {
+          "wallMsPerOperation": 0.0701822749999991,
+          "processCpuMsPerOperation": 0.06684999999999999
+        },
+        {
+          "wallMsPerOperation": 0.06680937499999687,
+          "processCpuMsPerOperation": 0.060375
+        },
+        {
+          "wallMsPerOperation": 0.0569791500000008,
+          "processCpuMsPerOperation": 0.061399999999999996
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.016206250000001886,
+        "median": 0.024945824999997514,
+        "p95": 0.048753125000000355,
+        "max": 0.048753125000000355
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.016225,
+        "median": 0.0206,
+        "p95": 0.0501,
+        "max": 0.0501
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.048753125000000355,
+          "processCpuMsPerOperation": 0.026574999999999998
+        },
+        {
+          "wallMsPerOperation": 0.026263524999998823,
+          "processCpuMsPerOperation": 0.0206
+        },
+        {
+          "wallMsPerOperation": 0.028918749999999705,
+          "processCpuMsPerOperation": 0.023425
+        },
+        {
+          "wallMsPerOperation": 0.03225000000000193,
+          "processCpuMsPerOperation": 0.0317
+        },
+        {
+          "wallMsPerOperation": 0.024945824999997514,
+          "processCpuMsPerOperation": 0.020425
+        },
+        {
+          "wallMsPerOperation": 0.023317699999998352,
+          "processCpuMsPerOperation": 0.0501
+        },
+        {
+          "wallMsPerOperation": 0.016206250000001886,
+          "processCpuMsPerOperation": 0.016225
+        },
+        {
+          "wallMsPerOperation": 0.017574999999999362,
+          "processCpuMsPerOperation": 0.017150000000000002
+        },
+        {
+          "wallMsPerOperation": 0.01748437500000364,
+          "processCpuMsPerOperation": 0.017349999999999997
+        }
+      ]
+    },
+    {
+      "case": "small-upload",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0036010250000003906,
+        "median": 0.004375000000001706,
+        "p95": 0.21608647500000017,
+        "max": 0.21608647500000017
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0036249999999999998,
+        "median": 0.0042250000000000005,
+        "p95": 0.013800000000000002,
+        "max": 0.013800000000000002
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.21608647500000017,
+          "processCpuMsPerOperation": 0.013800000000000002
+        },
+        {
+          "wallMsPerOperation": 0.0036010250000003906,
+          "processCpuMsPerOperation": 0.0036249999999999998
+        },
+        {
+          "wallMsPerOperation": 0.004286450000000741,
+          "processCpuMsPerOperation": 0.0042250000000000005
+        },
+        {
+          "wallMsPerOperation": 0.008004175000002079,
+          "processCpuMsPerOperation": 0.00805
+        },
+        {
+          "wallMsPerOperation": 0.004375000000001706,
+          "processCpuMsPerOperation": 0.0042250000000000005
+        },
+        {
+          "wallMsPerOperation": 0.003911474999998177,
+          "processCpuMsPerOperation": 0.003875
+        },
+        {
+          "wallMsPerOperation": 0.003741675000000555,
+          "processCpuMsPerOperation": 0.0037749999999999997
+        },
+        {
+          "wallMsPerOperation": 0.008190624999997453,
+          "processCpuMsPerOperation": 0.006225
+        },
+        {
+          "wallMsPerOperation": 0.005438550000002351,
+          "processCpuMsPerOperation": 0.006500000000000001
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02207707499999856,
+        "median": 0.04118645000000072,
+        "p95": 0.20231145000000056,
+        "max": 0.20231145000000056
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.021975,
+        "median": 0.038650000000000004,
+        "p95": 0.06945,
+        "max": 0.06945
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.20231145000000056,
+          "processCpuMsPerOperation": 0.06945
+        },
+        {
+          "wallMsPerOperation": 0.04118645000000072,
+          "processCpuMsPerOperation": 0.065925
+        },
+        {
+          "wallMsPerOperation": 0.03571979999999826,
+          "processCpuMsPerOperation": 0.04155
+        },
+        {
+          "wallMsPerOperation": 0.04462397500000179,
+          "processCpuMsPerOperation": 0.038650000000000004
+        },
+        {
+          "wallMsPerOperation": 0.04570207500000265,
+          "processCpuMsPerOperation": 0.039650000000000005
+        },
+        {
+          "wallMsPerOperation": 0.02450210000000084,
+          "processCpuMsPerOperation": 0.038175
+        },
+        {
+          "wallMsPerOperation": 0.042210399999999024,
+          "processCpuMsPerOperation": 0.034949999999999995
+        },
+        {
+          "wallMsPerOperation": 0.028276049999999487,
+          "processCpuMsPerOperation": 0.025974999999999998
+        },
+        {
+          "wallMsPerOperation": 0.02207707499999856,
+          "processCpuMsPerOperation": 0.021975
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.01598332500000197,
+        "median": 0.02565414999999973,
+        "p95": 0.04221875000000068,
+        "max": 0.04221875000000068
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0159,
+        "median": 0.022675,
+        "p95": 0.045175,
+        "max": 0.045175
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.04159582499999885,
+          "processCpuMsPerOperation": 0.038525
+        },
+        {
+          "wallMsPerOperation": 0.026884374999997362,
+          "processCpuMsPerOperation": 0.041875
+        },
+        {
+          "wallMsPerOperation": 0.02565414999999973,
+          "processCpuMsPerOperation": 0.022675
+        },
+        {
+          "wallMsPerOperation": 0.03630624999999839,
+          "processCpuMsPerOperation": 0.026750000000000003
+        },
+        {
+          "wallMsPerOperation": 0.04221875000000068,
+          "processCpuMsPerOperation": 0.045175
+        },
+        {
+          "wallMsPerOperation": 0.017577099999999745,
+          "processCpuMsPerOperation": 0.01805
+        },
+        {
+          "wallMsPerOperation": 0.016728125000000205,
+          "processCpuMsPerOperation": 0.016625
+        },
+        {
+          "wallMsPerOperation": 0.01598332500000197,
+          "processCpuMsPerOperation": 0.0159
+        },
+        {
+          "wallMsPerOperation": 0.017951049999999212,
+          "processCpuMsPerOperation": 0.01795
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.026078124999997954,
+        "median": 0.03879062500000145,
+        "p95": 0.10203437500000093,
+        "max": 0.10203437500000093
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.025750000000000002,
+        "median": 0.0375,
+        "p95": 0.07665,
+        "max": 0.07665
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.10203437500000093,
+          "processCpuMsPerOperation": 0.07665
+        },
+        {
+          "wallMsPerOperation": 0.03879062500000145,
+          "processCpuMsPerOperation": 0.0375
+        },
+        {
+          "wallMsPerOperation": 0.044143750000000634,
+          "processCpuMsPerOperation": 0.0383
+        },
+        {
+          "wallMsPerOperation": 0.07065624999999898,
+          "processCpuMsPerOperation": 0.048625
+        },
+        {
+          "wallMsPerOperation": 0.07547602500000039,
+          "processCpuMsPerOperation": 0.05902500000000001
+        },
+        {
+          "wallMsPerOperation": 0.027878124999998023,
+          "processCpuMsPerOperation": 0.0268
+        },
+        {
+          "wallMsPerOperation": 0.029513550000001488,
+          "processCpuMsPerOperation": 0.03015
+        },
+        {
+          "wallMsPerOperation": 0.026078124999997954,
+          "processCpuMsPerOperation": 0.025750000000000002
+        },
+        {
+          "wallMsPerOperation": 0.026178125000001273,
+          "processCpuMsPerOperation": 0.034
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02216875000000016,
+        "median": 0.03385312499999884,
+        "p95": 0.05540102500000046,
+        "max": 0.05540102500000046
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.020775,
+        "median": 0.028599999999999997,
+        "p95": 0.045375,
+        "max": 0.045375
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.04727604999999926,
+          "processCpuMsPerOperation": 0.0443
+        },
+        {
+          "wallMsPerOperation": 0.03364167499999837,
+          "processCpuMsPerOperation": 0.02395
+        },
+        {
+          "wallMsPerOperation": 0.03385312499999884,
+          "processCpuMsPerOperation": 0.028599999999999997
+        },
+        {
+          "wallMsPerOperation": 0.05540102500000046,
+          "processCpuMsPerOperation": 0.045375
+        },
+        {
+          "wallMsPerOperation": 0.045908324999999195,
+          "processCpuMsPerOperation": 0.03375
+        },
+        {
+          "wallMsPerOperation": 0.04586874999999964,
+          "processCpuMsPerOperation": 0.043
+        },
+        {
+          "wallMsPerOperation": 0.02216875000000016,
+          "processCpuMsPerOperation": 0.020775
+        },
+        {
+          "wallMsPerOperation": 0.024686450000001515,
+          "processCpuMsPerOperation": 0.0236
+        },
+        {
+          "wallMsPerOperation": 0.025377100000002883,
+          "processCpuMsPerOperation": 0.0242
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.003726050000000214,
+        "median": 0.004461450000002287,
+        "p95": 0.010719800000001101,
+        "max": 0.010719800000001101
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.003725,
+        "median": 0.004025,
+        "p95": 0.009675,
+        "max": 0.009675
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.01023645000000073,
+          "processCpuMsPerOperation": 0.009675
+        },
+        {
+          "wallMsPerOperation": 0.0040531249999986585,
+          "processCpuMsPerOperation": 0.004025
+        },
+        {
+          "wallMsPerOperation": 0.003819799999999418,
+          "processCpuMsPerOperation": 0.003825
+        },
+        {
+          "wallMsPerOperation": 0.010719800000001101,
+          "processCpuMsPerOperation": 0.0076749999999999995
+        },
+        {
+          "wallMsPerOperation": 0.008667700000000878,
+          "processCpuMsPerOperation": 0.007825
+        },
+        {
+          "wallMsPerOperation": 0.008779150000000869,
+          "processCpuMsPerOperation": 0.008775
+        },
+        {
+          "wallMsPerOperation": 0.003726050000000214,
+          "processCpuMsPerOperation": 0.003725
+        },
+        {
+          "wallMsPerOperation": 0.004065624999998363,
+          "processCpuMsPerOperation": 0.003975
+        },
+        {
+          "wallMsPerOperation": 0.004461450000002287,
+          "processCpuMsPerOperation": 0.004025
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.020178125000001046,
+        "median": 0.04024270000000172,
+        "p95": 0.05827187499999979,
+        "max": 0.05827187499999979
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.02,
+        "median": 0.028975,
+        "p95": 0.054125,
+        "max": 0.054125
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05827187499999979,
+          "processCpuMsPerOperation": 0.054125
+        },
+        {
+          "wallMsPerOperation": 0.027815625000002342,
+          "processCpuMsPerOperation": 0.025174999999999996
+        },
+        {
+          "wallMsPerOperation": 0.031212499999998044,
+          "processCpuMsPerOperation": 0.026350000000000002
+        },
+        {
+          "wallMsPerOperation": 0.05423020000000065,
+          "processCpuMsPerOperation": 0.040600000000000004
+        },
+        {
+          "wallMsPerOperation": 0.055835425000000785,
+          "processCpuMsPerOperation": 0.028975
+        },
+        {
+          "wallMsPerOperation": 0.04881562500000029,
+          "processCpuMsPerOperation": 0.040575
+        },
+        {
+          "wallMsPerOperation": 0.04024270000000172,
+          "processCpuMsPerOperation": 0.0299
+        },
+        {
+          "wallMsPerOperation": 0.020178125000001046,
+          "processCpuMsPerOperation": 0.02
+        },
+        {
+          "wallMsPerOperation": 0.02037914999999657,
+          "processCpuMsPerOperation": 0.020399999999999998
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.015526024999996935,
+        "median": 0.02889062499999966,
+        "p95": 0.042875000000000794,
+        "max": 0.042875000000000794
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.015525,
+        "median": 0.02245,
+        "p95": 0.040025,
+        "max": 0.040025
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.039903125000000726,
+          "processCpuMsPerOperation": 0.038125
+        },
+        {
+          "wallMsPerOperation": 0.03501875000000041,
+          "processCpuMsPerOperation": 0.027500000000000004
+        },
+        {
+          "wallMsPerOperation": 0.021053124999997407,
+          "processCpuMsPerOperation": 0.019525
+        },
+        {
+          "wallMsPerOperation": 0.03938644999999781,
+          "processCpuMsPerOperation": 0.029249999999999998
+        },
+        {
+          "wallMsPerOperation": 0.042875000000000794,
+          "processCpuMsPerOperation": 0.040025
+        },
+        {
+          "wallMsPerOperation": 0.0245833250000004,
+          "processCpuMsPerOperation": 0.020175000000000002
+        },
+        {
+          "wallMsPerOperation": 0.02889062499999966,
+          "processCpuMsPerOperation": 0.02245
+        },
+        {
+          "wallMsPerOperation": 0.015526024999996935,
+          "processCpuMsPerOperation": 0.015525
+        },
+        {
+          "wallMsPerOperation": 0.016270825000003698,
+          "processCpuMsPerOperation": 0.016125
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.025134374999998953,
+        "median": 0.05040937499999813,
+        "p95": 0.06517292499999883,
+        "max": 0.06517292499999883
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.024975,
+        "median": 0.042675000000000005,
+        "p95": 0.0497,
+        "max": 0.0497
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05809687500000109,
+          "processCpuMsPerOperation": 0.0497
+        },
+        {
+          "wallMsPerOperation": 0.05040937499999813,
+          "processCpuMsPerOperation": 0.042675000000000005
+        },
+        {
+          "wallMsPerOperation": 0.034478125000001116,
+          "processCpuMsPerOperation": 0.029249999999999998
+        },
+        {
+          "wallMsPerOperation": 0.05153749999999775,
+          "processCpuMsPerOperation": 0.044024999999999995
+        },
+        {
+          "wallMsPerOperation": 0.054917699999998605,
+          "processCpuMsPerOperation": 0.045024999999999996
+        },
+        {
+          "wallMsPerOperation": 0.06517292499999883,
+          "processCpuMsPerOperation": 0.042675000000000005
+        },
+        {
+          "wallMsPerOperation": 0.040601050000000784,
+          "processCpuMsPerOperation": 0.0398
+        },
+        {
+          "wallMsPerOperation": 0.025134374999998953,
+          "processCpuMsPerOperation": 0.024975
+        },
+        {
+          "wallMsPerOperation": 0.026376050000004626,
+          "processCpuMsPerOperation": 0.02585
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.022081250000002228,
+        "median": 0.03357812499999966,
+        "p95": 0.05203644999999994,
+        "max": 0.05203644999999994
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.022925,
+        "median": 0.028699999999999996,
+        "p95": 0.040925,
+        "max": 0.040925
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05203644999999994,
+          "processCpuMsPerOperation": 0.040925
+        },
+        {
+          "wallMsPerOperation": 0.03477292499999862,
+          "processCpuMsPerOperation": 0.031125000000000003
+        },
+        {
+          "wallMsPerOperation": 0.029754149999999414,
+          "processCpuMsPerOperation": 0.028699999999999996
+        },
+        {
+          "wallMsPerOperation": 0.03782394999999781,
+          "processCpuMsPerOperation": 0.031424999999999995
+        },
+        {
+          "wallMsPerOperation": 0.03357812499999966,
+          "processCpuMsPerOperation": 0.026475
+        },
+        {
+          "wallMsPerOperation": 0.03704687499999863,
+          "processCpuMsPerOperation": 0.028825
+        },
+        {
+          "wallMsPerOperation": 0.030603125000001796,
+          "processCpuMsPerOperation": 0.025224999999999997
+        },
+        {
+          "wallMsPerOperation": 0.0309270999999967,
+          "processCpuMsPerOperation": 0.027800000000000002
+        },
+        {
+          "wallMsPerOperation": 0.022081250000002228,
+          "processCpuMsPerOperation": 0.022925
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0036875000000009097,
+        "median": 0.008753125000001204,
+        "p95": 0.014170824999999354,
+        "max": 0.014170824999999354
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0036999999999999997,
+        "median": 0.007075,
+        "p95": 0.010775,
+        "max": 0.010775
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.009630199999999433,
+          "processCpuMsPerOperation": 0.0070999999999999995
+        },
+        {
+          "wallMsPerOperation": 0.010441649999998503,
+          "processCpuMsPerOperation": 0.007174999999999999
+        },
+        {
+          "wallMsPerOperation": 0.014170824999999354,
+          "processCpuMsPerOperation": 0.007975
+        },
+        {
+          "wallMsPerOperation": 0.007903125000001409,
+          "processCpuMsPerOperation": 0.007075
+        },
+        {
+          "wallMsPerOperation": 0.008753125000001204,
+          "processCpuMsPerOperation": 0.006725
+        },
+        {
+          "wallMsPerOperation": 0.004072899999999891,
+          "processCpuMsPerOperation": 0.004
+        },
+        {
+          "wallMsPerOperation": 0.003894800000000487,
+          "processCpuMsPerOperation": 0.0039
+        },
+        {
+          "wallMsPerOperation": 0.01096667500000308,
+          "processCpuMsPerOperation": 0.010775
+        },
+        {
+          "wallMsPerOperation": 0.0036875000000009097,
+          "processCpuMsPerOperation": 0.0036999999999999997
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.027202099999999518,
+        "median": 0.05576147499999991,
+        "p95": 0.7507427250000006,
+        "max": 0.7507427250000006
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.027225,
+        "median": 0.0443,
+        "p95": 0.1237,
+        "max": 0.1237
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.7507427250000006,
+          "processCpuMsPerOperation": 0.1237
+        },
+        {
+          "wallMsPerOperation": 0.05645727500000106,
+          "processCpuMsPerOperation": 0.049125
+        },
+        {
+          "wallMsPerOperation": 0.05576147499999991,
+          "processCpuMsPerOperation": 0.0443
+        },
+        {
+          "wallMsPerOperation": 0.05908750000000111,
+          "processCpuMsPerOperation": 0.046975
+        },
+        {
+          "wallMsPerOperation": 0.07174479999999903,
+          "processCpuMsPerOperation": 0.060075
+        },
+        {
+          "wallMsPerOperation": 0.050415625000002254,
+          "processCpuMsPerOperation": 0.043925
+        },
+        {
+          "wallMsPerOperation": 0.03184062499999811,
+          "processCpuMsPerOperation": 0.030225000000000002
+        },
+        {
+          "wallMsPerOperation": 0.041241674999997716,
+          "processCpuMsPerOperation": 0.03715
+        },
+        {
+          "wallMsPerOperation": 0.027202099999999518,
+          "processCpuMsPerOperation": 0.027225
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02177394999999933,
+        "median": 0.029207275000000265,
+        "p95": 0.05135207499999979,
+        "max": 0.05135207499999979
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.021425,
+        "median": 0.03055,
+        "p95": 0.05635,
+        "max": 0.05635
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05135207499999979,
+          "processCpuMsPerOperation": 0.05635
+        },
+        {
+          "wallMsPerOperation": 0.029207275000000265,
+          "processCpuMsPerOperation": 0.025275
+        },
+        {
+          "wallMsPerOperation": 0.03481249999999818,
+          "processCpuMsPerOperation": 0.03055
+        },
+        {
+          "wallMsPerOperation": 0.024535424999999122,
+          "processCpuMsPerOperation": 0.024125
+        },
+        {
+          "wallMsPerOperation": 0.04224897500000111,
+          "processCpuMsPerOperation": 0.036975
+        },
+        {
+          "wallMsPerOperation": 0.03878542500000037,
+          "processCpuMsPerOperation": 0.035475
+        },
+        {
+          "wallMsPerOperation": 0.02288542500000119,
+          "processCpuMsPerOperation": 0.023725
+        },
+        {
+          "wallMsPerOperation": 0.022490625000000364,
+          "processCpuMsPerOperation": 0.021425
+        },
+        {
+          "wallMsPerOperation": 0.02177394999999933,
+          "processCpuMsPerOperation": 0.038274999999999997
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.034584375000002866,
+        "median": 0.05261770000000041,
+        "p95": 0.0914458499999995,
+        "max": 0.0914458499999995
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.034949999999999995,
+        "median": 0.055900000000000005,
+        "p95": 0.10347500000000001,
+        "max": 0.10347500000000001
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.0914458499999995,
+          "processCpuMsPerOperation": 0.071025
+        },
+        {
+          "wallMsPerOperation": 0.05261770000000041,
+          "processCpuMsPerOperation": 0.0427
+        },
+        {
+          "wallMsPerOperation": 0.05458750000000236,
+          "processCpuMsPerOperation": 0.055900000000000005
+        },
+        {
+          "wallMsPerOperation": 0.04490727499999991,
+          "processCpuMsPerOperation": 0.0403
+        },
+        {
+          "wallMsPerOperation": 0.0724447749999996,
+          "processCpuMsPerOperation": 0.060375
+        },
+        {
+          "wallMsPerOperation": 0.08125937499999906,
+          "processCpuMsPerOperation": 0.066225
+        },
+        {
+          "wallMsPerOperation": 0.04292602499999987,
+          "processCpuMsPerOperation": 0.04085
+        },
+        {
+          "wallMsPerOperation": 0.034584375000002866,
+          "processCpuMsPerOperation": 0.034949999999999995
+        },
+        {
+          "wallMsPerOperation": 0.04930937500000141,
+          "processCpuMsPerOperation": 0.10347500000000001
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.026303124999998317,
+        "median": 0.03928854999999913,
+        "p95": 0.07194999999999965,
+        "max": 0.07194999999999965
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0263,
+        "median": 0.0438,
+        "p95": 0.05620000000000001,
+        "max": 0.05620000000000001
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.07194999999999965,
+          "processCpuMsPerOperation": 0.05620000000000001
+        },
+        {
+          "wallMsPerOperation": 0.03928854999999913,
+          "processCpuMsPerOperation": 0.034949999999999995
+        },
+        {
+          "wallMsPerOperation": 0.042621875000000385,
+          "processCpuMsPerOperation": 0.048325
+        },
+        {
+          "wallMsPerOperation": 0.05734584999999868,
+          "processCpuMsPerOperation": 0.0438
+        },
+        {
+          "wallMsPerOperation": 0.031851050000000214,
+          "processCpuMsPerOperation": 0.0315
+        },
+        {
+          "wallMsPerOperation": 0.0712989499999992,
+          "processCpuMsPerOperation": 0.04765
+        },
+        {
+          "wallMsPerOperation": 0.03105417499999987,
+          "processCpuMsPerOperation": 0.028625
+        },
+        {
+          "wallMsPerOperation": 0.026303124999998317,
+          "processCpuMsPerOperation": 0.0263
+        },
+        {
+          "wallMsPerOperation": 0.03231562500000109,
+          "processCpuMsPerOperation": 0.0442
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "baseline",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005162500000000137,
+        "median": 0.006322900000003529,
+        "p95": 0.012684375000000614,
+        "max": 0.012684375000000614
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.005175,
+        "median": 0.0059499999999999996,
+        "p95": 0.011325,
+        "max": 0.011325
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.008048974999999814,
+          "processCpuMsPerOperation": 0.007525
+        },
+        {
+          "wallMsPerOperation": 0.009146874999999,
+          "processCpuMsPerOperation": 0.007000000000000001
+        },
+        {
+          "wallMsPerOperation": 0.005764575000000605,
+          "processCpuMsPerOperation": 0.005775000000000001
+        },
+        {
+          "wallMsPerOperation": 0.007961474999999042,
+          "processCpuMsPerOperation": 0.0081
+        },
+        {
+          "wallMsPerOperation": 0.005903125000000386,
+          "processCpuMsPerOperation": 0.0055
+        },
+        {
+          "wallMsPerOperation": 0.012684375000000614,
+          "processCpuMsPerOperation": 0.011325
+        },
+        {
+          "wallMsPerOperation": 0.00536354999999844,
+          "processCpuMsPerOperation": 0.005375
+        },
+        {
+          "wallMsPerOperation": 0.005162500000000137,
+          "processCpuMsPerOperation": 0.005175
+        },
+        {
+          "wallMsPerOperation": 0.006322900000003529,
+          "processCpuMsPerOperation": 0.0059499999999999996
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.028104175000001418,
+        "median": 0.04038542499999949,
+        "p95": 0.06670312500000079,
+        "max": 0.06670312500000079
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.028825,
+        "median": 0.034875,
+        "p95": 0.053474999999999995,
+        "max": 0.053474999999999995
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05179687500000085,
+          "processCpuMsPerOperation": 0.053474999999999995
+        },
+        {
+          "wallMsPerOperation": 0.04038542499999949,
+          "processCpuMsPerOperation": 0.034100000000000005
+        },
+        {
+          "wallMsPerOperation": 0.055473950000001084,
+          "processCpuMsPerOperation": 0.04335
+        },
+        {
+          "wallMsPerOperation": 0.03536457499999983,
+          "processCpuMsPerOperation": 0.0313
+        },
+        {
+          "wallMsPerOperation": 0.04056667499999946,
+          "processCpuMsPerOperation": 0.034875
+        },
+        {
+          "wallMsPerOperation": 0.06670312500000079,
+          "processCpuMsPerOperation": 0.0458
+        },
+        {
+          "wallMsPerOperation": 0.030190625000000183,
+          "processCpuMsPerOperation": 0.030725000000000002
+        },
+        {
+          "wallMsPerOperation": 0.028104175000001418,
+          "processCpuMsPerOperation": 0.028825
+        },
+        {
+          "wallMsPerOperation": 0.038340625000000725,
+          "processCpuMsPerOperation": 0.03505
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.020281249999999317,
+        "median": 0.03381249999999909,
+        "p95": 0.047539599999998926,
+        "max": 0.047539599999998926
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.020275,
+        "median": 0.02645,
+        "p95": 0.044725,
+        "max": 0.044725
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.046609374999999884,
+          "processCpuMsPerOperation": 0.044725
+        },
+        {
+          "wallMsPerOperation": 0.04561874999999986,
+          "processCpuMsPerOperation": 0.03805
+        },
+        {
+          "wallMsPerOperation": 0.047539599999998926,
+          "processCpuMsPerOperation": 0.031974999999999996
+        },
+        {
+          "wallMsPerOperation": 0.028821874999999865,
+          "processCpuMsPerOperation": 0.023925
+        },
+        {
+          "wallMsPerOperation": 0.03417187499999841,
+          "processCpuMsPerOperation": 0.030449999999999998
+        },
+        {
+          "wallMsPerOperation": 0.03381249999999909,
+          "processCpuMsPerOperation": 0.02645
+        },
+        {
+          "wallMsPerOperation": 0.026402074999998602,
+          "processCpuMsPerOperation": 0.0236
+        },
+        {
+          "wallMsPerOperation": 0.020281249999999317,
+          "processCpuMsPerOperation": 0.020275
+        },
+        {
+          "wallMsPerOperation": 0.021399999999999864,
+          "processCpuMsPerOperation": 0.02105
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.03405729999999494,
+        "median": 0.04929480000000126,
+        "p95": 0.09385104999999924,
+        "max": 0.09385104999999924
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.03375,
+        "median": 0.04285,
+        "p95": 0.10852500000000001,
+        "max": 0.10852500000000001
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.09385104999999924,
+          "processCpuMsPerOperation": 0.10852500000000001
+        },
+        {
+          "wallMsPerOperation": 0.04929480000000126,
+          "processCpuMsPerOperation": 0.042725
+        },
+        {
+          "wallMsPerOperation": 0.05742812499999843,
+          "processCpuMsPerOperation": 0.05945
+        },
+        {
+          "wallMsPerOperation": 0.047730200000000875,
+          "processCpuMsPerOperation": 0.04285
+        },
+        {
+          "wallMsPerOperation": 0.060267724999999925,
+          "processCpuMsPerOperation": 0.050749999999999997
+        },
+        {
+          "wallMsPerOperation": 0.04542812500000082,
+          "processCpuMsPerOperation": 0.037974999999999995
+        },
+        {
+          "wallMsPerOperation": 0.052274999999997365,
+          "processCpuMsPerOperation": 0.0454
+        },
+        {
+          "wallMsPerOperation": 0.04003332499999886,
+          "processCpuMsPerOperation": 0.036225
+        },
+        {
+          "wallMsPerOperation": 0.03405729999999494,
+          "processCpuMsPerOperation": 0.03375
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02834167500000149,
+        "median": 0.045056250000000374,
+        "p95": 0.10159897499999886,
+        "max": 0.10159897499999886
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.028025,
+        "median": 0.037625,
+        "p95": 0.082175,
+        "max": 0.082175
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.07538437500000014,
+          "processCpuMsPerOperation": 0.0756
+        },
+        {
+          "wallMsPerOperation": 0.045056250000000374,
+          "processCpuMsPerOperation": 0.037625
+        },
+        {
+          "wallMsPerOperation": 0.04787917499999992,
+          "processCpuMsPerOperation": 0.0606
+        },
+        {
+          "wallMsPerOperation": 0.061242725000002454,
+          "processCpuMsPerOperation": 0.082175
+        },
+        {
+          "wallMsPerOperation": 0.030420849999998723,
+          "processCpuMsPerOperation": 0.028025
+        },
+        {
+          "wallMsPerOperation": 0.10159897499999886,
+          "processCpuMsPerOperation": 0.043625000000000004
+        },
+        {
+          "wallMsPerOperation": 0.028711450000000128,
+          "processCpuMsPerOperation": 0.028449999999999996
+        },
+        {
+          "wallMsPerOperation": 0.03138957500000004,
+          "processCpuMsPerOperation": 0.030699999999999998
+        },
+        {
+          "wallMsPerOperation": 0.02834167500000149,
+          "processCpuMsPerOperation": 0.029075
+        }
+      ]
+    },
+    {
+      "case": "ordinary-assembly",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005314574999999877,
+        "median": 0.0064437499999996815,
+        "p95": 0.018098949999999548,
+        "max": 0.018098949999999548
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0053,
+        "median": 0.006275,
+        "p95": 0.012575,
+        "max": 0.012575
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.018098949999999548,
+          "processCpuMsPerOperation": 0.012575
+        },
+        {
+          "wallMsPerOperation": 0.010612499999999159,
+          "processCpuMsPerOperation": 0.0079
+        },
+        {
+          "wallMsPerOperation": 0.007936449999999696,
+          "processCpuMsPerOperation": 0.0066500000000000005
+        },
+        {
+          "wallMsPerOperation": 0.007367725000000292,
+          "processCpuMsPerOperation": 0.006575
+        },
+        {
+          "wallMsPerOperation": 0.005314574999999877,
+          "processCpuMsPerOperation": 0.005325
+        },
+        {
+          "wallMsPerOperation": 0.005370824999999968,
+          "processCpuMsPerOperation": 0.0054
+        },
+        {
+          "wallMsPerOperation": 0.005649999999999977,
+          "processCpuMsPerOperation": 0.0053
+        },
+        {
+          "wallMsPerOperation": 0.0064437499999996815,
+          "processCpuMsPerOperation": 0.006275
+        },
+        {
+          "wallMsPerOperation": 0.005737500000003592,
+          "processCpuMsPerOperation": 0.0056500000000000005
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.025092725000001793,
+        "median": 0.04322917499999903,
+        "p95": 0.08506874999999922,
+        "max": 0.08506874999999922
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.024775,
+        "median": 0.037925,
+        "p95": 0.09225,
+        "max": 0.09225
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.08506874999999922,
+          "processCpuMsPerOperation": 0.062375
+        },
+        {
+          "wallMsPerOperation": 0.07522187499999973,
+          "processCpuMsPerOperation": 0.062875
+        },
+        {
+          "wallMsPerOperation": 0.04322917499999903,
+          "processCpuMsPerOperation": 0.037925
+        },
+        {
+          "wallMsPerOperation": 0.05347500000000025,
+          "processCpuMsPerOperation": 0.09225
+        },
+        {
+          "wallMsPerOperation": 0.03945104999999956,
+          "processCpuMsPerOperation": 0.035275
+        },
+        {
+          "wallMsPerOperation": 0.025092725000001793,
+          "processCpuMsPerOperation": 0.024775
+        },
+        {
+          "wallMsPerOperation": 0.030328124999999772,
+          "processCpuMsPerOperation": 0.028875
+        },
+        {
+          "wallMsPerOperation": 0.025223950000000172,
+          "processCpuMsPerOperation": 0.025025
+        },
+        {
+          "wallMsPerOperation": 0.049231250000002544,
+          "processCpuMsPerOperation": 0.038775
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.013730200000000536,
+        "median": 0.02095207499999958,
+        "p95": 0.029823949999999398,
+        "max": 0.029823949999999398
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.01315,
+        "median": 0.018,
+        "p95": 0.044875,
+        "max": 0.044875
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.027397925000001065,
+          "processCpuMsPerOperation": 0.02425
+        },
+        {
+          "wallMsPerOperation": 0.020146874999998943,
+          "processCpuMsPerOperation": 0.017849999999999998
+        },
+        {
+          "wallMsPerOperation": 0.02095207499999958,
+          "processCpuMsPerOperation": 0.018
+        },
+        {
+          "wallMsPerOperation": 0.02372709999999927,
+          "processCpuMsPerOperation": 0.023524999999999997
+        },
+        {
+          "wallMsPerOperation": 0.024262500000000388,
+          "processCpuMsPerOperation": 0.023774999999999998
+        },
+        {
+          "wallMsPerOperation": 0.01377707500000156,
+          "processCpuMsPerOperation": 0.013250000000000001
+        },
+        {
+          "wallMsPerOperation": 0.029823949999999398,
+          "processCpuMsPerOperation": 0.044875
+        },
+        {
+          "wallMsPerOperation": 0.013730200000000536,
+          "processCpuMsPerOperation": 0.01315
+        },
+        {
+          "wallMsPerOperation": 0.019544774999997117,
+          "processCpuMsPerOperation": 0.0174
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.027955224999999473,
+        "median": 0.04061667500000112,
+        "p95": 0.05805624999999992,
+        "max": 0.05805624999999992
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.027825,
+        "median": 0.03725,
+        "p95": 0.053225,
+        "max": 0.053225
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05805624999999992,
+          "processCpuMsPerOperation": 0.0474
+        },
+        {
+          "wallMsPerOperation": 0.038107300000000066,
+          "processCpuMsPerOperation": 0.03255
+        },
+        {
+          "wallMsPerOperation": 0.04286562499999889,
+          "processCpuMsPerOperation": 0.03725
+        },
+        {
+          "wallMsPerOperation": 0.04188647499999831,
+          "processCpuMsPerOperation": 0.035775
+        },
+        {
+          "wallMsPerOperation": 0.05058229999999923,
+          "processCpuMsPerOperation": 0.043175000000000005
+        },
+        {
+          "wallMsPerOperation": 0.04061667500000112,
+          "processCpuMsPerOperation": 0.032975
+        },
+        {
+          "wallMsPerOperation": 0.03842917499999885,
+          "processCpuMsPerOperation": 0.053225
+        },
+        {
+          "wallMsPerOperation": 0.027955224999999473,
+          "processCpuMsPerOperation": 0.027825
+        },
+        {
+          "wallMsPerOperation": 0.035504174999999805,
+          "processCpuMsPerOperation": 0.04795
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.015647925000001804,
+        "median": 0.020270849999999997,
+        "p95": 0.035503124999999615,
+        "max": 0.035503124999999615
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.01565,
+        "median": 0.01925,
+        "p95": 0.0385,
+        "max": 0.0385
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.03384167500000075,
+          "processCpuMsPerOperation": 0.027825
+        },
+        {
+          "wallMsPerOperation": 0.020270849999999997,
+          "processCpuMsPerOperation": 0.017474999999999997
+        },
+        {
+          "wallMsPerOperation": 0.02821250000000077,
+          "processCpuMsPerOperation": 0.0385
+        },
+        {
+          "wallMsPerOperation": 0.028412500000001728,
+          "processCpuMsPerOperation": 0.022075
+        },
+        {
+          "wallMsPerOperation": 0.019639575000002196,
+          "processCpuMsPerOperation": 0.017374999999999998
+        },
+        {
+          "wallMsPerOperation": 0.035503124999999615,
+          "processCpuMsPerOperation": 0.0264
+        },
+        {
+          "wallMsPerOperation": 0.015647925000001804,
+          "processCpuMsPerOperation": 0.01565
+        },
+        {
+          "wallMsPerOperation": 0.018354174999998918,
+          "processCpuMsPerOperation": 0.01925
+        },
+        {
+          "wallMsPerOperation": 0.01738852500000121,
+          "processCpuMsPerOperation": 0.017575
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.003605224999995471,
+        "median": 0.0044687500000009095,
+        "p95": 0.008348975000001247,
+        "max": 0.008348975000001247
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0036249999999999998,
+        "median": 0.0040750000000000005,
+        "p95": 0.0089,
+        "max": 0.0089
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.006536475000000053,
+          "processCpuMsPerOperation": 0.005525
+        },
+        {
+          "wallMsPerOperation": 0.0036364500000004795,
+          "processCpuMsPerOperation": 0.003675
+        },
+        {
+          "wallMsPerOperation": 0.006806249999999636,
+          "processCpuMsPerOperation": 0.0089
+        },
+        {
+          "wallMsPerOperation": 0.008348975000001247,
+          "processCpuMsPerOperation": 0.0063
+        },
+        {
+          "wallMsPerOperation": 0.0044687500000009095,
+          "processCpuMsPerOperation": 0.004125
+        },
+        {
+          "wallMsPerOperation": 0.005201049999999441,
+          "processCpuMsPerOperation": 0.0040750000000000005
+        },
+        {
+          "wallMsPerOperation": 0.003659374999998022,
+          "processCpuMsPerOperation": 0.003675
+        },
+        {
+          "wallMsPerOperation": 0.003627074999999991,
+          "processCpuMsPerOperation": 0.0036499999999999996
+        },
+        {
+          "wallMsPerOperation": 0.003605224999995471,
+          "processCpuMsPerOperation": 0.0036249999999999998
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": false,
+      "control": "prepared-gate-only",
+      "decoding": "preparsed",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005754149999998503,
+        "median": 0.009306250000000205,
+        "p95": 0.02765207500000031,
+        "max": 0.02765207500000031
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.005775000000000001,
+        "median": 0.007725,
+        "p95": 0.02755,
+        "max": 0.02755
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.02765207500000031,
+          "processCpuMsPerOperation": 0.02755
+        },
+        {
+          "wallMsPerOperation": 0.009397925000000385,
+          "processCpuMsPerOperation": 0.007725
+        },
+        {
+          "wallMsPerOperation": 0.009306250000000205,
+          "processCpuMsPerOperation": 0.0154
+        },
+        {
+          "wallMsPerOperation": 0.01003852500000164,
+          "processCpuMsPerOperation": 0.0078
+        },
+        {
+          "wallMsPerOperation": 0.006026049999999827,
+          "processCpuMsPerOperation": 0.006025
+        },
+        {
+          "wallMsPerOperation": 0.006570825000000014,
+          "processCpuMsPerOperation": 0.006
+        },
+        {
+          "wallMsPerOperation": 0.005754149999998503,
+          "processCpuMsPerOperation": 0.005775000000000001
+        },
+        {
+          "wallMsPerOperation": 0.005876050000000532,
+          "processCpuMsPerOperation": 0.0059
+        },
+        {
+          "wallMsPerOperation": 0.010062499999997953,
+          "processCpuMsPerOperation": 0.00945
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02466667499999744,
+        "median": 0.034485424999999736,
+        "p95": 0.07487917500000094,
+        "max": 0.07487917500000094
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.024625,
+        "median": 0.0328,
+        "p95": 0.09335,
+        "max": 0.09335
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.07487917500000094,
+          "processCpuMsPerOperation": 0.0738
+        },
+        {
+          "wallMsPerOperation": 0.03318019999999962,
+          "processCpuMsPerOperation": 0.0428
+        },
+        {
+          "wallMsPerOperation": 0.034485424999999736,
+          "processCpuMsPerOperation": 0.0328
+        },
+        {
+          "wallMsPerOperation": 0.04466874999999959,
+          "processCpuMsPerOperation": 0.035925
+        },
+        {
+          "wallMsPerOperation": 0.02466667499999744,
+          "processCpuMsPerOperation": 0.024625
+        },
+        {
+          "wallMsPerOperation": 0.037406249999997955,
+          "processCpuMsPerOperation": 0.029375000000000002
+        },
+        {
+          "wallMsPerOperation": 0.024920825000000944,
+          "processCpuMsPerOperation": 0.024925
+        },
+        {
+          "wallMsPerOperation": 0.03283644999999922,
+          "processCpuMsPerOperation": 0.02645
+        },
+        {
+          "wallMsPerOperation": 0.04826667499999644,
+          "processCpuMsPerOperation": 0.09335
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.013618749999997704,
+        "median": 0.01752187499999991,
+        "p95": 0.029634375000000546,
+        "max": 0.029634375000000546
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.012875000000000001,
+        "median": 0.016425000000000002,
+        "p95": 0.039325,
+        "max": 0.039325
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.029634375000000546,
+          "processCpuMsPerOperation": 0.026475
+        },
+        {
+          "wallMsPerOperation": 0.02303124999999966,
+          "processCpuMsPerOperation": 0.029349999999999998
+        },
+        {
+          "wallMsPerOperation": 0.01752187499999991,
+          "processCpuMsPerOperation": 0.015175
+        },
+        {
+          "wallMsPerOperation": 0.020959375000001047,
+          "processCpuMsPerOperation": 0.017974999999999998
+        },
+        {
+          "wallMsPerOperation": 0.016205199999998855,
+          "processCpuMsPerOperation": 0.016425000000000002
+        },
+        {
+          "wallMsPerOperation": 0.014768749999998932,
+          "processCpuMsPerOperation": 0.013525
+        },
+        {
+          "wallMsPerOperation": 0.014518750000002,
+          "processCpuMsPerOperation": 0.014499999999999999
+        },
+        {
+          "wallMsPerOperation": 0.013618749999997704,
+          "processCpuMsPerOperation": 0.012875000000000001
+        },
+        {
+          "wallMsPerOperation": 0.02324062499999968,
+          "processCpuMsPerOperation": 0.039325
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.028229149999998527,
+        "median": 0.05219062500000007,
+        "p95": 0.0772968750000004,
+        "max": 0.0772968750000004
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.027875,
+        "median": 0.043875,
+        "p95": 0.08595,
+        "max": 0.08595
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.0772968750000004,
+          "processCpuMsPerOperation": 0.08595
+        },
+        {
+          "wallMsPerOperation": 0.05855624999999946,
+          "processCpuMsPerOperation": 0.043875
+        },
+        {
+          "wallMsPerOperation": 0.05903125000000102,
+          "processCpuMsPerOperation": 0.04835
+        },
+        {
+          "wallMsPerOperation": 0.04106667499999901,
+          "processCpuMsPerOperation": 0.036825000000000004
+        },
+        {
+          "wallMsPerOperation": 0.029441674999998214,
+          "processCpuMsPerOperation": 0.028575
+        },
+        {
+          "wallMsPerOperation": 0.028229149999998527,
+          "processCpuMsPerOperation": 0.027875
+        },
+        {
+          "wallMsPerOperation": 0.029998950000000947,
+          "processCpuMsPerOperation": 0.03065
+        },
+        {
+          "wallMsPerOperation": 0.05219062500000007,
+          "processCpuMsPerOperation": 0.054625
+        },
+        {
+          "wallMsPerOperation": 0.056457275000002485,
+          "processCpuMsPerOperation": 0.052149999999999995
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.016026049999999258,
+        "median": 0.027626024999997868,
+        "p95": 0.033562499999999315,
+        "max": 0.033562499999999315
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.015775,
+        "median": 0.024149999999999998,
+        "p95": 0.0489,
+        "max": 0.0489
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.03111460000000079,
+          "processCpuMsPerOperation": 0.0489
+        },
+        {
+          "wallMsPerOperation": 0.02119790000000137,
+          "processCpuMsPerOperation": 0.01845
+        },
+        {
+          "wallMsPerOperation": 0.033562499999999315,
+          "processCpuMsPerOperation": 0.0254
+        },
+        {
+          "wallMsPerOperation": 0.028470850000002202,
+          "processCpuMsPerOperation": 0.024149999999999998
+        },
+        {
+          "wallMsPerOperation": 0.016026049999999258,
+          "processCpuMsPerOperation": 0.015775
+        },
+        {
+          "wallMsPerOperation": 0.022410425000001056,
+          "processCpuMsPerOperation": 0.02115
+        },
+        {
+          "wallMsPerOperation": 0.018322924999998234,
+          "processCpuMsPerOperation": 0.017625
+        },
+        {
+          "wallMsPerOperation": 0.027626024999997868,
+          "processCpuMsPerOperation": 0.046425
+        },
+        {
+          "wallMsPerOperation": 0.028269799999998214,
+          "processCpuMsPerOperation": 0.0361
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.0037239499999998315,
+        "median": 0.0044906249999996815,
+        "p95": 0.024343749999999886,
+        "max": 0.024343749999999886
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0036999999999999997,
+        "median": 0.004125,
+        "p95": 0.03035,
+        "max": 0.03035
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.024343749999999886,
+          "processCpuMsPerOperation": 0.03035
+        },
+        {
+          "wallMsPerOperation": 0.003830225000000098,
+          "processCpuMsPerOperation": 0.003825
+        },
+        {
+          "wallMsPerOperation": 0.00490624999999909,
+          "processCpuMsPerOperation": 0.004125
+        },
+        {
+          "wallMsPerOperation": 0.010442699999998695,
+          "processCpuMsPerOperation": 0.009425
+        },
+        {
+          "wallMsPerOperation": 0.0037239499999998315,
+          "processCpuMsPerOperation": 0.0036999999999999997
+        },
+        {
+          "wallMsPerOperation": 0.0044906249999996815,
+          "processCpuMsPerOperation": 0.004125
+        },
+        {
+          "wallMsPerOperation": 0.003788550000001578,
+          "processCpuMsPerOperation": 0.0037749999999999997
+        },
+        {
+          "wallMsPerOperation": 0.0038718750000015234,
+          "processCpuMsPerOperation": 0.0067
+        },
+        {
+          "wallMsPerOperation": 0.004747925000003761,
+          "processCpuMsPerOperation": 0.00405
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": false,
+      "control": "prepared-gate-only",
+      "decoding": "preparsed",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005850000000000933,
+        "median": 0.009328124999998976,
+        "p95": 0.02157605000000018,
+        "max": 0.02157605000000018
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.005875,
+        "median": 0.008375,
+        "p95": 0.03835,
+        "max": 0.03835
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.02157605000000018,
+          "processCpuMsPerOperation": 0.03835
+        },
+        {
+          "wallMsPerOperation": 0.007604175000000169,
+          "processCpuMsPerOperation": 0.008375
+        },
+        {
+          "wallMsPerOperation": 0.009328124999998976,
+          "processCpuMsPerOperation": 0.013900000000000001
+        },
+        {
+          "wallMsPerOperation": 0.017312499999999887,
+          "processCpuMsPerOperation": 0.013925000000000002
+        },
+        {
+          "wallMsPerOperation": 0.005850000000000933,
+          "processCpuMsPerOperation": 0.005875
+        },
+        {
+          "wallMsPerOperation": 0.006743750000001114,
+          "processCpuMsPerOperation": 0.006575
+        },
+        {
+          "wallMsPerOperation": 0.00984272500000145,
+          "processCpuMsPerOperation": 0.008125
+        },
+        {
+          "wallMsPerOperation": 0.013304150000001869,
+          "processCpuMsPerOperation": 0.023200000000000002
+        },
+        {
+          "wallMsPerOperation": 0.0058885500000030785,
+          "processCpuMsPerOperation": 0.005925
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.03681457499999965,
+        "median": 0.04422812500000077,
+        "p95": 0.0752572750000013,
+        "max": 0.0752572750000013
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.034,
+        "median": 0.04045,
+        "p95": 0.09405,
+        "max": 0.09405
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.06230729999999909,
+          "processCpuMsPerOperation": 0.0754
+        },
+        {
+          "wallMsPerOperation": 0.05017710000000051,
+          "processCpuMsPerOperation": 0.044675
+        },
+        {
+          "wallMsPerOperation": 0.042986475000000725,
+          "processCpuMsPerOperation": 0.03925
+        },
+        {
+          "wallMsPerOperation": 0.0752572750000013,
+          "processCpuMsPerOperation": 0.06282499999999999
+        },
+        {
+          "wallMsPerOperation": 0.040811474999998154,
+          "processCpuMsPerOperation": 0.03735
+        },
+        {
+          "wallMsPerOperation": 0.03824584999999843,
+          "processCpuMsPerOperation": 0.034
+        },
+        {
+          "wallMsPerOperation": 0.04422812500000077,
+          "processCpuMsPerOperation": 0.04045
+        },
+        {
+          "wallMsPerOperation": 0.053356249999998794,
+          "processCpuMsPerOperation": 0.09405
+        },
+        {
+          "wallMsPerOperation": 0.03681457499999965,
+          "processCpuMsPerOperation": 0.034425
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.01914480000000083,
+        "median": 0.024123950000000605,
+        "p95": 0.04558540000000164,
+        "max": 0.04558540000000164
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0182,
+        "median": 0.022325,
+        "p95": 0.05865,
+        "max": 0.05865
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.024972900000000207,
+          "processCpuMsPerOperation": 0.034025
+        },
+        {
+          "wallMsPerOperation": 0.02074269999999956,
+          "processCpuMsPerOperation": 0.01925
+        },
+        {
+          "wallMsPerOperation": 0.0273177000000004,
+          "processCpuMsPerOperation": 0.023825
+        },
+        {
+          "wallMsPerOperation": 0.04558540000000164,
+          "processCpuMsPerOperation": 0.05865
+        },
+        {
+          "wallMsPerOperation": 0.01914480000000083,
+          "processCpuMsPerOperation": 0.018275
+        },
+        {
+          "wallMsPerOperation": 0.01917500000000132,
+          "processCpuMsPerOperation": 0.0182
+        },
+        {
+          "wallMsPerOperation": 0.019648974999998358,
+          "processCpuMsPerOperation": 0.0206
+        },
+        {
+          "wallMsPerOperation": 0.024123950000000605,
+          "processCpuMsPerOperation": 0.02425
+        },
+        {
+          "wallMsPerOperation": 0.02560937499999909,
+          "processCpuMsPerOperation": 0.022325
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.037764574999999925,
+        "median": 0.045267724999999356,
+        "p95": 0.08297082500000101,
+        "max": 0.08297082500000101
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0376,
+        "median": 0.041925000000000004,
+        "p95": 0.064775,
+        "max": 0.064775
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.05902394999999956,
+          "processCpuMsPerOperation": 0.052700000000000004
+        },
+        {
+          "wallMsPerOperation": 0.04974375000000038,
+          "processCpuMsPerOperation": 0.05500000000000001
+        },
+        {
+          "wallMsPerOperation": 0.045267724999999356,
+          "processCpuMsPerOperation": 0.040175
+        },
+        {
+          "wallMsPerOperation": 0.08297082500000101,
+          "processCpuMsPerOperation": 0.064775
+        },
+        {
+          "wallMsPerOperation": 0.043179175000000215,
+          "processCpuMsPerOperation": 0.039775
+        },
+        {
+          "wallMsPerOperation": 0.07997604999999908,
+          "processCpuMsPerOperation": 0.05715
+        },
+        {
+          "wallMsPerOperation": 0.037764574999999925,
+          "processCpuMsPerOperation": 0.0376
+        },
+        {
+          "wallMsPerOperation": 0.0422583249999974,
+          "processCpuMsPerOperation": 0.040725
+        },
+        {
+          "wallMsPerOperation": 0.04385625000000459,
+          "processCpuMsPerOperation": 0.041925000000000004
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.022115625000000704,
+        "median": 0.028792699999999626,
+        "p95": 0.04433852500000057,
+        "max": 0.04433852500000057
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.022125,
+        "median": 0.027225,
+        "p95": 0.035275,
+        "max": 0.035275
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.04368852499999889,
+          "processCpuMsPerOperation": 0.035275
+        },
+        {
+          "wallMsPerOperation": 0.027204150000000028,
+          "processCpuMsPerOperation": 0.024925
+        },
+        {
+          "wallMsPerOperation": 0.04433852500000057,
+          "processCpuMsPerOperation": 0.034575
+        },
+        {
+          "wallMsPerOperation": 0.028792699999999626,
+          "processCpuMsPerOperation": 0.026875
+        },
+        {
+          "wallMsPerOperation": 0.028515625,
+          "processCpuMsPerOperation": 0.027225
+        },
+        {
+          "wallMsPerOperation": 0.03673335000000009,
+          "processCpuMsPerOperation": 0.029525000000000003
+        },
+        {
+          "wallMsPerOperation": 0.022115625000000704,
+          "processCpuMsPerOperation": 0.022125
+        },
+        {
+          "wallMsPerOperation": 0.038155199999999924,
+          "processCpuMsPerOperation": 0.028699999999999996
+        },
+        {
+          "wallMsPerOperation": 0.02430625000000077,
+          "processCpuMsPerOperation": 0.02425
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005563549999999395,
+        "median": 0.006229174999998577,
+        "p95": 0.01665937500000041,
+        "max": 0.01665937500000041
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0053,
+        "median": 0.006425,
+        "p95": 0.010775,
+        "max": 0.010775
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.01193645000000032,
+          "processCpuMsPerOperation": 0.00975
+        },
+        {
+          "wallMsPerOperation": 0.008354175000000907,
+          "processCpuMsPerOperation": 0.006425
+        },
+        {
+          "wallMsPerOperation": 0.005687499999999091,
+          "processCpuMsPerOperation": 0.0056
+        },
+        {
+          "wallMsPerOperation": 0.01665937500000041,
+          "processCpuMsPerOperation": 0.010775
+        },
+        {
+          "wallMsPerOperation": 0.005590625000002092,
+          "processCpuMsPerOperation": 0.0055
+        },
+        {
+          "wallMsPerOperation": 0.013286450000001082,
+          "processCpuMsPerOperation": 0.00855
+        },
+        {
+          "wallMsPerOperation": 0.006229174999998577,
+          "processCpuMsPerOperation": 0.006525
+        },
+        {
+          "wallMsPerOperation": 0.005563549999999395,
+          "processCpuMsPerOperation": 0.0053
+        },
+        {
+          "wallMsPerOperation": 0.005837500000001228,
+          "processCpuMsPerOperation": 0.00585
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "baseline",
+      "padded": true,
+      "control": "prepared-gate-only",
+      "decoding": "preparsed",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.00578332499999874,
+        "median": 0.006083325000000172,
+        "p95": 0.01206459999999936,
+        "max": 0.01206459999999936
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0058000000000000005,
+        "median": 0.00605,
+        "p95": 0.01115,
+        "max": 0.01115
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.01206459999999936,
+          "processCpuMsPerOperation": 0.01115
+        },
+        {
+          "wallMsPerOperation": 0.00581979999999902,
+          "processCpuMsPerOperation": 0.00585
+        },
+        {
+          "wallMsPerOperation": 0.009686449999998103,
+          "processCpuMsPerOperation": 0.008175
+        },
+        {
+          "wallMsPerOperation": 0.00578332499999874,
+          "processCpuMsPerOperation": 0.0058000000000000005
+        },
+        {
+          "wallMsPerOperation": 0.006258325000001719,
+          "processCpuMsPerOperation": 0.0062
+        },
+        {
+          "wallMsPerOperation": 0.0061489499999993315,
+          "processCpuMsPerOperation": 0.006175
+        },
+        {
+          "wallMsPerOperation": 0.0058437500000025015,
+          "processCpuMsPerOperation": 0.00585
+        },
+        {
+          "wallMsPerOperation": 0.006083325000000172,
+          "processCpuMsPerOperation": 0.00605
+        },
+        {
+          "wallMsPerOperation": 0.005971875000000182,
+          "processCpuMsPerOperation": 0.005974999999999999
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.02972289999999873,
+        "median": 0.04296667499999955,
+        "p95": 0.08945000000000221,
+        "max": 0.08945000000000221
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.02975,
+        "median": 0.039175,
+        "p95": 0.07527500000000001,
+        "max": 0.07527500000000001
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.04296667499999955,
+          "processCpuMsPerOperation": 0.048925
+        },
+        {
+          "wallMsPerOperation": 0.03601562500000029,
+          "processCpuMsPerOperation": 0.0385
+        },
+        {
+          "wallMsPerOperation": 0.04402709999999956,
+          "processCpuMsPerOperation": 0.03805
+        },
+        {
+          "wallMsPerOperation": 0.08363750000000039,
+          "processCpuMsPerOperation": 0.060950000000000004
+        },
+        {
+          "wallMsPerOperation": 0.03234479999999849,
+          "processCpuMsPerOperation": 0.031775
+        },
+        {
+          "wallMsPerOperation": 0.08945000000000221,
+          "processCpuMsPerOperation": 0.07527500000000001
+        },
+        {
+          "wallMsPerOperation": 0.02972289999999873,
+          "processCpuMsPerOperation": 0.02975
+        },
+        {
+          "wallMsPerOperation": 0.05485000000000184,
+          "processCpuMsPerOperation": 0.045024999999999996
+        },
+        {
+          "wallMsPerOperation": 0.04083852499999807,
+          "processCpuMsPerOperation": 0.039175
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "materialized",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.016975000000002183,
+        "median": 0.019079150000000312,
+        "p95": 0.04342394999999897,
+        "max": 0.04342394999999897
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.016975,
+        "median": 0.018825,
+        "p95": 0.03835,
+        "max": 0.03835
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.018839600000001157,
+          "processCpuMsPerOperation": 0.018075
+        },
+        {
+          "wallMsPerOperation": 0.019079150000000312,
+          "processCpuMsPerOperation": 0.018825
+        },
+        {
+          "wallMsPerOperation": 0.023374999999998636,
+          "processCpuMsPerOperation": 0.020275
+        },
+        {
+          "wallMsPerOperation": 0.04342394999999897,
+          "processCpuMsPerOperation": 0.03835
+        },
+        {
+          "wallMsPerOperation": 0.018600000000000706,
+          "processCpuMsPerOperation": 0.018125
+        },
+        {
+          "wallMsPerOperation": 0.036838524999998866,
+          "processCpuMsPerOperation": 0.033100000000000004
+        },
+        {
+          "wallMsPerOperation": 0.017051024999997822,
+          "processCpuMsPerOperation": 0.017050000000000003
+        },
+        {
+          "wallMsPerOperation": 0.023987499999998364,
+          "processCpuMsPerOperation": 0.020499999999999997
+        },
+        {
+          "wallMsPerOperation": 0.016975000000002183,
+          "processCpuMsPerOperation": 0.016975
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "real-phase-replay",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.04024895000000015,
+        "median": 0.047979175000000394,
+        "p95": 0.11830937500000119,
+        "max": 0.11830937500000119
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.038625,
+        "median": 0.045425,
+        "p95": 0.10364999999999999,
+        "max": 0.10364999999999999
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.04034687499999876,
+          "processCpuMsPerOperation": 0.038625
+        },
+        {
+          "wallMsPerOperation": 0.04125937499999992,
+          "processCpuMsPerOperation": 0.040575
+        },
+        {
+          "wallMsPerOperation": 0.047979175000000394,
+          "processCpuMsPerOperation": 0.045425
+        },
+        {
+          "wallMsPerOperation": 0.11830937500000119,
+          "processCpuMsPerOperation": 0.10364999999999999
+        },
+        {
+          "wallMsPerOperation": 0.05252085000000193,
+          "processCpuMsPerOperation": 0.046625
+        },
+        {
+          "wallMsPerOperation": 0.04234480000000076,
+          "processCpuMsPerOperation": 0.039724999999999996
+        },
+        {
+          "wallMsPerOperation": 0.061492725000002225,
+          "processCpuMsPerOperation": 0.053000000000000005
+        },
+        {
+          "wallMsPerOperation": 0.10174687500000061,
+          "processCpuMsPerOperation": 0.08097499999999999
+        },
+        {
+          "wallMsPerOperation": 0.04024895000000015,
+          "processCpuMsPerOperation": 0.039224999999999996
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "adapter-tape-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.022893750000000067,
+        "median": 0.025394800000000828,
+        "p95": 0.05771667500000035,
+        "max": 0.05771667500000035
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0227,
+        "median": 0.025625,
+        "p95": 0.046150000000000004,
+        "max": 0.046150000000000004
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.024276025000000347,
+          "processCpuMsPerOperation": 0.024875
+        },
+        {
+          "wallMsPerOperation": 0.028518750000000637,
+          "processCpuMsPerOperation": 0.027525
+        },
+        {
+          "wallMsPerOperation": 0.02512812500000052,
+          "processCpuMsPerOperation": 0.024375
+        },
+        {
+          "wallMsPerOperation": 0.05771667500000035,
+          "processCpuMsPerOperation": 0.046150000000000004
+        },
+        {
+          "wallMsPerOperation": 0.022893750000000067,
+          "processCpuMsPerOperation": 0.0227
+        },
+        {
+          "wallMsPerOperation": 0.025394800000000828,
+          "processCpuMsPerOperation": 0.025750000000000002
+        },
+        {
+          "wallMsPerOperation": 0.027420825000001516,
+          "processCpuMsPerOperation": 0.025625
+        },
+        {
+          "wallMsPerOperation": 0.03132917499999906,
+          "processCpuMsPerOperation": 0.029699999999999997
+        },
+        {
+          "wallMsPerOperation": 0.024332275000000438,
+          "processCpuMsPerOperation": 0.02495
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "payload-json-roundtrip-only",
+      "decoding": "json",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005293750000004138,
+        "median": 0.005753124999998249,
+        "p95": 0.010113549999999805,
+        "max": 0.010113549999999805
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.005325,
+        "median": 0.005725,
+        "p95": 0.00825,
+        "max": 0.00825
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.005625000000000569,
+          "processCpuMsPerOperation": 0.0054
+        },
+        {
+          "wallMsPerOperation": 0.008753124999999784,
+          "processCpuMsPerOperation": 0.00745
+        },
+        {
+          "wallMsPerOperation": 0.010113549999999805,
+          "processCpuMsPerOperation": 0.00825
+        },
+        {
+          "wallMsPerOperation": 0.0078125,
+          "processCpuMsPerOperation": 0.006275
+        },
+        {
+          "wallMsPerOperation": 0.008794800000001147,
+          "processCpuMsPerOperation": 0.007424999999999999
+        },
+        {
+          "wallMsPerOperation": 0.005472924999997986,
+          "processCpuMsPerOperation": 0.005475
+        },
+        {
+          "wallMsPerOperation": 0.005753124999998249,
+          "processCpuMsPerOperation": 0.005725
+        },
+        {
+          "wallMsPerOperation": 0.005307300000001192,
+          "processCpuMsPerOperation": 0.005325
+        },
+        {
+          "wallMsPerOperation": 0.005293750000004138,
+          "processCpuMsPerOperation": 0.005325
+        }
+      ]
+    },
+    {
+      "case": "instrument-validation",
+      "mode": "assembly-pair",
+      "padded": true,
+      "control": "prepared-gate-only",
+      "decoding": "preparsed",
+      "wallMsPerOperation": {
+        "count": 9,
+        "min": 0.005863550000000828,
+        "median": 0.006713550000000623,
+        "p95": 0.014490624999999114,
+        "max": 0.014490624999999114
+      },
+      "processCpuMsPerOperation": {
+        "count": 9,
+        "min": 0.0059,
+        "median": 0.006675,
+        "p95": 0.016175000000000002,
+        "max": 0.016175000000000002
+      },
+      "samples": [
+        {
+          "wallMsPerOperation": 0.005863550000000828,
+          "processCpuMsPerOperation": 0.0059
+        },
+        {
+          "wallMsPerOperation": 0.007808324999999172,
+          "processCpuMsPerOperation": 0.007725
+        },
+        {
+          "wallMsPerOperation": 0.014490624999999114,
+          "processCpuMsPerOperation": 0.016175000000000002
+        },
+        {
+          "wallMsPerOperation": 0.012677075000001991,
+          "processCpuMsPerOperation": 0.011125
+        },
+        {
+          "wallMsPerOperation": 0.011355224999999792,
+          "processCpuMsPerOperation": 0.008825
+        },
+        {
+          "wallMsPerOperation": 0.006303124999999454,
+          "processCpuMsPerOperation": 0.006325
+        },
+        {
+          "wallMsPerOperation": 0.006713550000000623,
+          "processCpuMsPerOperation": 0.006675
+        },
+        {
+          "wallMsPerOperation": 0.006267725000000723,
+          "processCpuMsPerOperation": 0.0063
+        },
+        {
+          "wallMsPerOperation": 0.006144800000004125,
+          "processCpuMsPerOperation": 0.00615
+        }
+      ]
+    }
+  ]
+}
