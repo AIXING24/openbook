@@ -1,0 +1,33 @@
+backend/README.md
+  s_954afabfda404a::t_e7add9c0f830e8 13-14
+backend/diagnostics/pair-high-cpu-telemetry.mjs
+  s_954afabfda404a::t_27b75f99884235 1-107
+backend/market-upload-pair-ab-01-high-cpu-log-correlation-v0.3.6.json
+  s_954afabfda404a::t_4ea60498f2def1 1-2180
+backend/market-upload-pair-ab-01-high-cpu-log-input-v0.3.6.json
+  s_954afabfda404a::t_44d480ecb3c63c 1-70
+backend/scripts/correlate-high-cpu-pair-logs.mjs
+  s_954afabfda404a::t_3151e070bfa682 1-30
+backend/tests/market-pair-high-cpu-telemetry.test.mjs
+  s_954afabfda404a::t_3e572466f9bbf6 1-120
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_20f1202d21d8b8 3-4
+docs/backend/pair-high-cpu-log-correlation-v0.3.6.md
+  s_954afabfda404a::t_4fa5204c2407d9 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "77c06df059861c330cef7e71626deb5d45ee5b05",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
