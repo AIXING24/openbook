@@ -1,0 +1,114 @@
+{
+  "version": "backend v0.3.6 selected pair invocation evidence",
+  "prefix": "market-upload-pair-ab-01",
+  "timeRange": {
+    "start": "2026-12-01T11:41:00.000Z",
+    "end": "2026-12-01T11:55:00.000Z"
+  },
+  "collection": "official-visible-selected-details",
+  "selectedEventCount": 6,
+  "selectedInvocationCount": 2,
+  "selectedInvocationsVerified": true,
+  "calls": [
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 212,
+      "requestIdHash": "8659401069ce96fc2dbdb2dfc6c659db4d7544cb0b56f8c1ce835b54ea6e8efa",
+      "loggedAt": "2026-12-01T11:43:51.737Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 29,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "rowsRead": 112,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 684,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": true
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 212,
+      "requestIdHash": "455b29785a6ec89d9449ce3f1b4ff734d135573df80154fd61a37dfd23f279e7",
+      "loggedAt": "2026-12-01T11:43:52.196Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 3,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "rowsRead": 112,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 328,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    }
+  ],
+  "completeInvocationEvidence": false,
+  "phaseCpuIndependentlyMeasured": false,
+  "exactGraphqlPeakAttributionProven": false,
+  "aggregateCountMismatchResolved": false,
+  "rawSensitiveFieldsArchived": false,
+  "coldStartsProven": false,
+  "cpuRootCauseProven": false,
+  "universalCpuRegressionProven": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false,
+  "precision": "Official visible integer CPU values; no assumption of rounding or truncation; not exact GraphQL microseconds",
+  "limitations": [
+    "Selected visible details only, not full invocation or application coverage",
+    "Explicit sequence and same requestId hash establish application correlation, not clock proximity",
+    "Server entry phase is not a separately measured function CPU duration",
+    "Matching displayed seconds do not establish exact GraphQL peak attribution or resolve adaptive counts",
+    "SDK calls are not SQL statements or proven physical round trips; fewer calls do not guarantee CPU headroom"
+  ],
+  "checkedAt": "2026-12-02T02:40:31.624Z",
+  "sources": {
+    "selected-log-input": "4ca3043f561fc9c7dd7cbe96f726e16acab9a70255037d11d35ed0dee0447807",
+    "checks": "1772a6fb3d92027dcf977c893677083492c82f2e9102fa6522de7454810b568b",
+    "cpu": "896dbf7ce3b87aa419134f495cf2ea37f3416365dd6b2fa6903cd9346041066d"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "backend v0.3.6 selected official visible log fields",
+  "prefix": "market-upload-pair-ab-01",
+  "collection": "official-visible-selected-details",
+  "timeRange": {"start": "2026-12-01T11:41:00.000Z", "end": "2026-12-01T11:55:00.000Z"},
+  "events": [
+    {"mode": "assembly-pair", "scriptName": "gaintrace-pair-read-01", "sequence": 212, "requestIdHash": "8659401069ce96fc2dbdb2dfc6c659db4d7544cb0b56f8c1ce835b54ea6e8efa", "loggedAt": "2026-12-01T11:43:51.737Z", "type": "invocation", "status": 200, "outcome": "ok", "cpuDisplayMs": 29},
+    {"mode": "assembly-pair", "scriptName": "gaintrace-pair-read-01", "sequence": 212, "requestIdHash": "8659401069ce96fc2dbdb2dfc6c659db4d7544cb0b56f8c1ce835b54ea6e8efa", "loggedAt": "2026-12-01T11:43:51.737Z", "type": "sdk", "event": "gaintrace-pair-io", "sdkCalls": 6, "sqlStatements": 8, "phaseAtEntry": "assemble"},
+    {"mode": "assembly-pair", "scriptName": "gaintrace-pair-read-01", "sequence": 212, "requestIdHash": "8659401069ce96fc2dbdb2dfc6c659db4d7544cb0b56f8c1ce835b54ea6e8efa", "loggedAt": "2026-12-01T11:43:51.737Z", "type": "database", "event": "gaintrace-upload-step", "status": 200, "action": "step", "complete": true, "queries": 8, "rowsRead": 112, "rowsWritten": 4},
+    {"mode": "baseline", "scriptName": "gaintrace-pair-baseline-01", "sequence": 212, "requestIdHash": "455b29785a6ec89d9449ce3f1b4ff734d135573df80154fd61a37dfd23f279e7", "loggedAt": "2026-12-01T11:43:52.196Z", "type": "invocation", "status": 200, "outcome": "ok", "cpuDisplayMs": 3},
+    {"mode": "baseline", "scriptName": "gaintrace-pair-baseline-01", "sequence": 212, "requestIdHash": "455b29785a6ec89d9449ce3f1b4ff734d135573df80154fd61a37dfd23f279e7", "loggedAt": "2026-12-01T11:43:52.196Z", "type": "sdk", "event": "gaintrace-pair-io", "sdkCalls": 7, "sqlStatements": 8, "phaseAtEntry": "assemble"},
+    {"mode": "baseline", "scriptName": "gaintrace-pair-baseline-01", "sequence": 212, "requestIdHash": "455b29785a6ec89d9449ce3f1b4ff734d135573df80154fd61a37dfd23f279e7", "loggedAt": "2026-12-01T11:43:52.196Z", "type": "database", "event": "gaintrace-upload-step", "status": 200, "action": "step", "complete": true, "queries": 8, "rowsRead": 112, "rowsWritten": 4}
+  ]
+}
