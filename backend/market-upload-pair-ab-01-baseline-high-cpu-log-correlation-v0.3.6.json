@@ -1,0 +1,997 @@
+{
+  "version": "backend v0.3.6 independent baseline high CPU and selected union evidence",
+  "prefix": "market-upload-pair-ab-01",
+  "timeRange": {
+    "start": "2026-12-01T11:41:00.000Z",
+    "end": "2026-12-01T11:55:00.000Z"
+  },
+  "collection": "official-visible-selected-details",
+  "selector": {
+    "mode": "baseline",
+    "cpuDisplayStrictlyAboveMs": 10,
+    "uiReturnedRows": 8
+  },
+  "returnedBaselineInvocations": [
+    {
+      "sequence": 23,
+      "requestIdHash": "371b1e4a5b02e20d257d667dfe8253adbc5b2d111253779ef6d0e6eb9468b231",
+      "loggedAt": "2026-12-01T11:41:35.261Z",
+      "cpuDisplayMs": 14
+    },
+    {
+      "sequence": 145,
+      "requestIdHash": "9d5663b70bfe56ee37d51d4abd0e7ad5bb494233e40c7ec0e0d3fc8f1976c86e",
+      "loggedAt": "2026-12-01T11:43:03.163Z",
+      "cpuDisplayMs": 15
+    },
+    {
+      "sequence": 200,
+      "requestIdHash": "f2edb1659ad1981e9043608ba2c8529df368bc01e91d52b3e65bcf9620a01005",
+      "loggedAt": "2026-12-01T11:43:42.559Z",
+      "cpuDisplayMs": 11
+    },
+    {
+      "sequence": 274,
+      "requestIdHash": "fe355e81fc5ad17a45a24145d2b401c98862effc18bc0bbeb9ab618131c7f152",
+      "loggedAt": "2026-12-01T11:44:52.285Z",
+      "cpuDisplayMs": 12
+    },
+    {
+      "sequence": 499,
+      "requestIdHash": "22fb34aacb7ca0de28a6bbf13d47a969fa494dc635317452d76cb182f3b68f83",
+      "loggedAt": "2026-12-01T11:48:11.976Z",
+      "cpuDisplayMs": 11
+    },
+    {
+      "sequence": 500,
+      "requestIdHash": "ba92b3455ae684afe57df0818f0d0732a2105cc3c082c990d4b300c19d8a20e1",
+      "loggedAt": "2026-12-01T11:48:13.779Z",
+      "cpuDisplayMs": 12
+    },
+    {
+      "sequence": 608,
+      "requestIdHash": "80b46209af517c00dbb764755c35182cb16b31040d33d71260720dc216375536",
+      "loggedAt": "2026-12-01T11:49:38.236Z",
+      "cpuDisplayMs": 11
+    },
+    {
+      "sequence": 783,
+      "requestIdHash": "5ed18c52150b5202c4f18194d67219cabb3dac673013374017d963cd870b70a4",
+      "loggedAt": "2026-12-01T11:51:43.705Z",
+      "cpuDisplayMs": 13
+    }
+  ],
+  "previousCandidateFilteredCount": 24,
+  "independentBaselineFilteredCount": 8,
+  "overlappingFilteredSequences": [
+    274,
+    499
+  ],
+  "unionSelectedPairCount": 30,
+  "uniqueSelectedInvocationCount": 60,
+  "uniqueSelectedEventCount": 180,
+  "additionalInvocationCount": 12,
+  "additionalEventCount": 36,
+  "additionalCalls": [
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 23,
+      "requestIdHash": "b944faa021f84961aee785944a97d17837ddc9fee6e4a5d1fc2396bb1f79ffa9",
+      "loggedAt": "2026-12-01T11:41:35.645Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 7,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 0,
+      "runKind": "normal",
+      "instrumentCount": 5,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "rowsRead": 22,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 366,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 23,
+      "requestIdHash": "371b1e4a5b02e20d257d667dfe8253adbc5b2d111253779ef6d0e6eb9468b231",
+      "loggedAt": "2026-12-01T11:41:35.261Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 14,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 0,
+      "runKind": "normal",
+      "instrumentCount": 5,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "rowsRead": 22,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 509,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 145,
+      "requestIdHash": "ebc2f3daeeff0f523b9af921628815c9887be9fa53ff1824666e021d9f2d1139",
+      "loggedAt": "2026-12-01T11:43:03.500Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 1,
+      "strictlyAbove10DisplayMs": false,
+      "action": "append",
+      "serverPhase": "uploading",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "rowsRead": 8,
+      "rowsWritten": 6,
+      "requestBytes": 337,
+      "responseBytes": 21,
+      "clientWallMs": 296,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 145,
+      "requestIdHash": "9d5663b70bfe56ee37d51d4abd0e7ad5bb494233e40c7ec0e0d3fc8f1976c86e",
+      "loggedAt": "2026-12-01T11:43:03.163Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 15,
+      "strictlyAbove10DisplayMs": true,
+      "action": "append",
+      "serverPhase": "uploading",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 2,
+      "sqlStatements": 4,
+      "rowsRead": 8,
+      "rowsWritten": 6,
+      "requestBytes": 337,
+      "responseBytes": 21,
+      "clientWallMs": 386,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": true
+        }
+      ]
+    },
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 200,
+      "requestIdHash": "20a96aebad061354ce2114957545ea086e43fd2f67cb3c8d40dd59c8436106cc",
+      "loggedAt": "2026-12-01T11:43:42.141Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 2,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "rowsRead": 112,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 356,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 200,
+      "requestIdHash": "f2edb1659ad1981e9043608ba2c8529df368bc01e91d52b3e65bcf9620a01005",
+      "loggedAt": "2026-12-01T11:43:42.559Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 11,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 1,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "rowsRead": 112,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 433,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 500,
+      "requestIdHash": "c1c111e0ebb5d35655f6de7e82dd19d12171716fe2e7378cb9c4348dc32e99e8",
+      "loggedAt": "2026-12-01T11:48:13.137Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 5,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 2,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "rowsRead": 113,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 411,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 500,
+      "requestIdHash": "ba92b3455ae684afe57df0818f0d0732a2105cc3c082c990d4b300c19d8a20e1",
+      "loggedAt": "2026-12-01T11:48:13.779Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 12,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 2,
+      "runKind": "normal",
+      "instrumentCount": 50,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "rowsRead": 113,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 644,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 608,
+      "requestIdHash": "ba01e76d0d178d12efec56126edd1fcda20c469ba79c0f32433e62ebcb615ce4",
+      "loggedAt": "2026-12-01T11:49:37.758Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 6,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "instruments",
+      "runIndex": 3,
+      "runKind": "normal",
+      "instrumentCount": 5,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "rowsRead": 9,
+      "rowsWritten": 3,
+      "requestBytes": 87,
+      "responseBytes": 78,
+      "clientWallMs": 406,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 608,
+      "requestIdHash": "80b46209af517c00dbb764755c35182cb16b31040d33d71260720dc216375536",
+      "loggedAt": "2026-12-01T11:49:38.236Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 11,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "instruments",
+      "runIndex": 3,
+      "runKind": "normal",
+      "instrumentCount": 5,
+      "sdkCalls": 5,
+      "sqlStatements": 6,
+      "rowsRead": 9,
+      "rowsWritten": 3,
+      "requestBytes": 87,
+      "responseBytes": 78,
+      "clientWallMs": 468,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "assembly-pair",
+      "scriptName": "gaintrace-pair-read-01",
+      "sequence": 783,
+      "requestIdHash": "1fb3c58401a4c6dd7f63eaacab105dbdee3a98d1c2a912e26d4a605daa9ca9f5",
+      "loggedAt": "2026-12-01T11:51:44.054Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 3,
+      "strictlyAbove10DisplayMs": false,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 4,
+      "runKind": "padded-valid",
+      "instrumentCount": 50,
+      "sdkCalls": 6,
+      "sqlStatements": 8,
+      "rowsRead": 113,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 328,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 29.919,
+        "observedRequests": 1017,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:51Z",
+          "maxCpuMs": 29.919,
+          "requests": 2,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scriptName": "gaintrace-pair-baseline-01",
+      "sequence": 783,
+      "requestIdHash": "5ed18c52150b5202c4f18194d67219cabb3dac673013374017d963cd870b70a4",
+      "loggedAt": "2026-12-01T11:51:43.705Z",
+      "status": 200,
+      "outcome": "ok",
+      "cpuDisplayMs": 13,
+      "strictlyAbove10DisplayMs": true,
+      "action": "step",
+      "serverPhase": "assemble",
+      "runIndex": 4,
+      "runKind": "padded-valid",
+      "instrumentCount": 50,
+      "sdkCalls": 7,
+      "sqlStatements": 8,
+      "rowsRead": 112,
+      "rowsWritten": 4,
+      "requestBytes": 87,
+      "responseBytes": 75,
+      "clientWallMs": 462,
+      "clientAndApplicationMetricsMatch": true,
+      "aggregateObservation": {
+        "maxCpuMs": 15.253,
+        "observedRequests": 1014,
+        "expectedClientRequests": 1016,
+        "countsMatched": false
+      },
+      "aggregatePeakBuckets": [
+        {
+          "datetime": "2026-12-01T11:43:03Z",
+          "maxCpuMs": 15.253,
+          "requests": 1,
+          "sharesDisplayedSecond": false
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "sequence": 3,
+      "serverPhase": "uploading",
+      "action": "append",
+      "baselineCpuDisplayMs": 4,
+      "candidateCpuDisplayMs": 18,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 6,
+      "serverPhase": "uploading",
+      "action": "append",
+      "baselineCpuDisplayMs": 4,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 18,
+      "serverPhase": "uploading",
+      "action": "append",
+      "baselineCpuDisplayMs": 2,
+      "candidateCpuDisplayMs": 13,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 23,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 14,
+      "candidateCpuDisplayMs": 7,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 31,
+      "serverPhase": "closes",
+      "action": "step",
+      "baselineCpuDisplayMs": 6,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 35,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 7,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 85,
+      "serverPhase": "uploading",
+      "action": "append",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 145,
+      "serverPhase": "uploading",
+      "action": "append",
+      "baselineCpuDisplayMs": 15,
+      "candidateCpuDisplayMs": 1,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 200,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 11,
+      "candidateCpuDisplayMs": 2,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 212,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 29,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 225,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 5,
+      "candidateCpuDisplayMs": 16,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 241,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 18,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 274,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 12,
+      "candidateCpuDisplayMs": 17,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 281,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 5,
+      "candidateCpuDisplayMs": 16,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 292,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 5,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 295,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 4,
+      "candidateCpuDisplayMs": 13,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 465,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 5,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 485,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 2,
+      "candidateCpuDisplayMs": 20,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 499,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 11,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 500,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 12,
+      "candidateCpuDisplayMs": 5,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 505,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 5,
+      "candidateCpuDisplayMs": 12,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 529,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 2,
+      "candidateCpuDisplayMs": 12,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 549,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 2,
+      "candidateCpuDisplayMs": 17,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 595,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 1,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 608,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 11,
+      "candidateCpuDisplayMs": 6,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 783,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 13,
+      "candidateCpuDisplayMs": 3,
+      "baselineStrictlyAbove10DisplayMs": true,
+      "candidateStrictlyAbove10DisplayMs": false,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 1,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 784,
+      "serverPhase": "assemble",
+      "action": "step",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 17,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": -1,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 1,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 830,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 7,
+      "candidateCpuDisplayMs": 14,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 848,
+      "serverPhase": "instruments",
+      "action": "step",
+      "baselineCpuDisplayMs": 4,
+      "candidateCpuDisplayMs": 11,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    },
+    {
+      "sequence": 912,
+      "serverPhase": "closes",
+      "action": "step",
+      "baselineCpuDisplayMs": 3,
+      "candidateCpuDisplayMs": 13,
+      "baselineStrictlyAbove10DisplayMs": false,
+      "candidateStrictlyAbove10DisplayMs": true,
+      "sdkCallDelta": 0,
+      "sqlStatementDelta": 0,
+      "rowsReadDelta": 0,
+      "rowsWrittenDelta": 0
+    }
+  ],
+  "baselineHighCpuPhases": [
+    {
+      "serverPhase": "assemble",
+      "returnedHighCpuCalls": 5,
+      "maxCpuDisplayMs": 14
+    },
+    {
+      "serverPhase": "instruments",
+      "returnedHighCpuCalls": 2,
+      "maxCpuDisplayMs": 12
+    },
+    {
+      "serverPhase": "uploading",
+      "returnedHighCpuCalls": 1,
+      "maxCpuDisplayMs": 15
+    }
+  ],
+  "candidateHighCpuPhases": [
+    {
+      "serverPhase": "assemble",
+      "returnedHighCpuCalls": 9,
+      "maxCpuDisplayMs": 29
+    },
+    {
+      "serverPhase": "closes",
+      "returnedHighCpuCalls": 2,
+      "maxCpuDisplayMs": 13
+    },
+    {
+      "serverPhase": "instruments",
+      "returnedHighCpuCalls": 9,
+      "maxCpuDisplayMs": 17
+    },
+    {
+      "serverPhase": "uploading",
+      "returnedHighCpuCalls": 4,
+      "maxCpuDisplayMs": 18
+    }
+  ],
+  "selectedCpuDirections": {
+    "higher": 23,
+    "equal": 1,
+    "lower": 6
+  },
+  "returnedBaselineHighCpuRowsCorrelated": true,
+  "bothReturnedFilteredSelectionsCorrelated": true,
+  "completeInvocationEvidence": false,
+  "completeRetainedFilteredPopulationProven": false,
+  "fullPopulationCpuDistributionEstimated": false,
+  "phaseCpuIndependentlyMeasured": false,
+  "exactGraphqlPeakAttributionProven": false,
+  "aggregateCountMismatchResolved": false,
+  "cpuRootCauseProven": false,
+  "coldStartsProven": false,
+  "universalCpuRegressionProven": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false,
+  "rawSensitiveFieldsArchived": false,
+  "precision": "Official visible integer CPU; unknown rounding; exactly 10ms does not prove CPU safety",
+  "limitations": [
+    "Both independently returned >10ms selections are correlated, not all 1016 invocations per worker",
+    "The selected union is conditional on either mode having high displayed CPU; directions are not full-population win rates",
+    "UI counts cannot establish retained completeness or resolve adaptive GraphQL counts",
+    "Server entry phases and business bytes are not separate function CPU or cloud D1 return-byte measurements"
+  ],
+  "checkedAt": "2026-12-02T03:29:55.968Z",
+  "sources": {
+    "baseline-high-cpu-log-input": "3d8197bf1c68a82ae93e880b419e3446e0585ce2a77bc17360566b18b110d7a1",
+    "high-cpu-log-input": "20f15274e29ca7e2009633e33fef31f699942011dcbb85d0e97a4664ab1b788b",
+    "checks": "1772a6fb3d92027dcf977c893677083492c82f2e9102fa6522de7454810b568b",
+    "cpu": "896dbf7ce3b87aa419134f495cf2ea37f3416365dd6b2fa6903cd9346041066d"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": "backend v0.3.6 independently selected baseline official visible CPU fields",
+  "schema": 1,
+  "prefix": "market-upload-pair-ab-01",
+  "collection": "official-visible-selected-details",
+  "timeRange": {"start": "2026-12-01T11:41:00.000Z", "end": "2026-12-01T11:55:00.000Z"},
+  "selector": {"mode": "baseline", "cpuDisplayStrictlyAboveMs": 10, "uiReturnedRows": 8},
+  "reusedSequences": [274, 499],
+  "rowsCanonicalSha256": "efec1bd2516d9a8d9fab4ee47a606c3f01b3580d36f93496ae43e5f966d04bd4",
+  "filteredInvocationsCanonicalSha256": "74183075a4065f886b5a1c4ff0fed71af6ecb06c628dc81153066d2d55511874",
+  "filteredInvocations": [
+    {"sequence":23,"requestIdHash":"371b1e4a5b02e20d257d667dfe8253adbc5b2d111253779ef6d0e6eb9468b231","loggedAt":"2026-12-01T11:41:35.261Z","cpuDisplayMs":14},
+    {"sequence":145,"requestIdHash":"9d5663b70bfe56ee37d51d4abd0e7ad5bb494233e40c7ec0e0d3fc8f1976c86e","loggedAt":"2026-12-01T11:43:03.163Z","cpuDisplayMs":15},
+    {"sequence":200,"requestIdHash":"f2edb1659ad1981e9043608ba2c8529df368bc01e91d52b3e65bcf9620a01005","loggedAt":"2026-12-01T11:43:42.559Z","cpuDisplayMs":11},
+    {"sequence":274,"requestIdHash":"fe355e81fc5ad17a45a24145d2b401c98862effc18bc0bbeb9ab618131c7f152","loggedAt":"2026-12-01T11:44:52.285Z","cpuDisplayMs":12},
+    {"sequence":499,"requestIdHash":"22fb34aacb7ca0de28a6bbf13d47a969fa494dc635317452d76cb182f3b68f83","loggedAt":"2026-12-01T11:48:11.976Z","cpuDisplayMs":11},
+    {"sequence":500,"requestIdHash":"ba92b3455ae684afe57df0818f0d0732a2105cc3c082c990d4b300c19d8a20e1","loggedAt":"2026-12-01T11:48:13.779Z","cpuDisplayMs":12},
+    {"sequence":608,"requestIdHash":"80b46209af517c00dbb764755c35182cb16b31040d33d71260720dc216375536","loggedAt":"2026-12-01T11:49:38.236Z","cpuDisplayMs":11},
+    {"sequence":783,"requestIdHash":"5ed18c52150b5202c4f18194d67219cabb3dac673013374017d963cd870b70a4","loggedAt":"2026-12-01T11:51:43.705Z","cpuDisplayMs":13}
+  ],
+  "columns": ["mode", "sequence", "requestIdHash", "invocationLoggedAt", "databaseLoggedAt", "sdkLoggedAt", "status", "outcome", "cpuDisplayMs", "action", "databaseStatus", "complete", "queries", "rowsRead", "rowsWritten", "phaseAtEntry", "sdkCalls", "sqlStatements"],
+  "rows": [
+    ["assembly-pair",23,"b944faa021f84961aee785944a97d17837ddc9fee6e4a5d1fc2396bb1f79ffa9","2026-12-01T11:41:35.645Z","2026-12-01T11:41:35.645Z","2026-12-01T11:41:35.645Z",200,"ok",7,"step",200,true,8,22,4,"assemble",6,8],
+    ["baseline",23,"371b1e4a5b02e20d257d667dfe8253adbc5b2d111253779ef6d0e6eb9468b231","2026-12-01T11:41:35.261Z","2026-12-01T11:41:35.261Z","2026-12-01T11:41:35.261Z",200,"ok",14,"step",200,true,8,22,4,"assemble",7,8],
+    ["assembly-pair",145,"ebc2f3daeeff0f523b9af921628815c9887be9fa53ff1824666e021d9f2d1139","2026-12-01T11:43:03.500Z","2026-12-01T11:43:03.500Z","2026-12-01T11:43:03.500Z",200,"ok",1,"append",200,true,4,8,6,"uploading",2,4],
+    ["baseline",145,"9d5663b70bfe56ee37d51d4abd0e7ad5bb494233e40c7ec0e0d3fc8f1976c86e","2026-12-01T11:43:03.163Z","2026-12-01T11:43:03.163Z","2026-12-01T11:43:03.163Z",200,"ok",15,"append",200,true,4,8,6,"uploading",2,4],
+    ["assembly-pair",200,"20a96aebad061354ce2114957545ea086e43fd2f67cb3c8d40dd59c8436106cc","2026-12-01T11:43:42.141Z","2026-12-01T11:43:42.141Z","2026-12-01T11:43:42.141Z",200,"ok",2,"step",200,true,8,112,4,"assemble",6,8],
+    ["baseline",200,"f2edb1659ad1981e9043608ba2c8529df368bc01e91d52b3e65bcf9620a01005","2026-12-01T11:43:42.559Z","2026-12-01T11:43:42.559Z","2026-12-01T11:43:42.559Z",200,"ok",11,"step",200,true,8,112,4,"assemble",7,8],
+    ["assembly-pair",500,"c1c111e0ebb5d35655f6de7e82dd19d12171716fe2e7378cb9c4348dc32e99e8","2026-12-01T11:48:13.137Z","2026-12-01T11:48:13.137Z","2026-12-01T11:48:13.137Z",200,"ok",5,"step",200,true,8,113,4,"assemble",6,8],
+    ["baseline",500,"ba92b3455ae684afe57df0818f0d0732a2105cc3c082c990d4b300c19d8a20e1","2026-12-01T11:48:13.779Z","2026-12-01T11:48:13.779Z","2026-12-01T11:48:13.779Z",200,"ok",12,"step",200,true,8,113,4,"assemble",7,8],
+    ["assembly-pair",608,"ba01e76d0d178d12efec56126edd1fcda20c469ba79c0f32433e62ebcb615ce4","2026-12-01T11:49:37.758Z","2026-12-01T11:49:37.758Z","2026-12-01T11:49:37.758Z",200,"ok",6,"step",200,true,6,9,3,"instruments",5,6],
+    ["baseline",608,"80b46209af517c00dbb764755c35182cb16b31040d33d71260720dc216375536","2026-12-01T11:49:38.236Z","2026-12-01T11:49:38.236Z","2026-12-01T11:49:38.236Z",200,"ok",11,"step",200,true,6,9,3,"instruments",5,6],
+    ["assembly-pair",783,"1fb3c58401a4c6dd7f63eaacab105dbdee3a98d1c2a912e26d4a605daa9ca9f5","2026-12-01T11:51:44.054Z","2026-12-01T11:51:44.054Z","2026-12-01T11:51:44.054Z",200,"ok",3,"step",200,true,8,113,4,"assemble",6,8],
+    ["baseline",783,"5ed18c52150b5202c4f18194d67219cabb3dac673013374017d963cd870b70a4","2026-12-01T11:51:43.705Z","2026-12-01T11:51:43.705Z","2026-12-01T11:51:43.705Z",200,"ok",13,"step",200,true,8,112,4,"assemble",7,8]
+  ]
+}
