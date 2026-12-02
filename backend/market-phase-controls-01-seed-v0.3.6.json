@@ -1,0 +1,14 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "checkedAt": "2026-12-02T12:56:38.698Z",
+  "seededRows": 1024,
+  "seedJsonBytes": 464017,
+  "seedSha256": "cd24a75bedc19f2be57131cc90a5204d1732cebf4baf825a517cad354c0640e4",
+  "controlApiD1Meta": {
+    "queries": 118,
+    "rowsRead": 53,
+    "rowsWritten": 3884
+  },
+  "syntheticOnly": true,
+  "notWorkerCpu": true
+}

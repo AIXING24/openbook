@@ -1,0 +1,70 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "prefix": "market-phase-controls-01",
+  "startedAt": "2026-12-02T12:56:53.867Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "sequence": 1,
+      "kind": "probe",
+      "mode": "control",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-02T12:56:53.867Z",
+      "completedAt": "2026-12-02T12:56:54.222Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 318.749,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 355,
+      "rayHash": "6beb94e810bb3aee725a0017b0c6bec4b93e796c3725b78d77a69c2009c9fb63"
+    },
+    {
+      "attempt": 2,
+      "sequence": 2,
+      "kind": "probe",
+      "mode": "control",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-02T12:56:55.432Z",
+      "completedAt": "2026-12-02T12:56:55.701Z",
+      "httpStatus": null,
+      "passed": false,
+      "transportOrValidationFailed": true
+    }
+  ],
+  "complete": false,
+  "syntheticOnly": true,
+  "retryEnabled": false,
+  "requestLimit": 40,
+  "byteUnits": "UTF8 JSON of returned D1 row arrays; not wire or complete SDK envelope",
+  "cpuMeasured": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false,
+  "completedAt": "2026-12-02T12:56:55.701Z"
+}

@@ -1,0 +1,28 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "deployedAt": "2026-12-02T12:56:53.360Z",
+  "startedAt": "2026-12-02T12:55:50.675Z",
+  "expiresAt": "2026-12-02T13:25:50.675Z",
+  "workerName": "gaintrace-phase-controls-01",
+  "databaseName": "gaintrace-phase-controls-db-01",
+  "databaseId": "3745d02c-d918-4341-a746-325c3b50894d",
+  "sourceHashes": {
+    "diagnostics/phase-probe-plan.mjs": "96eb42c90bf966a28b58563e0469302cb096e81f9097cb172c67423db35612f0",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-cloud-control.mjs": "728b9e80fcc8073e7935f9ad11958c07ed079931652c39182772f29961839456",
+    "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "diagnostics/prepared-evidence.mjs": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8",
+    "diagnostics/shard-schema.sql": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+    "scripts/cloud-phase-probe-control.mjs": "4005a72e6f93e14b31ee72b03bac951465d9ac419ad90edd829d70df7978d4c7",
+    "scripts/with-cloudflare-trust.mjs": "7023214e2373ea2575aca024290ff6352fe373522a62b29470b5ad408ffb3fd1",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  },
+  "complete": true,
+  "bindingsVerified": true,
+  "cronCount": 0,
+  "syntheticOnly": true,
+  "productionChanged": false
+}

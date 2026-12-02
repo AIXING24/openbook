@@ -1,0 +1,13 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "observations": [
+    {
+      "resolver": "cloudflare",
+      "attempt": 1,
+      "checkedAt": "2026-12-02T12:56:53.865Z",
+      "dnsStatus": 0,
+      "ipv4Present": true
+    }
+  ],
+  "hostnameTlsVerificationPreserved": true
+}

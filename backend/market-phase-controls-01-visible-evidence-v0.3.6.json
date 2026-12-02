@@ -1,0 +1,35 @@
+{
+  "version": "backend v0.3.6 official visible phase probe evidence",
+  "prefix": "market-phase-controls-01",
+  "sequence": 1,
+  "timeRange": {"start": "2026-12-02T12:56:00.000Z", "end": "2026-12-02T12:58:00.000Z"},
+  "uiReturnedRows": 2,
+  "invocation": {
+    "cpuDisplayMs": 3,
+    "wallDisplayMs": 39,
+    "outcome": "ok",
+    "status": 200,
+    "requestIdHash": "c4e95b41cd588dce24a4e21472f3d5f5cd75b717ba0fa71cee6531467992be04",
+    "rayHash": "9d08b2b0a27aed7c288dd998b2b794005e502cd1ef71fb82d651d7ccd607c9a3"
+  },
+  "application": {
+    "event": "gaintrace-phase-probe",
+    "sequence": 1,
+    "mode": "control",
+    "padded": false,
+    "round": 1,
+    "checked": true,
+    "status": 200,
+    "requestIdHash": "c4e95b41cd588dce24a4e21472f3d5f5cd75b717ba0fa71cee6531467992be04",
+    "stages": {
+      "admission": {"metadataComplete": true, "sdkCalls": 1, "sqlStatements": 4, "resultRowsJsonBytes": 20, "rowsRead": 8, "rowsWritten": 3},
+      "business": {"metadataComplete": true, "sdkCalls": 0, "sqlStatements": 0, "resultRowsJsonBytes": 0, "rowsRead": 0, "rowsWritten": 0},
+      "release": {"metadataComplete": true, "sdkCalls": 1, "sqlStatements": 1, "resultRowsJsonBytes": 2, "rowsRead": 1, "rowsWritten": 1}
+    }
+  },
+  "uniqueInvocationAndApplicationIdMatched": true,
+  "fullClientCoverageProven": false,
+  "secondAttemptRootCauseProven": false,
+  "integerCpuRoundingKnown": false,
+  "freeBudgetApproved": false
+}

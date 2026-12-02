@@ -1,0 +1,16 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "checkedAt": "2026-12-02T12:59:10.793Z",
+  "workerName": "gaintrace-phase-controls-01",
+  "databaseName": "gaintrace-phase-controls-db-01",
+  "databaseId": "3745d02c-d918-4341-a746-325c3b50894d",
+  "complete": true,
+  "resourcesRemoved": true,
+  "originalSettingsUnchanged": true,
+  "originalCronCount": 0,
+  "algorithmsUnchanged": true,
+  "isolatedSecretRemovedWithWorker": true,
+  "privateSessionRemoved": true,
+  "failures": [],
+  "productionChanged": false
+}

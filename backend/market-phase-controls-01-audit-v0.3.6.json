@@ -1,0 +1,16 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "checkedAt": "2026-12-02T12:56:56.964Z",
+  "consumedSlots": 1,
+  "leaseReleased": true,
+  "originalCommitMatches": 0,
+  "productionTables": 0,
+  "allClientRequestsPassed": false,
+  "controlApiD1Meta": {
+    "queries": 3,
+    "rowsRead": 60,
+    "rowsWritten": 0
+  },
+  "notWorkerCpu": true,
+  "complete": false
+}

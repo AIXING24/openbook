@@ -1,0 +1,30 @@
+{
+  "version": "backend v0.3.6 isolated phase cloud verification",
+  "queriedAt": "2026-12-02T12:57:59.481Z",
+  "timeRange": {
+    "start": "2026-12-02T12:56:00.000Z",
+    "end": "2026-12-02T12:57:00.000Z"
+  },
+  "condition": {
+    "scriptName": "gaintrace-phase-controls-01",
+    "expectedClientRequests": 2,
+    "buckets": []
+  },
+  "observation": {
+    "status": "inconclusive",
+    "thresholdMs": 10,
+    "maxCpuMs": null,
+    "observedRequests": 0,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "units": "Official GraphQL microseconds; observation converted to ms",
+  "individualInvocationCpuProven": false,
+  "phaseAttributionProven": false,
+  "coldStartsProven": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false
+}

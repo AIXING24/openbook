@@ -1,0 +1,76 @@
+{
+  "version": "backend v0.3.6 partial phase cloud evidence",
+  "prefix": "market-phase-controls-01",
+  "clientFlowComplete": false,
+  "scopedRunStoppedAfterFailure": true,
+  "attemptsCharged": 2,
+  "passedRequests": 1,
+  "firstFailedAttempt": 2,
+  "failureClassification": "transport-or-response-validation; exact category not retained",
+  "unusedBudgetNotReusable": 38,
+  "namespaceConsumed": true,
+  "consumedSlots": 1,
+  "leaseReleased": true,
+  "businessPhaseCommitsVerified": 0,
+  "observedModes": [
+    "control"
+  ],
+  "workerKnownMetadata": {
+    "sqlStatements": 5,
+    "sdkCalls": 2,
+    "rowsRead": 9,
+    "rowsWritten": 4,
+    "resultRowsJsonBytes": 22
+  },
+  "controlApiKnownMetadata": {
+    "queries": 121,
+    "rowsRead": 113,
+    "rowsWritten": 3884
+  },
+  "knownD1MetadataSubtotal": {
+    "queries": 126,
+    "rowsRead": 122,
+    "rowsWritten": 3888
+  },
+  "knownSubtotalIsNotCompleteBillOrAccountUsage": true,
+  "failedAttemptCostsUnknown": true,
+  "officialCpuObservation": {
+    "status": "inconclusive",
+    "thresholdMs": 10,
+    "maxCpuMs": 3.107,
+    "observedRequests": 1,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "successfulVisibleCpuDisplayMs": 3,
+  "successfulVisibleServerWallDisplayMs": 39,
+  "visibleInvocationApplicationMatched": true,
+  "visibleReturnedRowsNotInvocationCount": 2,
+  "exactMicrosecondInvocationAttributionProven": false,
+  "secondAttemptReachedWorkerProven": false,
+  "fullTelemetryCoverageProven": false,
+  "rootCauseEstablished": false,
+  "freeBudgetApproved": false,
+  "scheduledCompletionTested": false,
+  "resourcesRemoved": true,
+  "originalConfigurationUnchanged": true,
+  "privateCredentialsRemoved": true,
+  "productionChanged": false,
+  "inputHashes": {
+    "preflight": "8fd4420ba27ab04ea9003ae4692af6d3efeb96b4f648d39ad779bfac50217399",
+    "deployment": "58971df7f61daa157ee54e2afa4e3d6372de37aace5cb79b429ff1608431ff1f",
+    "seed": "15e0d78afa0ef982cfdab8c2583650ff7702caf2082ac77a5dc57757ad9eb011",
+    "checks": "641f8cefc76647e31fcc700ddc05d28f01696a047062a0432c6adff2688ee43d",
+    "audit": "fdbd8fd7fc2accc378969de2faeaf0167dbae763c59da2c37676f06163d82a30",
+    "cpu-sample-3": "52ec9d326a1c3f56b21e26bba948c6ece28d48e46f2288730032b880c73622d5",
+    "cleanup": "03ef8a46b706edefc9c25825cb42ea8b2bbfe4f2f144efcdf0c77daa52332faf",
+    "visible-evidence": "23948114d3bca74ecb60b7ea152ea15fe5c16f3dc50ae49999124aac7f0d0b24"
+  },
+  "summarySourceHashes": {
+    "diagnostics/phase-probe-cloud-summary.mjs": "7168fc25dc75d4e1f2e9cdcf1b11357960fe73c3157d4d441dbc7a8dfdf9e4fe",
+    "scripts/summarize-phase-cloud.mjs": "fde023a4e18f0e3da1f3d9abf5243daf04b497f2d820862fd4fd40db52b26721"
+  }
+}
