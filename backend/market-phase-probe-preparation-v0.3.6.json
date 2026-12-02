@@ -1,0 +1,2525 @@
+{
+  "version": "backend v0.3.6 bounded phase cloud preparation",
+  "checkedAt": "2026-12-02T11:45:45.871Z",
+  "prefix": "market-phase-controls-01",
+  "complete": true,
+  "nativeWorkerdExecuted": false,
+  "syntheticOnly": true,
+  "cloudRequests": 0,
+  "cloudResourcesCreated": false,
+  "sourceNetworkRequested": false,
+  "cpuMeasured": false,
+  "cloudD1BytesMeasured": false,
+  "freeBudgetApproved": false,
+  "rootCauseEstablished": false,
+  "scheduledCompletionTested": false,
+  "productionChanged": false,
+  "requestLimit": 40,
+  "validRequests": 36,
+  "businessJobs": 18,
+  "seededRows": 1024,
+  "seedJsonBytes": 464017,
+  "fixtureRowCounts": {
+    "diag_jobs": 18,
+    "diag_closes": 72,
+    "diag_inputs": 36,
+    "diag_uploads": 18,
+    "diag_records": 840,
+    "diag_contexts": 1,
+    "diag_phase_budget": 1,
+    "diag_phase_slots": 36,
+    "diag_phase_payloads": 2
+  },
+  "commitMatchesUnwrappedOriginal": true,
+  "slotsConsumedOnce": true,
+  "admissionReleased": true,
+  "sourceHashes": {
+    "diagnostics/phase-probe-plan.mjs": "96eb42c90bf966a28b58563e0469302cb096e81f9097cb172c67423db35612f0",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+    "diagnostics/phase-local-controls.mjs": "f9a087058fca431731b4ec9fcf293e5c7fab97b4472351018544c9461de304fa",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "diagnostics/prepared-evidence.mjs": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8",
+    "diagnostics/shard-schema.sql": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af",
+    "scripts/rehearse-phase-probe.mjs": "1af787a23de46ff89792a637d7b2e4c5bf97787dd9757d13bfdb0deee932db29"
+  },
+  "localMetadataIsNotCloudEvidence": true,
+  "observerIncludedInFutureCpu": true,
+  "firstRequestNotProvenCold": true,
+  "commonSqlPerValidRequest": 5,
+  "commonSdkPerValidRequest": 2,
+  "calls": [
+    {
+      "sequence": 1,
+      "mode": "control",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 2,
+      "mode": "control",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "mode": "json-result",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "mode": "json-result",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "mode": "d1-result",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "mode": "d1-result",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "mode": "upload",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "mode": "upload",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "mode": "assemble",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 10,
+      "mode": "assemble",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "mode": "instruments",
+      "padded": false,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 12,
+      "mode": "instruments",
+      "padded": true,
+      "round": 1,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "mode": "instruments",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "mode": "instruments",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "mode": "assemble",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 16,
+      "mode": "assemble",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 17,
+      "mode": "upload",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 18,
+      "mode": "upload",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "mode": "d1-result",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 20,
+      "mode": "d1-result",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 21,
+      "mode": "json-result",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 22,
+      "mode": "json-result",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 23,
+      "mode": "control",
+      "padded": true,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "mode": "control",
+      "padded": false,
+      "round": 2,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 25,
+      "mode": "upload",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 26,
+      "mode": "upload",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 27,
+      "mode": "assemble",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 28,
+      "mode": "assemble",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 29,
+      "mode": "instruments",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 30,
+      "mode": "instruments",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 31,
+      "mode": "control",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 32,
+      "mode": "control",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 33,
+      "mode": "json-result",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 34,
+      "mode": "json-result",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 35,
+      "mode": "d1-result",
+      "padded": false,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    },
+    {
+      "sequence": 36,
+      "mode": "d1-result",
+      "padded": true,
+      "round": 3,
+      "status": 200,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": false
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "unauthorized",
+      "status": 401
+    },
+    {
+      "name": "wrong-route",
+      "status": 400
+    },
+    {
+      "name": "oversized-body",
+      "status": 400
+    },
+    {
+      "name": "consumed-slot",
+      "status": 409
+    }
+  ],
+  "nativeEvidence": {
+    "version": "backend v0.3.6 bounded phase cloud preparation",
+    "checkedAt": "2026-12-02T11:45:54.604Z",
+    "prefix": "market-phase-controls-01",
+    "complete": true,
+    "nativeWorkerdExecuted": true,
+    "syntheticOnly": true,
+    "cloudRequests": 0,
+    "cloudResourcesCreated": false,
+    "sourceNetworkRequested": false,
+    "cpuMeasured": false,
+    "cloudD1BytesMeasured": false,
+    "freeBudgetApproved": false,
+    "rootCauseEstablished": false,
+    "scheduledCompletionTested": false,
+    "productionChanged": false,
+    "requestLimit": 40,
+    "validRequests": 36,
+    "businessJobs": 18,
+    "seededRows": 1024,
+    "seedJsonBytes": 464017,
+    "fixtureRowCounts": {
+      "diag_jobs": 18,
+      "diag_closes": 72,
+      "diag_inputs": 36,
+      "diag_uploads": 18,
+      "diag_records": 840,
+      "diag_contexts": 1,
+      "diag_phase_budget": 1,
+      "diag_phase_slots": 36,
+      "diag_phase_payloads": 2
+    },
+    "commitMatchesUnwrappedOriginal": true,
+    "slotsConsumedOnce": true,
+    "admissionReleased": true,
+    "sourceHashes": {
+      "diagnostics/phase-probe-plan.mjs": "96eb42c90bf966a28b58563e0469302cb096e81f9097cb172c67423db35612f0",
+      "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+      "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+      "diagnostics/phase-local-controls.mjs": "f9a087058fca431731b4ec9fcf293e5c7fab97b4472351018544c9461de304fa",
+      "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+      "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+      "diagnostics/prepared-evidence.mjs": "1745651788343ac87f8086de68210221a23c3da2c3bbd5c4965a3d55f3fbc2a8",
+      "diagnostics/shard-schema.sql": "fe6f39181aba14bf13e4c19c8c254cefc91eefd310248e5d3285bb817dc5dd1a",
+      "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+      "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+    },
+    "localMetadataIsNotCloudEvidence": true,
+    "observerIncludedInFutureCpu": true,
+    "firstRequestNotProvenCold": true,
+    "commonSqlPerValidRequest": 5,
+    "commonSdkPerValidRequest": 2,
+    "calls": [
+      {
+        "sequence": 1,
+        "mode": "control",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 2,
+        "mode": "control",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 3,
+        "mode": "json-result",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "mode": "json-result",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 5,
+        "mode": "d1-result",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 1044,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 6,
+        "mode": "d1-result",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 4116,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 7,
+        "mode": "upload",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 8,
+        "mode": "upload",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 9,
+        "mode": "assemble",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 1745,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 10,
+        "mode": "assemble",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 5592,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 11,
+        "mode": "instruments",
+        "padded": false,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 1836,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 12,
+        "mode": "instruments",
+        "padded": true,
+        "round": 1,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 5683,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 13,
+        "mode": "instruments",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 5683,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 14,
+        "mode": "instruments",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 1836,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 15,
+        "mode": "assemble",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 5592,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 16,
+        "mode": "assemble",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 1745,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 17,
+        "mode": "upload",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 18,
+        "mode": "upload",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 19,
+        "mode": "d1-result",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 4116,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 20,
+        "mode": "d1-result",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 1044,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 21,
+        "mode": "json-result",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 22,
+        "mode": "json-result",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 23,
+        "mode": "control",
+        "padded": true,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 24,
+        "mode": "control",
+        "padded": false,
+        "round": 2,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 25,
+        "mode": "upload",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 26,
+        "mode": "upload",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 2,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 1829,
+            "rowsRead": 8,
+            "rowsWritten": 6,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 27,
+        "mode": "assemble",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 1745,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 28,
+        "mode": "assemble",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 7,
+            "sqlStatements": 8,
+            "resultRowsJsonBytes": 5592,
+            "rowsRead": 23,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 29,
+        "mode": "instruments",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 1836,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 30,
+        "mode": "instruments",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 54,
+            "rowsRead": 11,
+            "rowsWritten": 4,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 5,
+            "sqlStatements": 6,
+            "resultRowsJsonBytes": 5683,
+            "rowsRead": 9,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 31,
+        "mode": "control",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 32,
+        "mode": "control",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 33,
+        "mode": "json-result",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 34,
+        "mode": "json-result",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 0,
+            "sqlStatements": 0,
+            "resultRowsJsonBytes": 0,
+            "rowsRead": 0,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 35,
+        "mode": "d1-result",
+        "padded": false,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 1044,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      },
+      {
+        "sequence": 36,
+        "mode": "d1-result",
+        "padded": true,
+        "round": 3,
+        "status": 200,
+        "stages": {
+          "admission": {
+            "sdkCalls": 1,
+            "sqlStatements": 4,
+            "resultRowsJsonBytes": 20,
+            "rowsRead": 8,
+            "rowsWritten": 3,
+            "metadataComplete": true
+          },
+          "business": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 4116,
+            "rowsRead": 1,
+            "rowsWritten": 0,
+            "metadataComplete": true
+          },
+          "release": {
+            "sdkCalls": 1,
+            "sqlStatements": 1,
+            "resultRowsJsonBytes": 2,
+            "rowsRead": 1,
+            "rowsWritten": 1,
+            "metadataComplete": true
+          }
+        }
+      }
+    ],
+    "boundaries": [
+      {
+        "name": "unauthorized",
+        "status": 401
+      },
+      {
+        "name": "wrong-route",
+        "status": 400
+      },
+      {
+        "name": "oversized-body",
+        "status": 400
+      },
+      {
+        "name": "consumed-slot",
+        "status": 409
+      }
+    ],
+    "runtimeDisposed": true,
+    "outboundNetworkDisabled": true
+  }
+}
