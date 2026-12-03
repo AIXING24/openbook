@@ -1,0 +1,679 @@
+{
+  "version": "backend v0.3.6 local transport observability candidate",
+  "checkedAt": "2026-12-03T02:52:42.334Z",
+  "complete": true,
+  "networkRequested": false,
+  "cloudRequests": 0,
+  "portsOpened": false,
+  "cloudResourcesCreated": false,
+  "actualCurlTransferExecuted": false,
+  "syntheticChildExecutions": 3,
+  "syntheticCurlExitCodes": true,
+  "historicalSecondFailureDiagnosed": false,
+  "cloudErrorFixed": false,
+  "freeBudgetApproved": false,
+  "rootCauseEstablished": false,
+  "wiredToExistingClientAndLifecycleOffline": true,
+  "wiredIntoLegacyCloudController": false,
+  "productionChanged": false,
+  "legacyParserSameAsExecutedSource": true,
+  "legacySynthetic502Status": null,
+  "candidate502Status": 502,
+  "boundedClient": {
+    "completeOfflineAttempts": 40,
+    "failedCaseAttempts": 1,
+    "noRetry": true,
+    "retainedFailure": {
+      "attempt": 1,
+      "sequence": 1,
+      "kind": "probe",
+      "mode": "control",
+      "padded": false,
+      "round": 1,
+      "startedAt": "1970-01-01T00:00:01.000Z",
+      "completedAt": "1970-01-01T00:00:01.000Z",
+      "httpStatus": 502,
+      "passed": false,
+      "transportOrValidationFailed": true,
+      "failureDiagnostic": {
+        "schema": 1,
+        "failureCategory": "http-unexpected-status",
+        "failureStage": "http",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 447,
+        "stderrBytes": 0,
+        "bodyBytes": 28,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false,
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        }
+      },
+      "elapsedMs": 1,
+      "clientWallMs": 0
+    }
+  },
+  "sourceHashes": {
+    "diagnostics/phase-transport-diagnostics.mjs": "7b6f3983b6867c2a9343eaa132f5986000e99a79104bc9a7faba91f1efd3f9bf",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/phase-probe-cloud-control.mjs": "728b9e80fcc8073e7935f9ad11958c07ed079931652c39182772f29961839456",
+    "scripts/cloud-phase-probe-control.mjs": "4005a72e6f93e14b31ee72b03bac951465d9ac419ad90edd829d70df7978d4c7",
+    "scripts/rehearse-phase-transport-diagnostics.mjs": "700dc4388e766d3a1177d3886bd4db15dac4637085c468f7dd1cfe1ce2f4012c",
+    "tests/fixtures/phase-curl-child.mjs": "f23edba98a7fd2d76260e23e266bb7725a59a7cb7a553e706dd75f1145237d23",
+    "market-phase-controls-01-deployment-v0.3.6.json": "58971df7f61daa157ee54e2afa4e3d6372de37aace5cb79b429ff1608431ff1f",
+    "market-phase-controls-01-checks-v0.3.6.json": "641f8cefc76647e31fcc700ddc05d28f01696a047062a0432c6adff2688ee43d",
+    "market-phase-controls-01-cleanup-v0.3.6.json": "03ef8a46b706edefc9c25825cb42ea8b2bbfe4f2f144efcdf0c77daa52332faf",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  },
+  "cases": [
+    {
+      "name": "control-success",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": null,
+        "failureStage": null,
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 430,
+        "stderrBytes": 22,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "dns-exit",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "dns-resolution",
+        "failureStage": "transport",
+        "curlExitCode": 6,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "connect-exit",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "connection",
+        "failureStage": "transport",
+        "curlExitCode": 7,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "curl-timeout-exit",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "curl-timeout",
+        "failureStage": "transport",
+        "curlExitCode": 28,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "tls-exit",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "tls-handshake",
+        "failureStage": "transport",
+        "curlExitCode": 35,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "certificate-exit",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "tls-certificate",
+        "failureStage": "transport",
+        "curlExitCode": 60,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "http2-with-200",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "http2-stream",
+        "failureStage": "transport",
+        "curlExitCode": 92,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 430,
+        "stderrBytes": 22,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "html-502",
+      "httpStatus": 502,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "http-unexpected-status",
+        "failureStage": "http",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 447,
+        "stderrBytes": 22,
+        "bodyBytes": 28,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "html-200",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-body-json",
+        "failureStage": "body",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 447,
+        "stderrBytes": 22,
+        "bodyBytes": 28,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "metadata-non-json",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-metadata-json",
+        "failureStage": "metadata",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 72,
+        "stderrBytes": 22,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "non-json",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "metadata-shape",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-metadata-schema",
+        "failureStage": "metadata",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 67,
+        "stderrBytes": 22,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "invalid-schema",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "metadata-incomplete",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-protocol",
+        "failureStage": "protocol",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 431,
+        "stderrBytes": 22,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "missing-footer",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-framing",
+        "failureStage": "framing",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 15,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "truncated-footer-with-502",
+      "httpStatus": 502,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-framing",
+        "failureStage": "framing",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 43,
+        "stderrBytes": 22,
+        "bodyBytes": 1,
+        "framing": "invalid-footer",
+        "bodyFormat": "non-json",
+        "metadataFormat": "missing",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "invalid-body-utf8",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "response-body-json",
+        "failureStage": "body",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 420,
+        "stderrBytes": 22,
+        "bodyBytes": 1,
+        "framing": "complete",
+        "bodyFormat": "invalid-utf8",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "name": "launch-error",
+      "httpStatus": null,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "process-launch",
+        "failureStage": "transport",
+        "curlExitCode": null,
+        "processCode": "ENOENT",
+        "signal": null,
+        "httpStatus": null,
+        "elapsedMs": null,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "bodyBytes": null,
+        "framing": "missing-marker",
+        "bodyFormat": "not-decoded",
+        "metadataFormat": "not-decoded",
+        "headerPresence": {
+          "sequence": false,
+          "mode": false,
+          "metadata": false,
+          "ray": false
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    }
+  ],
+  "processCases": [
+    {
+      "scenario": "success",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": null,
+        "failureStage": null,
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 451,
+        "stderrBytes": 0,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": true
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "scenario": "http-html",
+      "httpStatus": 502,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "http-unexpected-status",
+        "failureStage": "http",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 473,
+        "stderrBytes": 110,
+        "bodyBytes": 33,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": true
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    },
+    {
+      "scenario": "http2-exit",
+      "httpStatus": 200,
+      "diagnostics": {
+        "schema": 1,
+        "failureCategory": "http2-stream",
+        "failureStage": "transport",
+        "curlExitCode": 92,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 200,
+        "elapsedMs": 1,
+        "stdoutBytes": 451,
+        "stderrBytes": 110,
+        "bodyBytes": 11,
+        "framing": "complete",
+        "bodyFormat": "json-object",
+        "metadataFormat": "json-counters",
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": true
+        },
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false
+      }
+    }
+  ],
+  "lifecycles": [
+    {
+      "firstFailurePhase": "execute",
+      "cleanupFailurePhase": null,
+      "reportingFailurePhase": null,
+      "cleanupSucceeded": true,
+      "firstFailureDiagnostic": {
+        "schema": 1,
+        "failureCategory": "http-unexpected-status",
+        "failureStage": "http",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 447,
+        "stderrBytes": 22,
+        "bodyBytes": 28,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false,
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        }
+      },
+      "rawDataWithheld": true
+    },
+    {
+      "firstFailurePhase": "execute",
+      "cleanupFailurePhase": "cleanup",
+      "reportingFailurePhase": null,
+      "cleanupSucceeded": false,
+      "firstFailureDiagnostic": {
+        "schema": 1,
+        "failureCategory": "http-unexpected-status",
+        "failureStage": "http",
+        "curlExitCode": 0,
+        "processCode": null,
+        "signal": null,
+        "httpStatus": 502,
+        "elapsedMs": 1,
+        "stdoutBytes": 447,
+        "stderrBytes": 22,
+        "bodyBytes": 28,
+        "framing": "complete",
+        "bodyFormat": "non-json",
+        "metadataFormat": "json-counters",
+        "rawDataWithheld": true,
+        "rootCauseEstablished": false,
+        "headerPresence": {
+          "sequence": true,
+          "mode": true,
+          "metadata": true,
+          "ray": false
+        }
+      },
+      "rawDataWithheld": true
+    }
+  ]
+}
