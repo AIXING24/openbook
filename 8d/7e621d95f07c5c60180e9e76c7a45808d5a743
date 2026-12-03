@@ -1,0 +1,52 @@
+backend/diagnostics/phase-round2-engine.mjs
+  s_954afabfda404a::t_dfc23970f79aea 38,146-151,154-158,160-163,165,168
+  s_954afabfda404a::t_7df68aff05f997 1-37,39-73,75,77-145,152-153,159,164,169-171
+  s_954afabfda404a::t_73e9b788419eb2 166-167
+  s_954afabfda404a::t_cba7b2f234bf90 74,76
+backend/tests/phase-round2-workerd.test.mjs
+  s_954afabfda404a::t_73e9b788419eb2 1-13
+backend/diagnostics/phase-round2-entry.mjs
+  s_954afabfda404a::t_7df68aff05f997 1-13
+backend/tests/phase-round2.test.mjs
+  s_954afabfda404a::t_73e9b788419eb2 1-110,130-135
+  s_954afabfda404a::t_9c8c751f650279 111-129
+  s_954afabfda404a::t_2a509469cbb7b3 136-145
+backend/scripts/cloud-phase-round2.mjs
+  s_954afabfda404a::t_cba7b2f234bf90 1-3,5-36,43,45-94,99-107
+  s_954afabfda404a::t_38af0be91e5b0d 4,37-42,44,95-98
+backend/scripts/rehearse-phase-round2.mjs
+  s_954afabfda404a::t_9c8c751f650279 1-20
+backend/phase-round2-preparation-local-v0.3.6.json
+  s_954afabfda404a::t_ca4da5f066ed51 1-8128
+backend/README.md
+  s_954afabfda404a::t_2a509469cbb7b3 13-14
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_2a509469cbb7b3 3-4
+backend/diagnostics/phase-round2-plan.mjs
+  s_954afabfda404a::t_7df68aff05f997 1-7
+backend/diagnostics/phase-round2-rehearsal.mjs
+  s_954afabfda404a::t_dfc23970f79aea 1-6,8,10-83,105-108,110-129
+  s_954afabfda404a::t_73e9b788419eb2 7,9,84-104,109
+backend/diagnostics/phase-round2-transport.mjs
+  s_954afabfda404a::t_7df68aff05f997 1-23,45-64
+  s_954afabfda404a::t_cba7b2f234bf90 24-29,31-44
+  s_954afabfda404a::t_38af0be91e5b0d 30
+docs/backend/phase-round2-preparation-v0.3.6.md
+  s_954afabfda404a::t_2a509469cbb7b3 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "8d7e621d95f07c5c60180e9e76c7a45808d5a743",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
