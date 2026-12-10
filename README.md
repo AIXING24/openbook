@@ -8,6 +8,8 @@
 
 同日只读控制台补验已将129日志关联到全部44调用，阶段源与客户端计量一致；填充组装可见CPU29/19/19ms，控制组亦有12ms，尚未确定根因或修复。见[逐调用CPU分布与下一步](docs/backend/phase-round3-visible-cpu-v0.3.6.md)。
 
+组装合并查询候选已完成本机双模式1488请求等价验证，9项定向检查通过：每标的少一次调用，但读行和返回JSON略增，云CPU未测。详见[单变量本机对照](docs/backend/assembly-join-local-v0.3.6.md)。
+
 新后端本地验证：在仓库根目录 `npm ci`，再在 `backend` 执行 `npm ci`、`npm test`。详见[后端说明](backend/README.md)。
 
 原型本地验证：先在仓库根目录 `npm ci`，再在 `prototypes/cloudflare-migration` 执行 `npm ci` 和 `npm run verify`。云端本机配置使用忽略提交的 `wrangler.local.json`；`wrangler.example.json` 仅提供配置样例。真实账户认证、行情收盘口径和迁移仍须正式实现。

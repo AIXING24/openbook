@@ -1,0 +1,27 @@
+{
+  "version": "backend v0.3.6 joined assembly local checks",
+  "environment": "local-only",
+  "pureTestsPassed": 7,
+  "archivedNativeChecksPassed": 2,
+  "nativeCasesPerMode": 7,
+  "nativeRequests": 1488,
+  "nativeRuntimesDisposed": 2,
+  "redFeedback": {
+    "command": "ASSEMBLY_JOIN_BASELINE=1 node --test --test-name-pattern='joined assembly query budget' tests/market-assembly-join.test.mjs",
+    "exitCode": 1,
+    "actualSdkCalls": 7,
+    "expectedSdkCalls": 6,
+    "cloudCpuReproduction": false
+  },
+  "cloudRequests": 0,
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "nativeReportHash": "15075ce0a1cde2e6a932e1d12031d59daff0d7fda15b8d38a127661d44bd64fd",
+  "sourceHashes": {
+    "diagnostics/assembly-join.mjs": "1f4b912952ae97c3e2efe6f97a597be811e93a7d0f7e425888a514dde8d52136",
+    "diagnostics/assembly-join-runtime.mjs": "15409f6cf1a922b1bce0d2a2135417a38974c2ea3005aea6bb442b38ff177b68",
+    "scripts/compare-assembly-join.mjs": "5af56a9c24a021334e5664e5d7a22c18d770f4278eec5c7eba9380b1f237b6e9",
+    "tests/market-assembly-join.test.mjs": "3c24a87df522c19a399f3feb21a8dc532a694f402a341b0bccc1b52188ba3dc3",
+    "tests/market-assembly-join-evidence.test.mjs": "aa17ee3dcf8afb0147eed2d22d97f2f4515abe08556bc3b822185be332f022f7"
+  }
+}
