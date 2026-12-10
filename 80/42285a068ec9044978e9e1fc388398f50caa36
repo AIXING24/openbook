@@ -1,0 +1,64 @@
+backend/diagnostics/assembly-cloud-plan.mjs
+  s_954afabfda404a::t_c7027053088f32 1-34
+backend/assembly-cloud-preparation-local-r2-v0.3.6.json
+  s_954afabfda404a::t_974a6ca9c04b4b 1-7090
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_d047d711d30a8c 3-4
+backend/tests/assembly-cloud.test.mjs
+  s_954afabfda404a::t_1f941d81ef029d 67
+  s_954afabfda404a::t_707a3002076bf1 1-66,68-75
+backend/diagnostics/assembly-cloud-transport.mjs
+  s_954afabfda404a::t_707a3002076bf1 17,31
+  s_954afabfda404a::t_670c01b0fcde1c 1-16,18-30,32-96
+backend/assembly-cloud-preparation-local-v0.3.6.json
+  s_954afabfda404a::t_6382119d4a6e55 1-7089
+backend/scripts/rehearse-assembly-cloud.mjs
+  s_954afabfda404a::t_bf24f8c2036785 1-39
+backend/diagnostics/assembly-cloud-rehearsal.mjs
+  s_954afabfda404a::t_670c01b0fcde1c 1-132
+docs/backend/assembly-cloud-preparation-v0.3.6.md
+  s_954afabfda404a::t_4601c0bbf79000 27-28
+  s_954afabfda404a::t_53e65b6cef1177 29-30
+  s_954afabfda404a::t_d047d711d30a8c 1-26,31-36
+backend/assembly-cloud-source-format-proof-v0.3.6.json
+  s_954afabfda404a::t_4330bfba0da48c 1-13
+backend/diagnostics/archive/assembly-transfer-analysis-preformat-v0.3.6.b64
+  s_954afabfda404a::t_ed23867505d8a8 1
+backend/diagnostics/assembly-cloud-client.mjs
+  s_954afabfda404a::t_3156c073884566 18
+  s_954afabfda404a::t_c7027053088f32 1-17,19-55
+backend/diagnostics/assembly-cloud-engine.mjs
+  s_954afabfda404a::t_670c01b0fcde1c 1-205
+backend/diagnostics/assembly-cloud-entry.mjs
+  s_954afabfda404a::t_c7027053088f32 1-51,53-87
+  s_954afabfda404a::t_7e3959a50be68c 52
+backend/diagnostics/assembly-transfer-analysis.mjs
+  s_954afabfda404a::t_670c01b0fcde1c 1-102
+backend/scripts/rehearse-assembly-cloud-r2.mjs
+  s_954afabfda404a::t_586a4507c51771 1-39
+backend/diagnostics/assembly-cloud-preparation.mjs
+  s_954afabfda404a::t_c7027053088f32 1-12,14-28
+  s_954afabfda404a::t_707a3002076bf1 13
+README.md
+  s_954afabfda404a::t_d047d711d30a8c 13-14
+backend/scripts/cloud-assembly-query.mjs
+  s_954afabfda404a::t_670c01b0fcde1c 1-117
+backend/diagnostics/archive/assembly-transfer-analysis-r2-v0.3.6.b64
+  s_954afabfda404a::t_4330bfba0da48c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "8042285a068ec9044978e9e1fc388398f50caa36",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
