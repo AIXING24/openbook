@@ -1,5 +1,7 @@
 # 业务阶段接入就绪门禁 v0.3.6
 
+2026-12-10实际云执行已完成：4就绪＋40阶段/边界均符合预期、18提交一致，最终官方CPU44/44、峰值29.372ms超过10ms；逐调用REST403，归因未完成。独立清理全部临时资源和私文件、原Cron0保持。见[第三轮云结果](phase-round3-cloud-v0.3.6.md)。以下保留执行前准备记录。
+
 本轮接续鉴权就绪云验收，准备`market-phase-controls-03`：1临时Worker `gaintrace-phase-controls-03`、1独立D1 `gaintrace-phase-controls-db-03`、30分钟密钥、Cron0、最多44个客户端请求（4就绪＋原36有效阶段＋4边界），不重试。原01、02及auth-readiness-01不复用；正式应用和真实账本不接入。
 
 ## 接入顺序

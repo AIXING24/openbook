@@ -1,0 +1,1746 @@
+{
+  "version": "backend v0.3.6 ready-gated phase3 candidate",
+  "environment": "cloud-authorized",
+  "prefix": "market-phase-controls-03",
+  "startedAt": "2026-12-10T07:22:59.954Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "sequence": 1,
+      "kind": "probe",
+      "mode": "control",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:22:59.954Z",
+      "completedAt": "2026-12-10T07:23:00.303Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 311.95099999999996,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 349,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 2,
+      "sequence": 2,
+      "kind": "probe",
+      "mode": "control",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:01.514Z",
+      "completedAt": "2026-12-10T07:23:01.838Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 286.30499999999995,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 324,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 3,
+      "sequence": 3,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:03.041Z",
+      "completedAt": "2026-12-10T07:23:03.363Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 295.665,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 322,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 4,
+      "sequence": 4,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:04.566Z",
+      "completedAt": "2026-12-10T07:23:04.920Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 326.778,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 354,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 5,
+      "sequence": 5,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:06.123Z",
+      "completedAt": "2026-12-10T07:23:06.474Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 316.564,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 351,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 6,
+      "sequence": 6,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:07.677Z",
+      "completedAt": "2026-12-10T07:23:08.011Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 302.517,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 334,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 7,
+      "sequence": 7,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:09.215Z",
+      "completedAt": "2026-12-10T07:23:09.725Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 453.317,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 510,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 8,
+      "sequence": 8,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:10.931Z",
+      "completedAt": "2026-12-10T07:23:11.308Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 351.78999999999996,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 377,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 9,
+      "sequence": 9,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:12.512Z",
+      "completedAt": "2026-12-10T07:23:13.542Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 999.0909999999999,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 1030,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 10,
+      "sequence": 10,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:14.746Z",
+      "completedAt": "2026-12-10T07:23:15.321Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 546.789,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 575,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 11,
+      "sequence": 11,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": false,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:16.525Z",
+      "completedAt": "2026-12-10T07:23:16.955Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 404.81,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 430,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 12,
+      "sequence": 12,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": true,
+      "round": 1,
+      "startedAt": "2026-12-10T07:23:18.159Z",
+      "completedAt": "2026-12-10T07:23:18.600Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 415.10200000000003,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 441,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 13,
+      "sequence": 13,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:19.803Z",
+      "completedAt": "2026-12-10T07:23:20.193Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 369.702,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 390,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 14,
+      "sequence": 14,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:21.397Z",
+      "completedAt": "2026-12-10T07:23:21.793Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 371.238,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 396,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 15,
+      "sequence": 15,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:22.996Z",
+      "completedAt": "2026-12-10T07:23:23.456Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 434.548,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 460,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 16,
+      "sequence": 16,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:24.659Z",
+      "completedAt": "2026-12-10T07:23:25.072Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 392.72,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 413,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 17,
+      "sequence": 17,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:26.275Z",
+      "completedAt": "2026-12-10T07:23:26.669Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 362.29,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 394,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 18,
+      "sequence": 18,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:27.873Z",
+      "completedAt": "2026-12-10T07:23:28.251Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 351.348,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 378,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 19,
+      "sequence": 19,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:29.455Z",
+      "completedAt": "2026-12-10T07:23:29.780Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 297.575,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 325,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 20,
+      "sequence": 20,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:30.983Z",
+      "completedAt": "2026-12-10T07:23:31.290Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 287.144,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 307,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 21,
+      "sequence": 21,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:32.494Z",
+      "completedAt": "2026-12-10T07:23:32.830Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 308.435,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 336,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 22,
+      "sequence": 22,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:34.033Z",
+      "completedAt": "2026-12-10T07:23:34.345Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 286.457,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 312,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 23,
+      "sequence": 23,
+      "kind": "probe",
+      "mode": "control",
+      "padded": true,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:35.546Z",
+      "completedAt": "2026-12-10T07:23:35.850Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 276.19100000000003,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 304,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 24,
+      "sequence": 24,
+      "kind": "probe",
+      "mode": "control",
+      "padded": false,
+      "round": 2,
+      "startedAt": "2026-12-10T07:23:37.053Z",
+      "completedAt": "2026-12-10T07:23:37.346Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 259.541,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 293,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 25,
+      "sequence": 25,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:38.550Z",
+      "completedAt": "2026-12-10T07:23:38.933Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 354.32000000000005,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 383,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 26,
+      "sequence": 26,
+      "kind": "probe",
+      "mode": "upload",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:40.138Z",
+      "completedAt": "2026-12-10T07:23:40.569Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 408.069,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 2,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 1829,
+          "rowsRead": 8,
+          "rowsWritten": 6,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 431,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 27,
+      "sequence": 27,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:41.772Z",
+      "completedAt": "2026-12-10T07:23:42.183Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 396.07,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 1745,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 411,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 28,
+      "sequence": 28,
+      "kind": "probe",
+      "mode": "assemble",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:43.386Z",
+      "completedAt": "2026-12-10T07:23:43.851Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 439.243,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 7,
+          "sqlStatements": 8,
+          "resultRowsJsonBytes": 5592,
+          "rowsRead": 23,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 465,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 29,
+      "sequence": 29,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:45.053Z",
+      "completedAt": "2026-12-10T07:23:45.444Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 363.113,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 1836,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 391,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 30,
+      "sequence": 30,
+      "kind": "probe",
+      "mode": "instruments",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:46.648Z",
+      "completedAt": "2026-12-10T07:23:47.060Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 379.974,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 54,
+          "rowsRead": 11,
+          "rowsWritten": 4,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 5,
+          "sqlStatements": 6,
+          "resultRowsJsonBytes": 5683,
+          "rowsRead": 9,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 412,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 31,
+      "sequence": 31,
+      "kind": "probe",
+      "mode": "control",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:48.263Z",
+      "completedAt": "2026-12-10T07:23:48.586Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 297.651,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 323,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 32,
+      "sequence": 32,
+      "kind": "probe",
+      "mode": "control",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:49.789Z",
+      "completedAt": "2026-12-10T07:23:50.109Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 288.145,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 320,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 33,
+      "sequence": 33,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:51.313Z",
+      "completedAt": "2026-12-10T07:23:51.642Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 294.58099999999996,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 329,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 34,
+      "sequence": 34,
+      "kind": "probe",
+      "mode": "json-result",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:52.846Z",
+      "completedAt": "2026-12-10T07:23:53.169Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 293.264,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 0,
+          "sqlStatements": 0,
+          "resultRowsJsonBytes": 0,
+          "rowsRead": 0,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 323,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 35,
+      "sequence": 35,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": false,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:54.373Z",
+      "completedAt": "2026-12-10T07:23:54.698Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 296.878,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 1044,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 325,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 36,
+      "sequence": 36,
+      "kind": "probe",
+      "mode": "d1-result",
+      "padded": true,
+      "round": 3,
+      "startedAt": "2026-12-10T07:23:55.902Z",
+      "completedAt": "2026-12-10T07:23:56.221Z",
+      "httpStatus": 200,
+      "passed": true,
+      "elapsedMs": 293.04400000000004,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 20,
+          "rowsRead": 8,
+          "rowsWritten": 3,
+          "metadataComplete": true
+        },
+        "business": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 4116,
+          "rowsRead": 1,
+          "rowsWritten": 0,
+          "metadataComplete": true
+        },
+        "release": {
+          "sdkCalls": 1,
+          "sqlStatements": 1,
+          "resultRowsJsonBytes": 2,
+          "rowsRead": 1,
+          "rowsWritten": 1,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 319,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    },
+    {
+      "attempt": 37,
+      "sequence": 1,
+      "kind": "unauthorized",
+      "mode": null,
+      "padded": null,
+      "round": null,
+      "startedAt": "2026-12-10T07:23:57.425Z",
+      "completedAt": "2026-12-10T07:23:57.740Z",
+      "httpStatus": 401,
+      "passed": true,
+      "elapsedMs": 286.83,
+      "stages": null,
+      "clientWallMs": 315,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": false
+      }
+    },
+    {
+      "attempt": 38,
+      "sequence": 1,
+      "kind": "wrong-route",
+      "mode": null,
+      "padded": null,
+      "round": null,
+      "startedAt": "2026-12-10T07:23:58.943Z",
+      "completedAt": "2026-12-10T07:23:59.224Z",
+      "httpStatus": 400,
+      "passed": true,
+      "elapsedMs": 253.998,
+      "stages": null,
+      "clientWallMs": 281,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": false
+      }
+    },
+    {
+      "attempt": 39,
+      "sequence": 1,
+      "kind": "oversized-body",
+      "mode": null,
+      "padded": null,
+      "round": null,
+      "startedAt": "2026-12-10T07:24:00.428Z",
+      "completedAt": "2026-12-10T07:24:00.755Z",
+      "httpStatus": 400,
+      "passed": true,
+      "elapsedMs": 253.16300000000004,
+      "stages": null,
+      "clientWallMs": 327,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": false
+      }
+    },
+    {
+      "attempt": 40,
+      "sequence": 1,
+      "kind": "consumed-slot",
+      "mode": "control",
+      "padded": null,
+      "round": null,
+      "startedAt": "2026-12-10T07:24:01.975Z",
+      "completedAt": "2026-12-10T07:24:02.334Z",
+      "httpStatus": 409,
+      "passed": true,
+      "elapsedMs": 331.855,
+      "stages": {
+        "admission": {
+          "sdkCalls": 1,
+          "sqlStatements": 4,
+          "resultRowsJsonBytes": 8,
+          "rowsRead": 5,
+          "rowsWritten": 2,
+          "metadataComplete": true
+        }
+      },
+      "clientWallMs": 359,
+      "versionProof": {
+        "versionHash": "ab743a24dea1998b7812a5daf5470bdebd9f6a1e963f0625bcf216fec650fa84",
+        "matched": true,
+        "required": true
+      }
+    }
+  ],
+  "complete": true,
+  "syntheticOnly": true,
+  "retryEnabled": false,
+  "requestLimit": 40,
+  "byteUnits": "UTF8 JSON of returned D1 row arrays; not wire or complete SDK envelope",
+  "cpuMeasured": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false,
+  "completedAt": "2026-12-10T07:24:02.334Z",
+  "sourceHashes": {
+    "diagnostics/phase-round3-plan.mjs": "ba825c6fe32e89865abbc7131c3d89171e721f6fa804a22b5a279f80a531af64",
+    "diagnostics/phase-round3-entry.mjs": "3c2a99308b976f2a5967d2c772551ea988b5b1e7c7f9cf661689ba7a4b1cdb99",
+    "diagnostics/stage-cloud-engine.mjs": "efdb7f83f769824f1aad7d3c4950447915eec8258fac00cefb42b86b3583270a",
+    "diagnostics/stage-readiness.mjs": "6eb5ecc6467e469acfdb343638ecdd66762529287e6e0092370e10f8d0946a16",
+    "diagnostics/stage-readiness-client.mjs": "4862dd04cfbfb5e452a0ebf44fcefc6ca4460eefe67bed408123d96a889a7daf",
+    "diagnostics/phase-version-proof.mjs": "9df43a7962112f882a5db74063bdf97a1a1ac3ae64d128e36ec4fef94ad0b96b",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/stage-telemetry.mjs": "b01ac0de38aaec0c2b6ac5e20a29581fdb79520da284c4973f38d93fd2540530",
+    "diagnostics/phase-round3-transport.mjs": "02c0a2f2b3e5e9e49128cfbc5aa123283dbb5eb68b99097f27b4fd06a955c48d",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-plan.mjs": "96eb42c90bf966a28b58563e0469302cb096e81f9097cb172c67423db35612f0",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/phase-transport-diagnostics.mjs": "7b6f3983b6867c2a9343eaa132f5986000e99a79104bc9a7faba91f1efd3f9bf",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "scripts/cloud-phase-round3.mjs": "cb07dfc9e41145406a7bffe1aad773c51c801b82f02e775e84d8eeaa9f537448",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  }
+}

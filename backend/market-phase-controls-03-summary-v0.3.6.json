@@ -1,0 +1,569 @@
+{
+  "version": "backend v0.3.6 round3 cloud outcome evidence",
+  "prefix": "market-phase-controls-03",
+  "attemptsCharged": 44,
+  "readinessRequestsPassed": 4,
+  "phaseAndBoundaryRequestsPassed": 40,
+  "clientFlowComplete": true,
+  "businessPhaseCommitsVerified": 18,
+  "consumedSlots": 36,
+  "leaseReleased": true,
+  "versionMatchedAcrossAllRequests": true,
+  "groups": [
+    {
+      "mode": "control",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 15,
+        "resultRowsJsonBytes": 66,
+        "rowsRead": 27,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 293,
+        "median": 323,
+        "max": 349
+      },
+      "clientTransferMs": {
+        "min": 259.541,
+        "median": 297.651,
+        "max": 311.95099999999996
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "control",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 15,
+        "resultRowsJsonBytes": 66,
+        "rowsRead": 27,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 304,
+        "median": 320,
+        "max": 324
+      },
+      "clientTransferMs": {
+        "min": 276.19100000000003,
+        "median": 286.30499999999995,
+        "max": 288.145
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "json-result",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 15,
+        "resultRowsJsonBytes": 66,
+        "rowsRead": 27,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 312,
+        "median": 322,
+        "max": 329
+      },
+      "clientTransferMs": {
+        "min": 286.457,
+        "median": 294.58099999999996,
+        "max": 295.665
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "json-result",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 0,
+        "sqlStatements": 0,
+        "resultRowsJsonBytes": 0,
+        "rowsRead": 0,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 15,
+        "resultRowsJsonBytes": 66,
+        "rowsRead": 27,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 323,
+        "median": 336,
+        "max": 354
+      },
+      "clientTransferMs": {
+        "min": 293.264,
+        "median": 308.435,
+        "max": 326.778
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "d1-result",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 1,
+        "sqlStatements": 1,
+        "resultRowsJsonBytes": 1044,
+        "rowsRead": 1,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 3,
+        "sqlStatements": 3,
+        "resultRowsJsonBytes": 3132,
+        "rowsRead": 3,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 9,
+        "sqlStatements": 18,
+        "resultRowsJsonBytes": 3198,
+        "rowsRead": 30,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 307,
+        "median": 325,
+        "max": 351
+      },
+      "clientTransferMs": {
+        "min": 287.144,
+        "median": 296.878,
+        "max": 316.564
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "d1-result",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 1,
+        "sqlStatements": 1,
+        "resultRowsJsonBytes": 4116,
+        "rowsRead": 1,
+        "rowsWritten": 0,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 3,
+        "sqlStatements": 3,
+        "resultRowsJsonBytes": 12348,
+        "rowsRead": 3,
+        "rowsWritten": 0
+      },
+      "allStageTotals": {
+        "sdkCalls": 9,
+        "sqlStatements": 18,
+        "resultRowsJsonBytes": 12414,
+        "rowsRead": 30,
+        "rowsWritten": 12
+      },
+      "clientWallMs": {
+        "min": 319,
+        "median": 325,
+        "max": 334
+      },
+      "clientTransferMs": {
+        "min": 293.04400000000004,
+        "median": 297.575,
+        "max": 302.517
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "upload",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 2,
+        "sqlStatements": 4,
+        "resultRowsJsonBytes": 1829,
+        "rowsRead": 8,
+        "rowsWritten": 6,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 12,
+        "resultRowsJsonBytes": 5487,
+        "rowsRead": 24,
+        "rowsWritten": 18
+      },
+      "allStageTotals": {
+        "sdkCalls": 12,
+        "sqlStatements": 27,
+        "resultRowsJsonBytes": 5655,
+        "rowsRead": 60,
+        "rowsWritten": 33
+      },
+      "clientWallMs": {
+        "min": 378,
+        "median": 383,
+        "max": 510
+      },
+      "clientTransferMs": {
+        "min": 351.348,
+        "median": 354.32000000000005,
+        "max": 453.317
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "upload",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 2,
+        "sqlStatements": 4,
+        "resultRowsJsonBytes": 1829,
+        "rowsRead": 8,
+        "rowsWritten": 6,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 6,
+        "sqlStatements": 12,
+        "resultRowsJsonBytes": 5487,
+        "rowsRead": 24,
+        "rowsWritten": 18
+      },
+      "allStageTotals": {
+        "sdkCalls": 12,
+        "sqlStatements": 27,
+        "resultRowsJsonBytes": 5655,
+        "rowsRead": 60,
+        "rowsWritten": 33
+      },
+      "clientWallMs": {
+        "min": 377,
+        "median": 394,
+        "max": 431
+      },
+      "clientTransferMs": {
+        "min": 351.78999999999996,
+        "median": 362.29,
+        "max": 408.069
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "assemble",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 7,
+        "sqlStatements": 8,
+        "resultRowsJsonBytes": 1745,
+        "rowsRead": 23,
+        "rowsWritten": 4,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 21,
+        "sqlStatements": 24,
+        "resultRowsJsonBytes": 5235,
+        "rowsRead": 69,
+        "rowsWritten": 12
+      },
+      "allStageTotals": {
+        "sdkCalls": 27,
+        "sqlStatements": 39,
+        "resultRowsJsonBytes": 5403,
+        "rowsRead": 105,
+        "rowsWritten": 27
+      },
+      "clientWallMs": {
+        "min": 411,
+        "median": 413,
+        "max": 1030
+      },
+      "clientTransferMs": {
+        "min": 392.72,
+        "median": 396.07,
+        "max": 999.0909999999999
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "assemble",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 7,
+        "sqlStatements": 8,
+        "resultRowsJsonBytes": 5592,
+        "rowsRead": 23,
+        "rowsWritten": 4,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 21,
+        "sqlStatements": 24,
+        "resultRowsJsonBytes": 16776,
+        "rowsRead": 69,
+        "rowsWritten": 12
+      },
+      "allStageTotals": {
+        "sdkCalls": 27,
+        "sqlStatements": 39,
+        "resultRowsJsonBytes": 16944,
+        "rowsRead": 105,
+        "rowsWritten": 27
+      },
+      "clientWallMs": {
+        "min": 460,
+        "median": 465,
+        "max": 575
+      },
+      "clientTransferMs": {
+        "min": 434.548,
+        "median": 439.243,
+        "max": 546.789
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "instruments",
+      "padded": false,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 5,
+        "sqlStatements": 6,
+        "resultRowsJsonBytes": 1836,
+        "rowsRead": 9,
+        "rowsWritten": 3,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 15,
+        "sqlStatements": 18,
+        "resultRowsJsonBytes": 5508,
+        "rowsRead": 27,
+        "rowsWritten": 9
+      },
+      "allStageTotals": {
+        "sdkCalls": 21,
+        "sqlStatements": 33,
+        "resultRowsJsonBytes": 5676,
+        "rowsRead": 63,
+        "rowsWritten": 24
+      },
+      "clientWallMs": {
+        "min": 391,
+        "median": 396,
+        "max": 430
+      },
+      "clientTransferMs": {
+        "min": 363.113,
+        "median": 371.238,
+        "max": 404.81
+      },
+      "cpuAttributionAvailable": false
+    },
+    {
+      "mode": "instruments",
+      "padded": true,
+      "samples": 3,
+      "perAttemptBusiness": {
+        "sdkCalls": 5,
+        "sqlStatements": 6,
+        "resultRowsJsonBytes": 5683,
+        "rowsRead": 9,
+        "rowsWritten": 3,
+        "metadataComplete": true
+      },
+      "businessTotals": {
+        "sdkCalls": 15,
+        "sqlStatements": 18,
+        "resultRowsJsonBytes": 17049,
+        "rowsRead": 27,
+        "rowsWritten": 9
+      },
+      "allStageTotals": {
+        "sdkCalls": 21,
+        "sqlStatements": 33,
+        "resultRowsJsonBytes": 17217,
+        "rowsRead": 63,
+        "rowsWritten": 24
+      },
+      "clientWallMs": {
+        "min": 390,
+        "median": 412,
+        "max": 441
+      },
+      "clientTransferMs": {
+        "min": 369.702,
+        "median": 379.974,
+        "max": 415.10200000000003
+      },
+      "cpuAttributionAvailable": false
+    }
+  ],
+  "workerMeasuredD1Totals": {
+    "sdkCalls": 163,
+    "sqlStatements": 298,
+    "resultRowsJsonBytes": 72434,
+    "rowsRead": 629,
+    "rowsWritten": 242
+  },
+  "managementD1Totals": {
+    "queries": 157,
+    "rowsRead": 149,
+    "rowsWritten": 3884
+  },
+  "knownD1Subtotal": {
+    "sqlResultItems": 455,
+    "rowsRead": 778,
+    "rowsWritten": 4126
+  },
+  "subtotalIsNotCompleteBillOrAccountUsage": true,
+  "resultRowsByteUnits": "UTF8 JSON of returned D1 row arrays; not wire or complete SDK envelope",
+  "phaseClientWindowMs": 62380,
+  "allClientWindowMs": 135948,
+  "officialCpuObservations": [
+    {
+      "status": "peak-reproduced",
+      "thresholdMs": 10,
+      "maxCpuMs": 29.372,
+      "observedRequests": 32,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    },
+    {
+      "status": "peak-reproduced",
+      "thresholdMs": 10,
+      "maxCpuMs": 29.372,
+      "observedRequests": 32,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    },
+    {
+      "status": "peak-reproduced",
+      "thresholdMs": 10,
+      "maxCpuMs": 29.372,
+      "observedRequests": 44,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": true,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    }
+  ],
+  "finalOfficialCpuObservation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 29.372,
+    "observedRequests": 44,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": true,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "telemetry": {
+    "available": false,
+    "httpStatus": 403,
+    "permissionExpanded": false
+  },
+  "individualInvocationAttributionProven": false,
+  "stageCpuRootCauseEstablished": false,
+  "scheduledCompletionTested": false,
+  "freeBudgetApproved": false,
+  "namespaceConsumed": true,
+  "resourcesRemoved": true,
+  "originalConfigurationUnchanged": true,
+  "privateCredentialsRemoved": true,
+  "productionChanged": false,
+  "inputHashes": {
+    "preflight": "9bf90426b82ecf2d6537b7393a7dc0a8a91e36c072fc3bdf15317e6ade4588d9",
+    "deployment": "1c22d6801375c9c73cf851923498e00a1a030bcad542edf81ca5dc7164305e31",
+    "readiness": "d9f4f6df2c3619c569b6917ad507d0e7264d01074ea6ae6aeea7faeae6a93dff",
+    "seed": "f0b8e7cc633a5a9ca7ebb4a5b8a0e3d8d12d6c2d9219e1e343b03a561bd1a803",
+    "checks": "68883b8ec35688a1060e4cac029cecb00caa595f44c05627efc72d1d6c89e676",
+    "audit": "b8cafd87c626ad63a1a0f01019bd63c3a0fccd01512b985b9cdf2fb8a4e4ba02",
+    "cpu-sample-1": "95011659f5a5cd9a15d68ca08283d69651e4d2d677e2ba46963e50607f32a10e",
+    "cpu-sample-2": "95011659f5a5cd9a15d68ca08283d69651e4d2d677e2ba46963e50607f32a10e",
+    "cpu-sample-3": "bd69925b068c43473d9ec2bfa8306a90869041b321d8ddaa0055acf9b1745a30",
+    "telemetry-1": "a43ace92a17c91dbafb1437a770971ce44496c2be1f7487c5561835e4e5ef9b0",
+    "cleanup": "37ccb10577370200d8344b3df6064736bafa12c6cbc86254700730a92d9c2007",
+    "lifecycle": "fdba351f6d771c47031ed442cefc838c1699288b557325670a2c92c140fa77ff"
+  },
+  "summarySourceHashes": {
+    "diagnostics/phase-round3-cloud-summary.mjs": "000aacc7f6fde0ae7fb79071169ce40fd85d4e00376018170188d4db16ea7423",
+    "scripts/summarize-phase-round3.mjs": "92cd8dc0c35c6e7888d81baf0a4508a26d12e71cc3f1a2067554196a696be8e0"
+  }
+}

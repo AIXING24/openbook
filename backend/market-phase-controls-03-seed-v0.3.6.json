@@ -1,0 +1,33 @@
+{
+  "version": "backend v0.3.6 ready-gated phase3 candidate",
+  "environment": "cloud-authorized",
+  "seededRows": 1024,
+  "controlApiD1Meta": {
+    "queries": 118,
+    "rowsRead": 53,
+    "rowsWritten": 3884
+  },
+  "seedJsonBytes": 464017,
+  "seedSha256": "e8d6736ed24d68ee65d2c6bee9660e1b604d603129476327e6370f53f1219901",
+  "syntheticOnly": true,
+  "sourceHashes": {
+    "diagnostics/phase-round3-plan.mjs": "ba825c6fe32e89865abbc7131c3d89171e721f6fa804a22b5a279f80a531af64",
+    "diagnostics/phase-round3-entry.mjs": "3c2a99308b976f2a5967d2c772551ea988b5b1e7c7f9cf661689ba7a4b1cdb99",
+    "diagnostics/stage-cloud-engine.mjs": "efdb7f83f769824f1aad7d3c4950447915eec8258fac00cefb42b86b3583270a",
+    "diagnostics/stage-readiness.mjs": "6eb5ecc6467e469acfdb343638ecdd66762529287e6e0092370e10f8d0946a16",
+    "diagnostics/stage-readiness-client.mjs": "4862dd04cfbfb5e452a0ebf44fcefc6ca4460eefe67bed408123d96a889a7daf",
+    "diagnostics/phase-version-proof.mjs": "9df43a7962112f882a5db74063bdf97a1a1ac3ae64d128e36ec4fef94ad0b96b",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/stage-telemetry.mjs": "b01ac0de38aaec0c2b6ac5e20a29581fdb79520da284c4973f38d93fd2540530",
+    "diagnostics/phase-round3-transport.mjs": "02c0a2f2b3e5e9e49128cfbc5aa123283dbb5eb68b99097f27b4fd06a955c48d",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-plan.mjs": "96eb42c90bf966a28b58563e0469302cb096e81f9097cb172c67423db35612f0",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/phase-transport-diagnostics.mjs": "7b6f3983b6867c2a9343eaa132f5986000e99a79104bc9a7faba91f1efd3f9bf",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "scripts/cloud-phase-round3.mjs": "cb07dfc9e41145406a7bffe1aad773c51c801b82f02e775e84d8eeaa9f537448",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  }
+}
