@@ -12,7 +12,9 @@
 
 后续小规模组装云对照执行器已通过14项本机验收及编译：新04命名空间、1Worker/1D1/最多26请求，包含原查询、合并查询和共同control；真实云CPU结果另行核验。见[有界准备](docs/backend/assembly-cloud-preparation-v0.3.6.md)。
 
-04真实部署后子域API10007中止，0业务请求，独立恢复清理已通过。05已完成官方上传产物与v1 API链路的27项本机验收，实际云CPU仍待验证。见[05部署链路准备](docs/backend/assembly-cloud-05-preparation-v0.3.6.md)。
+04真实部署后子域API10007中止，0业务请求，独立恢复清理已通过。05已完成官方上传产物与v1 API链路的27项本机验收及真实云部署。见[05部署链路准备](docs/backend/assembly-cloud-05-preparation-v0.3.6.md)。
+
+05真实组装对照的26调用、75日志和12原提交已核对，临时资源独立清理。合并查询每次少一次SDK/SQL，填充样本CPU下降，普通不稳定且共同control仍15ms；最终官方峰25.699ms，免费10ms仍未通过。21项归档检查通过，下一步本机拆分共同包装/初始化/SDK边界；前端与真实迁移保持原状态。见[05结果与成本](docs/backend/assembly-cloud-05-outcome-v0.3.6.md)。
 
 新后端本地验证：在仓库根目录 `npm ci`，再在 `backend` 执行 `npm ci`、`npm test`。详见[后端说明](backend/README.md)。
 

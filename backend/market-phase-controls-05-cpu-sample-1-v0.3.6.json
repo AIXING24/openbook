@@ -1,0 +1,232 @@
+{
+  "version": "backend v0.3.6 bounded assembly query comparison",
+  "environment": "cloud-authorized",
+  "condition": {
+    "scriptName": "gaintrace-phase-controls-05",
+    "expectedClientRequests": 26,
+    "buckets": [
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:29:16Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 10289
+        },
+        "quantiles": {
+          "cpuTimeP50": 10289,
+          "cpuTimeP99": 10289
+        },
+        "sum": {
+          "cpuTimeUs": 10289,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:29:18Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 15368
+        },
+        "quantiles": {
+          "cpuTimeP50": 15368,
+          "cpuTimeP99": 15368
+        },
+        "sum": {
+          "cpuTimeUs": 15368,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:29:24Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 5342
+        },
+        "quantiles": {
+          "cpuTimeP50": 5342,
+          "cpuTimeP99": 5342
+        },
+        "sum": {
+          "cpuTimeUs": 5342,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:28:30Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2280
+        },
+        "quantiles": {
+          "cpuTimeP50": 2280,
+          "cpuTimeP99": 2280
+        },
+        "sum": {
+          "cpuTimeUs": 2280,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:29:23Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 10761
+        },
+        "quantiles": {
+          "cpuTimeP50": 10761,
+          "cpuTimeP99": 10761
+        },
+        "sum": {
+          "cpuTimeUs": 10761,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:28:25Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 1527
+        },
+        "quantiles": {
+          "cpuTimeP50": 1527,
+          "cpuTimeP99": 1527
+        },
+        "sum": {
+          "cpuTimeUs": 1527,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:28:55Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2179
+        },
+        "quantiles": {
+          "cpuTimeP50": 2179,
+          "cpuTimeP99": 2179
+        },
+        "sum": {
+          "cpuTimeUs": 2179,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:28:40Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 4859
+        },
+        "quantiles": {
+          "cpuTimeP50": 4859,
+          "cpuTimeP99": 4859
+        },
+        "sum": {
+          "cpuTimeUs": 4859,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-10T09:29:15Z",
+          "scriptName": "gaintrace-phase-controls-05",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 5618
+        },
+        "quantiles": {
+          "cpuTimeP50": 5618,
+          "cpuTimeP99": 5618
+        },
+        "sum": {
+          "cpuTimeUs": 5618,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      }
+    ]
+  },
+  "observation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 15.368,
+    "observedRequests": 9,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "timeRange": {
+    "start": "2026-12-10T09:28:00.000Z",
+    "end": "2026-12-10T09:30:00.000Z"
+  },
+  "individualInvocationCpuProven": false,
+  "freeBudgetApproved": false,
+  "rootCauseEstablished": false,
+  "sourceHashes": {
+    "diagnostics/assembly-cloud-plan-05.mjs": "33ae21a376814de94e8e3eb3d1bb85d1b1e598d329da15192e7d13f92438e399",
+    "diagnostics/assembly-cloud-entry-05.mjs": "06e35c334086fec4d063981b0797124591b4158e1f1fde30e85a9217b44f2586",
+    "diagnostics/assembly-cloud-engine-05.mjs": "ca560679a7af028443fc7bd1af67d8e3b4a7083556e5c64d92ccb8a0e6107867",
+    "diagnostics/assembly-cloud-client.mjs": "30cfa0264fabc7be81fd0bd683f201ef6ed5f7aeaac708cf36b729e25c807ea5",
+    "diagnostics/assembly-cloud-preparation.mjs": "59fbe98f45e9a665b8788e1664dafe18c33e1b6efadcab7aa478f7439c03bb7e",
+    "diagnostics/assembly-cloud-transport-05.mjs": "0619c3cac68cb60805f3ab4cfc168f9f7b138c9568172f805ebda8e2fd08c603",
+    "diagnostics/assembly-transfer-analysis.mjs": "691a0030f286e659ab1ed4c1fda444d7b8e48a7160295869d20157172eea960b",
+    "diagnostics/assembly-join.mjs": "1f4b912952ae97c3e2efe6f97a597be811e93a7d0f7e425888a514dde8d52136",
+    "diagnostics/worker-upload-artifact.mjs": "0fed59956af46a36e104fb0f87f098c92f49de5abf2434b1e7931f039853795d",
+    "diagnostics/stage-readiness.mjs": "6eb5ecc6467e469acfdb343638ecdd66762529287e6e0092370e10f8d0946a16",
+    "diagnostics/stage-readiness-client.mjs": "4862dd04cfbfb5e452a0ebf44fcefc6ca4460eefe67bed408123d96a889a7daf",
+    "diagnostics/phase-version-proof.mjs": "9df43a7962112f882a5db74063bdf97a1a1ac3ae64d128e36ec4fef94ad0b96b",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/stage-telemetry.mjs": "b01ac0de38aaec0c2b6ac5e20a29581fdb79520da284c4973f38d93fd2540530",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "scripts/cloud-assembly-query-05.mjs": "06a7a22749ed738a2ab4b2286c9b79338e50d1a9e323abd41c8e44171717f5a8",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  }
+}
