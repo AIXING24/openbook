@@ -1,5 +1,7 @@
 # 后端实施计划
 
+2026-12-10真实04在上传后子域状态查询10007中止，0客户端/0seed；首次清理未完整确认，独立恢复已确认Worker/D1/私文件移除、原Cron0保持，04不复跑。现已完成05部署适配：官方dry-run multipart校验＋v1 scripts上传/secret/子域API，25纯模型＋1Workerd26请求12提交＋1真实CURL字节回环共27项通过，编译及清理通过。保持1Worker/1D1/26请求/30分钟/同业务变量；真实v1接受度/CPU尚待云测。见[04中止](assembly-cloud-abort-v0.3.6.md)与[05准备](assembly-cloud-05-preparation-v0.3.6.md)。以下保留历史时点。
+
 2026-12-10有界组装云对照准备完成：新04/1Worker/1D1/30分钟/Cron0/26尝试（4就绪＋18control/baseline/joined普通填充交错＋4边界），就绪后seed12独立job/332行；原提交/鉴权/校验/传输/清理保持。13纯＋1原生完整26请求/12提交/18槽位及编译通过，11模型覆盖失败，私有文件已忽略。旧源保持；下一步在持续授权的模拟排查范围内经沙箱审批执行，再核实CPU/读写与cleanup，不沿用旧namespace或放行Free。见[组装云对照准备](assembly-cloud-preparation-v0.3.6.md)。以下保留历史时点。
 
 2026-12-10组装单变量本机对照完成：旧三条batch已存在，不重复；新增状态＋当前标的LEFT JOIN及调用内缓存，仍用原step/assembler/校验/CAS。7SQLite检查＋2原生归档检查通过；原生双模式各744请求/7场景，完整payload/结果和写入一致、runtime全dispose。组装SDK7→6/SQL8→7，但全流程读10723→10851、返回1282457→1286547B，未证明CPU或成本改善，不能接入正式路径。原执行源与历史报告保持；下一步准备仅组装/control的独立有界云对照，不复跑03，不叠加旧batch。见[合并查询本机结果](assembly-join-local-v0.3.6.md)。以下保留历史时点。

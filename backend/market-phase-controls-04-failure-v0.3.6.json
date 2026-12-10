@@ -1,0 +1,63 @@
+{
+  "version": "backend v0.3.6 bounded assembly query comparison",
+  "environment": "cloud-authorized",
+  "attempts": 0,
+  "detailedPhase": "deploy-worker",
+  "rootPhase": "deploy",
+  "lifecycle": {
+    "firstFailurePhase": "deploy",
+    "cleanupFailurePhase": "cleanup",
+    "reportingFailurePhase": null,
+    "cleanupSucceeded": false,
+    "firstFailureDiagnostic": null,
+    "rawDataWithheld": true
+  },
+  "cleanupResult": {
+    "workerName": "gaintrace-phase-controls-04",
+    "databaseName": "gaintrace-phase-controls-db-04",
+    "databaseId": "dc2eb2d4-8c59-4839-81fc-23a541f92e38",
+    "complete": false,
+    "resourcesRemoved": false,
+    "originalSettingsUnchanged": true,
+    "originalCronCount": 0,
+    "privateSessionRemoved": false,
+    "failures": []
+  },
+  "controlApiD1Meta": {
+    "setup": {
+      "queries": 0,
+      "rowsRead": 0,
+      "rowsWritten": 0
+    },
+    "audit": {
+      "queries": 0,
+      "rowsRead": 0,
+      "rowsWritten": 0
+    }
+  },
+  "rawDataWithheld": true,
+  "cloudFlowComplete": false,
+  "sourceHashes": {
+    "diagnostics/assembly-cloud-plan.mjs": "20316c3a43e0347fa9907e2b85ccabcc7b94a3dd52862b363e3205603fbcda11",
+    "diagnostics/assembly-cloud-entry.mjs": "954abb0a47852439dd025b7c292c848735865c15514507e49092883f939f5f11",
+    "diagnostics/assembly-cloud-engine.mjs": "8411c2add76a0770312eb9ead988d451e2821feaaccdc2c0a9d894fe476aa6ba",
+    "diagnostics/assembly-cloud-client.mjs": "30cfa0264fabc7be81fd0bd683f201ef6ed5f7aeaac708cf36b729e25c807ea5",
+    "diagnostics/assembly-cloud-preparation.mjs": "59fbe98f45e9a665b8788e1664dafe18c33e1b6efadcab7aa478f7439c03bb7e",
+    "diagnostics/assembly-cloud-transport.mjs": "b292409bfd3cd8570232c8de181fb23cadcfbf109195fb967fa8f675ce7e4f1a",
+    "diagnostics/assembly-transfer-analysis.mjs": "691a0030f286e659ab1ed4c1fda444d7b8e48a7160295869d20157172eea960b",
+    "diagnostics/assembly-join.mjs": "1f4b912952ae97c3e2efe6f97a597be811e93a7d0f7e425888a514dde8d52136",
+    "diagnostics/stage-readiness.mjs": "6eb5ecc6467e469acfdb343638ecdd66762529287e6e0092370e10f8d0946a16",
+    "diagnostics/stage-readiness-client.mjs": "4862dd04cfbfb5e452a0ebf44fcefc6ca4460eefe67bed408123d96a889a7daf",
+    "diagnostics/phase-version-proof.mjs": "9df43a7962112f882a5db74063bdf97a1a1ac3ae64d128e36ec4fef94ad0b96b",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/stage-telemetry.mjs": "b01ac0de38aaec0c2b6ac5e20a29581fdb79520da284c4973f38d93fd2540530",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "scripts/cloud-assembly-query.mjs": "ee01ccab2ea8a06edfc56c7ac7b91f756c9aca47e0b11b7f91629b2bab743863",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  }
+}
