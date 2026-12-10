@@ -1,0 +1,119 @@
+{
+  "version": "backend v0.3.6 round2 aborted authorization evidence",
+  "prefix": "market-phase-controls-02",
+  "attemptsCharged": 1,
+  "passedRequests": 0,
+  "firstFailedAttempt": 1,
+  "unusedBudgetNotReusable": 39,
+  "clientFlowComplete": false,
+  "businessPhaseCommitsVerified": 0,
+  "consumedSlots": 0,
+  "leaseReleased": true,
+  "failureStage": "execute",
+  "failureDiagnostic": {
+    "schema": 1,
+    "failureCategory": "http-unexpected-status",
+    "failureStage": "http",
+    "curlExitCode": 0,
+    "processCode": null,
+    "signal": null,
+    "httpStatus": 401,
+    "elapsedMs": 402.519,
+    "stdoutBytes": 124,
+    "stderrBytes": 0,
+    "bodyBytes": 55,
+    "framing": "complete",
+    "bodyFormat": "json-object",
+    "metadataFormat": "missing",
+    "rawDataWithheld": true,
+    "rootCauseEstablished": false,
+    "headerPresence": {
+      "sequence": false,
+      "mode": false,
+      "metadata": false,
+      "ray": true
+    }
+  },
+  "knownManagementD1Metadata": {
+    "queries": 121,
+    "rowsRead": 113,
+    "rowsWritten": 3884
+  },
+  "workerD1MetadataAvailable": false,
+  "subtotalIsNotCompleteBillOrAccountUsage": true,
+  "clientAttemptWallMs": 435,
+  "clientTransferMs": 402.519,
+  "officialCpuObservations": [
+    {
+      "status": "inconclusive",
+      "thresholdMs": 10,
+      "maxCpuMs": null,
+      "observedRequests": 0,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    },
+    {
+      "status": "inconclusive",
+      "thresholdMs": 10,
+      "maxCpuMs": null,
+      "observedRequests": 0,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": false,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    },
+    {
+      "status": "no-peak-observed",
+      "thresholdMs": 10,
+      "maxCpuMs": 0.774,
+      "observedRequests": 1,
+      "observedErrors": 0,
+      "observedSubrequests": 0,
+      "countsMatched": true,
+      "coldStartsProven": false,
+      "universalFreeHeadroomProven": false
+    }
+  ],
+  "finalOfficialCpuObservation": {
+    "status": "no-peak-observed",
+    "thresholdMs": 10,
+    "maxCpuMs": 0.774,
+    "observedRequests": 1,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": true,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "cpuObservationCoversBusinessStages": false,
+  "individualInvocationAttributionProven": false,
+  "scheduledCompletionTested": false,
+  "rootCauseEstablished": false,
+  "freeBudgetApproved": false,
+  "namespaceConsumed": true,
+  "resourcesRemoved": true,
+  "originalConfigurationUnchanged": true,
+  "privateCredentialsRemoved": true,
+  "productionChanged": false,
+  "inputHashes": {
+    "preflight": "cf67261dd403ee8f43235626717bf707457f10107fa1ed578b0327a4181a148b",
+    "deployment": "b9c7b33e892df477fed90032e23ccfcb7a518dffe6559449417fa7a935a0d533",
+    "seed": "e369379540c0ca83099563957f238e312e51400704f05b1746ce5a00ebc3602d",
+    "checks": "0d4f451794a35ef12944a3c11de863a9c8e56d0978adffacbf5e3dbd202dc75e",
+    "audit": "9da917b73f6af90dce3be580c451a4d8119928a73844b608d343f72b6b5fafeb",
+    "cpu-sample-1": "f2898b552c66a0abf6ec49647a5960b145d0420697a75af72c101d03644f164e",
+    "cpu-sample-2": "f2898b552c66a0abf6ec49647a5960b145d0420697a75af72c101d03644f164e",
+    "cpu-sample-3": "aeba20c221eefbbc0edc50c6a94cd232bd7dbe3c6afdff312cb7d53bf42a57ed",
+    "cleanup": "54bbad4a8849ea8a6ed886753b138c7c07327f719ec79bc252056be400af7a49",
+    "lifecycle": "496a191f810792500d0c90a039b1b514a5d022616ee87d5de7b274085ed29e57",
+    "failure": "f68858ef640c641a425f6bc21845b176bd6a6148707e12a98913ee72c34e6313"
+  },
+  "summarySourceHashes": {
+    "diagnostics/phase-round2-cloud-summary.mjs": "110c6438125e04eef1365a56847025fa15d93123abd3aba10af70b22b506c8b2",
+    "scripts/summarize-phase-round2.mjs": "4e343a9c9667c3445e29d8af3b2b82c1e07866b0e2d015b8a5a9adc980fec59a"
+  }
+}
