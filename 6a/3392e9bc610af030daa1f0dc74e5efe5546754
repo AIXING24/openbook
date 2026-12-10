@@ -1,0 +1,37 @@
+backend/market-assembly-join-checks-v0.3.6.json
+  s_954afabfda404a::t_25d41db81f23a6 1-27
+backend/tests/market-assembly-join-evidence.test.mjs
+  s_954afabfda404a::t_09231dffa5ac2a 1-35
+docs/backend/assembly-join-local-v0.3.6.md
+  s_954afabfda404a::t_fe1527648b3270 1-61
+backend/diagnostics/assembly-join.mjs
+  s_954afabfda404a::t_8ad5cf1343cc60 12-25,27,34-44
+  s_954afabfda404a::t_1a06b76aa4af2d 1-11,26,28-33,45-49
+backend/tests/market-assembly-join.test.mjs
+  s_954afabfda404a::t_2f60b82f7903e3 1-34,36-86,128
+  s_954afabfda404a::t_c6338c3277da85 35,87-127
+backend/scripts/compare-assembly-join.mjs
+  s_954afabfda404a::t_d41bdf92b1f07c 1-135
+README.md
+  s_954afabfda404a::t_fe1527648b3270 11-12
+backend/diagnostics/assembly-join-runtime.mjs
+  s_954afabfda404a::t_1a06b76aa4af2d 1-15
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_fe1527648b3270 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "6a3392e9bc610af030daa1f0dc74e5efe5546754",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
