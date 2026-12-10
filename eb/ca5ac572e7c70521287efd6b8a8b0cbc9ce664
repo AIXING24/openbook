@@ -1,0 +1,66 @@
+backend/tests/worker-upload-roundtrip.test.mjs
+  s_954afabfda404a::t_6caf32c2b93ee8 1-39
+backend/diagnostics/assembly-cloud-rehearsal-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-132
+README.md
+  s_954afabfda404a::t_57a9e1b28020fb 15-16
+backend/diagnostics/assembly-cloud-engine-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-205
+backend/tests/assembly-upload-transport.test.mjs
+  s_954afabfda404a::t_9b741ae8a05063 1-22
+backend/scripts/rehearse-assembly-cloud-05.mjs
+  s_954afabfda404a::t_99af6f5a5a62cc 1-41
+backend/scripts/cloud-assembly-query-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-124
+backend/market-phase-controls-04-preflight-v0.3.6.json
+  s_954afabfda404a::t_16d8c993be294c 1-31
+backend/tests/assembly-cloud-05.test.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-75
+backend/diagnostics/assembly-cloud-plan-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-34
+backend/tests/worker-upload-artifact.test.mjs
+  s_954afabfda404a::t_207cc3a123a73f 1-32
+backend/tests/worker-upload-deployment.test.mjs
+  s_954afabfda404a::t_780adb6f97393d 1-42
+backend/market-phase-controls-04-recovery-1796893305331-cleanup-v0.3.6.json
+  s_954afabfda404a::t_8babc17e842203 1-36
+backend/diagnostics/assembly-cloud-entry-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-87
+docs/backend/assembly-cloud-abort-v0.3.6.md
+  s_954afabfda404a::t_b642a35a482bfb 1-11
+backend/market-phase-controls-04-lifecycle-v0.3.6.json
+  s_954afabfda404a::t_16d8c993be294c 1-33
+backend/market-phase-controls-04-cleanup-v0.3.6.json
+  s_954afabfda404a::t_16d8c993be294c 1-36
+backend/assembly-cloud-05-preparation-local-v0.3.6.json
+  s_954afabfda404a::t_5136b1fd76abf5 1-7094
+docs/backend/assembly-cloud-05-preparation-v0.3.6.md
+  s_954afabfda404a::t_57a9e1b28020fb 1-18
+backend/market-phase-controls-04-failure-v0.3.6.json
+  s_954afabfda404a::t_16d8c993be294c 1-63
+backend/diagnostics/worker-upload-artifact.mjs
+  s_954afabfda404a::t_207cc3a123a73f 1-50
+  s_954afabfda404a::t_780adb6f97393d 51-77
+backend/diagnostics/assembly-cloud-transport-05.mjs
+  s_954afabfda404a::t_65fd6b1b79fa8c 1-97
+backend/market-phase-controls-04-outcome-v0.3.6.json
+  s_954afabfda404a::t_0b6268018cbe33 1-51
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_57a9e1b28020fb 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "ebca5ac572e7c70521287efd6b8a8b0cbc9ce664",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
