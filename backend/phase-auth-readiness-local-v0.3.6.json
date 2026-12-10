@@ -1,0 +1,52 @@
+{
+  "version": "backend v0.3.6 auth readiness candidate",
+  "checkedAt": "2026-12-10T05:57:49.614Z",
+  "environment": "local-only",
+  "pure": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0
+  },
+  "native": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0
+  },
+  "nativeRuntimeCount": 3,
+  "nativeRequestCount": 10,
+  "nativeRuntimesDisposed": true,
+  "nativeOutboundNetworkDisabled": true,
+  "dryRunCompiled": true,
+  "bundles": [
+    {
+      "name": "phase-auth-entry.js",
+      "bytes": 6814,
+      "sha256": "20db86377317168f58df4f8ba6e7b0cf42eeed54fb0eac56742d56eda002cbf2"
+    }
+  ],
+  "cloudRequests": 0,
+  "cloudResourcesCreated": false,
+  "actualCloudEnvStructureProven": false,
+  "cloudRootCauseEstablished": false,
+  "globalDeploymentReadyProven": false,
+  "freeBudgetApproved": false,
+  "executedRound2SourcesUnchanged": true,
+  "plannedScope": {
+    "prefix": "market-auth-readiness-01",
+    "workerName": "gaintrace-auth-readiness-01",
+    "workers": 1,
+    "databases": 0,
+    "attempts": 8,
+    "lifetimeMs": 600000,
+    "cronCount": 0
+  },
+  "sourceHashes": {
+    "diagnostics/phase-auth-plan.mjs": "65fb0bfaa1349b4e6551a29ace40f5abf4713850a99bd2db416b441a88aafea8",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/phase-auth-entry.mjs": "1e72430d350770e8fda16ffa90bbc557acc63eaf06611c15589b600e24d7f5e6",
+    "diagnostics/phase-auth-client.mjs": "4f7f2f245072ba3847513cc37523be52c68dfefd11fed8491f595bc2ed7ec88a",
+    "tests/phase-auth-readiness.test.mjs": "ff20077a163e848a3e5b07892be60d9f571c1c0ac073958a869fc9f790612dad",
+    "tests/phase-auth-readiness-workerd.test.mjs": "6a77af3ba716b7c8f171668eb61a893ccf03ff38d1c5e005217c9565295a3596",
+    "scripts/rehearse-auth-readiness.mjs": "7f8836656b8f1be744de800efbc949fa9652ca73d10070db9aae7d57807286ea"
+  }
+}
