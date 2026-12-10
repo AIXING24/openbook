@@ -1,0 +1,39 @@
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_569b38a9c95c9c 3-4
+backend/scripts/summarize-auth-readiness.mjs
+  s_954afabfda404a::t_68e7bd4e7a0c2b 1-12
+backend/tests/phase-auth-summary.test.mjs
+  s_954afabfda404a::t_68e7bd4e7a0c2b 1-24
+backend/market-auth-readiness-01-result-v0.3.6.json
+  s_954afabfda404a::t_42f8d98d7e95d3 1-19
+backend/market-auth-readiness-01-checks-v0.3.6.json
+  s_954afabfda404a::t_42f8d98d7e95d3 103-247
+backend/market-auth-readiness-01-summary-v0.3.6.json
+  s_954afabfda404a::t_99251ca1f0844c 1-43
+backend/README.md
+  s_954afabfda404a::t_569b38a9c95c9c 13-14
+docs/backend/auth-readiness-preparation-v0.3.6.md
+  s_954afabfda404a::t_569b38a9c95c9c 3-4
+backend/market-auth-readiness-01-cleanup-v0.3.6.json
+  s_954afabfda404a::t_42f8d98d7e95d3 1-16
+backend/diagnostics/phase-auth-summary.mjs
+  s_954afabfda404a::t_68e7bd4e7a0c2b 1-39
+docs/backend/auth-readiness-cloud-v0.3.6.md
+  s_954afabfda404a::t_569b38a9c95c9c 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "35418058c75fde96a00fde8f23c404bcd7094435",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
