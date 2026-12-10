@@ -1,0 +1,43 @@
+{
+  "version": "backend v0.3.6 auth readiness cloud acceptance",
+  "environment": "cloud",
+  "prefix": "market-auth-readiness-01",
+  "attempts": 8,
+  "successfulAuthObservations": 6,
+  "expectedBoundaryResponses": 2,
+  "observedVersionMatched": true,
+  "ownFieldRange": [
+    6,
+    6
+  ],
+  "enumerableFieldRange": [
+    6,
+    6
+  ],
+  "fieldReadFailureCount": 0,
+  "clientStartedAt": "2026-12-10T06:14:35.475Z",
+  "clientCompletedAt": "2026-12-10T06:16:06.435Z",
+  "clientElapsedMsIncludingPlannedWaits": 90960,
+  "currentServerTimeWithinClientWindows": true,
+  "resourcesRemoved": true,
+  "privateFilesRemoved": true,
+  "originalConfigurationUnchanged": true,
+  "databasesCreated": 0,
+  "databaseUsed": false,
+  "cpuMeasured": false,
+  "businessStagesTested": false,
+  "historicalRound2RootCauseEstablished": false,
+  "globalDeploymentReadyProven": false,
+  "freeBudgetApproved": false,
+  "inputHashes": {
+    "preflight": "92d015f8a1d2fd5579e3c9fb6975f35a790c3759640d154e4765ece3ea7fce10",
+    "deployment": "c06deae915e425f3f5b4baad1eeb2d9b2b035abd061dd4eb8e080bb43ed333d5",
+    "checks": "00f9118219f09a02e625f68d4db653189f2c6ffb7daff33c28b41b34c2c0547b",
+    "result": "cb5bf4219abef62a67a63e565ef67d9e2e716f1fe43c7c9de0e8774a5e0708f0",
+    "cleanup": "831cf1f58c58524a442fe252cebd2945c3f9f3d58a68bb07ff97e5079a8f0836"
+  },
+  "summarySourceHashes": {
+    "diagnostics/phase-auth-summary.mjs": "47822f0e9be6cd077dfef1e723a29a8f476eedecd7e79009d9686e6c3bfbeb27",
+    "scripts/summarize-auth-readiness.mjs": "599601a4d67309cdb3c2d694541a67f24f9fedbe24db26caffc605332c6934f1"
+  }
+}

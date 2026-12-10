@@ -1,0 +1,261 @@
+{
+  "version": "backend v0.3.6 auth readiness candidate",
+  "prefix": "market-auth-readiness-01",
+  "attempts": [
+    {
+      "sequence": 1,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:14:35.475Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883276139,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:14:36.056Z"
+    },
+    {
+      "sequence": 2,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:14:40.476Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883280828,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:14:41.079Z"
+    },
+    {
+      "sequence": 3,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:14:50.476Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883290833,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:14:50.755Z"
+    },
+    {
+      "sequence": 4,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:15:05.477Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883305845,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:15:06.102Z"
+    },
+    {
+      "sequence": 5,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:15:35.479Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883335847,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:15:35.767Z"
+    },
+    {
+      "sequence": 6,
+      "kind": "readiness",
+      "startedAt": "2026-12-10T06:16:05.480Z",
+      "passed": true,
+      "httpStatus": 200,
+      "status": {
+        "ready": true,
+        "reason": "ready",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": true,
+          "tokenMatches": true
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883365845,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:16:05.770Z"
+    },
+    {
+      "sequence": 7,
+      "kind": "missing-auth",
+      "startedAt": "2026-12-10T06:16:05.771Z",
+      "passed": true,
+      "httpStatus": 401,
+      "status": {
+        "ready": false,
+        "reason": "headerFormatValid",
+        "checks": {
+          "modeMatches": true,
+          "namespaceMatches": true,
+          "releaseMatches": true,
+          "clockValid": true,
+          "datesValid": true,
+          "lifetimeValid": true,
+          "started": true,
+          "unexpired": true,
+          "tokenFormatValid": true,
+          "headerFormatValid": false,
+          "tokenMatches": false
+        },
+        "shape": {
+          "ownFields": 6,
+          "enumerableFields": 6,
+          "readFailures": 0
+        },
+        "serverNow": 1796883366148,
+        "versionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+        "versionMatched": true
+      },
+      "completedAt": "2026-12-10T06:16:06.069Z"
+    },
+    {
+      "sequence": 8,
+      "kind": "wrong-route",
+      "startedAt": "2026-12-10T06:16:06.093Z",
+      "passed": true,
+      "httpStatus": 400,
+      "completedAt": "2026-12-10T06:16:06.435Z"
+    }
+  ],
+  "complete": true,
+  "ready": true,
+  "authReady": true,
+  "expectedVersionChecked": true,
+  "databaseAccessed": false,
+  "globalDeploymentReadyProven": false,
+  "cloudRootCauseEstablished": false,
+  "freeBudgetApproved": false,
+  "sourceHashes": {
+    "diagnostics/phase-auth-plan.mjs": "65fb0bfaa1349b4e6551a29ace40f5abf4713850a99bd2db416b441a88aafea8",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/phase-auth-entry.mjs": "1e72430d350770e8fda16ffa90bbc557acc63eaf06611c15589b600e24d7f5e6",
+    "diagnostics/phase-auth-client.mjs": "4f7f2f245072ba3847513cc37523be52c68dfefd11fed8491f595bc2ed7ec88a",
+    "diagnostics/phase-auth-cloud.mjs": "8d621b0eb2be761a160d613fe1723428bfc99d0626071b7e26bee636f54b1dbb",
+    "scripts/cloud-auth-readiness.mjs": "50b64c3814d6b523fe997ec3754f1cd752c71511e2ecbed13ae0cef2624f2d7a"
+  }
+}

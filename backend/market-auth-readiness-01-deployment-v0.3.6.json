@@ -1,0 +1,16 @@
+{
+  "version": "backend v0.3.6 auth readiness candidate",
+  "workerName": "gaintrace-auth-readiness-01",
+  "bindingsVerified": true,
+  "expectedVersionHash": "7b3cf0e3cbb1f5d7699a61c030a3293f02384e375c046094a8ba8314b8a7f8b1",
+  "databasesCreated": 0,
+  "cronCount": 0,
+  "sourceHashes": {
+    "diagnostics/phase-auth-plan.mjs": "65fb0bfaa1349b4e6551a29ace40f5abf4713850a99bd2db416b441a88aafea8",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/phase-auth-entry.mjs": "1e72430d350770e8fda16ffa90bbc557acc63eaf06611c15589b600e24d7f5e6",
+    "diagnostics/phase-auth-client.mjs": "4f7f2f245072ba3847513cc37523be52c68dfefd11fed8491f595bc2ed7ec88a",
+    "diagnostics/phase-auth-cloud.mjs": "8d621b0eb2be761a160d613fe1723428bfc99d0626071b7e26bee636f54b1dbb",
+    "scripts/cloud-auth-readiness.mjs": "50b64c3814d6b523fe997ec3754f1cd752c71511e2ecbed13ae0cef2624f2d7a"
+  }
+}
