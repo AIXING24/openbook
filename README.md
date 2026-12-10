@@ -10,6 +10,8 @@
 
 组装合并查询候选已完成本机双模式1488请求等价验证，9项定向检查通过：每标的少一次调用，但读行和返回JSON略增，云CPU未测。详见[单变量本机对照](docs/backend/assembly-join-local-v0.3.6.md)。
 
+后续小规模组装云对照执行器已通过14项本机验收及编译：新04命名空间、1Worker/1D1/最多26请求，包含原查询、合并查询和共同control；真实云CPU结果另行核验。见[有界准备](docs/backend/assembly-cloud-preparation-v0.3.6.md)。
+
 新后端本地验证：在仓库根目录 `npm ci`，再在 `backend` 执行 `npm ci`、`npm test`。详见[后端说明](backend/README.md)。
 
 原型本地验证：先在仓库根目录 `npm ci`，再在 `prototypes/cloudflare-migration` 执行 `npm ci` 和 `npm run verify`。云端本机配置使用忽略提交的 `wrangler.local.json`；`wrangler.example.json` 仅提供配置样例。真实账户认证、行情收盘口径和迁移仍须正式实现。

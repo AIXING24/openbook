@@ -1,0 +1,13 @@
+{
+  "version": "backend v0.3.6 final assembly source format proof",
+  "environment": "local-only",
+  "source": "diagnostics/assembly-transfer-analysis.mjs",
+  "priorNativeReport": "assembly-cloud-preparation-local-r2-v0.3.6.json",
+  "priorSourceHash": "19af8b5a9345b1cd94ff246b9179b9a1028880ed4b7fb6288f05850293ebb922",
+  "finalSourceHash": "691a0030f286e659ab1ed4c1fda444d7b8e48a7160295869d20157172eea960b",
+  "priorSourceArchive": "diagnostics/archive/assembly-transfer-analysis-r2-v0.3.6.b64",
+  "nonemptySourceLinesIdentical": true,
+  "runtimeOrScopeChanged": false,
+  "nativeReexecutedForWhitespace": false,
+  "cloudRequests": 0
+}
