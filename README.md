@@ -4,6 +4,8 @@
 
 后端开发在 `dev/gaintrace-backend` 分支持续迭代。当前前端 v1.16.0 保持本地存储行为；已有隔离云端验证原型位于 `prototypes/cloudflare-migration/`，分批存储与增量计算实现位于 `backend/`（仍仅用于模拟验证）。[实施计划](docs/backend/implementation-plan.md)说明阶段顺序和发布验收；[云端验证报告](docs/backend/cloud-validation-2026-11-23.md)记录实际免费额度边界。
 
+最新共同包装拆分已通过1,371次本机调用/648原提交核对及21项新检查，27临时运行时已清理；各候选仍有不利轮次，尚未锁定云CPU根因或批准Free。下一步准备版本哈希单变量云对照。见[本机拆分结果](docs/backend/assembly-wrapper-local-v0.3.6.md)。
+
 2026-12-10第三轮云业务验证：44次就绪/阶段/边界符合预期，18提交一致，临时Worker/D1/密钥已独立清理。官方CPU计数补齐44/44、峰值29.372ms超过免费10ms；逐调用日志REST403，根因与正式迁移仍未验收。详见[第三轮结果与读写成本](docs/backend/phase-round3-cloud-v0.3.6.md)。
 
 同日只读控制台补验已将129日志关联到全部44调用，阶段源与客户端计量一致；填充组装可见CPU29/19/19ms，控制组亦有12ms，尚未确定根因或修复。见[逐调用CPU分布与下一步](docs/backend/phase-round3-visible-cpu-v0.3.6.md)。

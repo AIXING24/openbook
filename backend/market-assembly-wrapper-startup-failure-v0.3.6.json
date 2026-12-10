@@ -1,0 +1,18 @@
+{
+  "version": "backend v0.3.6 local wrapper startup observation",
+  "environment": "local-only",
+  "complete": false,
+  "businessRequests": 0,
+  "cloudRequests": 0,
+  "runtimeStarted": false,
+  "failurePhase": "get-local-bindings-runtime-startup",
+  "errorCode": "ERR_RUNTIME_FAILURE",
+  "diagnosis": "Bundled temporary script was outside the default modules root; Workerd rejected a relative parent path. Set modulesRoot to the bundle directory.",
+  "temporaryArtifactsRemoved": true,
+  "rawStackWithheld": true,
+  "attemptedScriptSha256": "7603d14c24e2abea98f0bbc0067052d710b02bd8a397337be886060f17c962fb",
+  "attemptedWrapperSourceSha256": "7ec7e68531a08d6d908e1f596dbe3be4c05df5bdf3a91e9b9f4e9e3288e1dab2",
+  "cloudCpuMeasured": false,
+  "freeBudgetApproved": false,
+  "productionChanged": false
+}
