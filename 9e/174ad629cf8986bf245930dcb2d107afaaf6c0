@@ -1,0 +1,42 @@
+backend/diagnostics/phase-round2-cloud-summary.mjs
+  s_954afabfda404a::t_05122fdaa3bd7e 1-85
+backend/README.md
+  s_954afabfda404a::t_0c52dc5bc2617b 13-14
+backend/market-phase-controls-02-failure-v0.3.6.json
+  s_954afabfda404a::t_081f3648ec2f0f 1-77
+backend/market-phase-controls-02-lifecycle-v0.3.6.json
+  s_954afabfda404a::t_081f3648ec2f0f 4-31
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_0c52dc5bc2617b 3-4
+  s_954afabfda404a::t_e880a4af52735a 5-6
+backend/tests/phase-round2-cloud-summary.test.mjs
+  s_954afabfda404a::t_05122fdaa3bd7e 1-30
+backend/scripts/summarize-phase-round2.mjs
+  s_954afabfda404a::t_05122fdaa3bd7e 1-11
+backend/market-phase-controls-02-cpu-sample-3-v0.3.6.json
+  s_954afabfda404a::t_081f3648ec2f0f 1-63
+backend/market-phase-controls-02-summary-v0.3.6.json
+  s_954afabfda404a::t_9a972cea1e2388 1-119
+backend/market-phase-controls-02-cleanup-v0.3.6.json
+  s_954afabfda404a::t_081f3648ec2f0f 1-28
+docs/backend/phase-round2-preparation-v0.3.6.md
+  s_954afabfda404a::t_0c52dc5bc2617b 3-4
+docs/backend/phase-round2-cloud-v0.3.6.md
+  s_954afabfda404a::t_0c52dc5bc2617b 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "9e174ad629cf8986bf245930dcb2d107afaaf6c0",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
