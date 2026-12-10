@@ -41,7 +41,7 @@ AUTH_READINESS_REFERENCE=legacy node --test --test-name-pattern='actual legacy w
 
 旧代码在合成非枚举环境下401≠400；显式字段读取候选及非法条件保护通过。这只证明应用在该输入下的行为，不证明当次Cloudflare env不可枚举。
 
-`phase-auth-readiness-local-v0.3.6.json`记录13纯+1原生、6814B dry-run bundle及7个所选源码hash；`phase-auth-cloud-local-v0.3.6.json`记录10模型、执行器所选来源hash及前一验收文件hash。两份报告已一次生成，wx拒覆盖；不宣称覆盖全部传递依赖。旧02的13个来源hash仍匹配。
+`phase-auth-readiness-local-v0.3.6.json`记录13纯+1原生、6814B dry-run bundle及7个所选源码hash；`phase-auth-cloud-local-v0.3.6-r2.json`记录格式修整后10模型、执行器所选来源hash及前一验收文件hash。原`phase-auth-cloud-local-v0.3.6.json`保留，对应8cdfcbe准备时点；其重放源及生成器按该Git版本核对。报告均一次生成、wx拒覆盖，不宣称全部传递依赖；旧02的13个来源hash仍匹配。
 
 ```sh
 cd backend

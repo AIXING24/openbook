@@ -37,4 +37,3 @@ export async function rehearseAuthCloud(scenario = 'success') {
   assert.doesNotMatch(JSON.stringify(reports), /a{64}|Bearer |private fixture/);
   return {scenario, failed, calls, workerRemoved: !exists, privateRemoved: session === null || session === undefined, reports, originalDeleted: deletions.some(path => path.endsWith(original.name)), d1ApiCalls: apiPaths.filter(path => path.includes('/d1/')).length};
 }
-

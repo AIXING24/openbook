@@ -20,7 +20,7 @@ try {
     actualCloudEnvStructureProven: false, rootCauseEstablished: false, globalDeploymentReadyProven: false, freeBudgetApproved: false,
     entryAcceptanceHash: hash(entryReport), sourceHashes: Object.fromEntries(names.map(name => [name, hash(readFileSync(location(name)))]))};
   assert.doesNotMatch(JSON.stringify(report), /Bearer |a{64}|validationToken|PRIVATE_VALUE|private fixture|@qq\.com/);
-  writeFileSync(location('phase-auth-cloud-local-v0.3.6.json'), JSON.stringify(report, null, 2) + '\n', {flag: 'wx'});
+  writeFileSync(location('phase-auth-cloud-local-v0.3.6-r2.json'), JSON.stringify(report, null, 2) + '\n', {flag: 'wx'});
   console.log(JSON.stringify({tests: 10, models: models.length, cloudRequests: 0, cloudResourcesCreated: false}));
 } catch {
   console.error('Auth executor local rehearsal incomplete; raw details withheld and prior reports preserved.'); process.exitCode = 1;
