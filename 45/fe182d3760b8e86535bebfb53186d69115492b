@@ -1,0 +1,41 @@
+backend/README.md
+  s_954afabfda404a::t_6508301a7f6c16 13-14
+backend/market-phase-controls-05-visible-calls-v0.3.6.json
+  s_954afabfda404a::t_bbfa561a88e159 1-40
+backend/tests/assembly-cloud-summary-05.test.mjs
+  s_954afabfda404a::t_f10853f88bf7f8 1-47,49-72
+  s_954afabfda404a::t_1dd15428ed8ff0 48
+backend/diagnostics/assembly-cloud-outcome-summary.mjs
+  s_954afabfda404a::t_85547981413589 1-142
+backend/scripts/summarize-assembly-cloud-05.mjs
+  s_954afabfda404a::t_85547981413589 1-27
+backend/diagnostics/assembly-cloud-visible-summary.mjs
+  s_954afabfda404a::t_9ba038a52d4396 1-109
+backend/market-phase-controls-05-outcome-v0.3.6.json
+  s_954afabfda404a::t_8ca993e8aae1cf 1-521
+backend/market-phase-controls-05-visible-summary-v0.3.6.json
+  s_954afabfda404a::t_8ca993e8aae1cf 1-1334
+docs/backend/assembly-cloud-05-outcome-v0.3.6.md
+  s_954afabfda404a::t_6508301a7f6c16 1-47,49-61
+  s_954afabfda404a::t_8df67426bac6f4 48
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_6508301a7f6c16 3-4
+README.md
+  s_954afabfda404a::t_6508301a7f6c16 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "45fe182d3760b8e86535bebfb53186d69115492b",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
