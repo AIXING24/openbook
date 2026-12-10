@@ -1,0 +1,35 @@
+docs/backend/implementation-plan.md
+  s_954afabfda404a::t_8f87ff24103e41 3-4
+backend/market-phase-controls-03-visible-summary-v0.3.6.json
+  s_954afabfda404a::t_ec81894f8a41a4 1-2345
+backend/market-phase-controls-03-visible-calls-v0.3.6.json
+  s_954afabfda404a::t_cddc70cfcd502d 1-58
+README.md
+  s_954afabfda404a::t_8f87ff24103e41 9-10
+backend/diagnostics/phase-round3-visible-summary.mjs
+  s_954afabfda404a::t_798093869a5e76 1-109
+docs/backend/phase-round3-visible-cpu-v0.3.6.md
+  s_954afabfda404a::t_8f87ff24103e41 1-55
+backend/scripts/summarize-phase-round3-visible.mjs
+  s_954afabfda404a::t_798093869a5e76 1-14
+backend/tests/phase-round3-visible-summary.test.mjs
+  s_954afabfda404a::t_798093869a5e76 1-42
+docs/backend/phase-round3-cloud-v0.3.6.md
+  s_954afabfda404a::t_8f87ff24103e41 3-4,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "078ba7b9bf2c0f100ee4c4e89213a6b975890bf7",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
