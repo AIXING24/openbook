@@ -1,0 +1,90 @@
+backend/diagnostics/version-hash-cache.mjs
+  s_954afabfda404a::t_c551caeab3d02c 1-3,5-7,9,19-20
+  s_f77094b140ca1b::t_e2660685c48bb6 4,8,10-18
+backend/market-phase-controls-06-checks-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-1796
+backend/market-phase-controls-06-cpu-sample-2-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-738
+backend/tests/version-hash-06.test.mjs
+  s_f77094b140ca1b::t_025ce4f05d83b8 1-199
+docs/backend/version-hash-06-local-v0.3.6.md
+  s_f77094b140ca1b::t_d526d6dca25884 1-14,16-20
+  s_f77094b140ca1b::t_2c0c8db8e44add 15
+  s_f77094b140ca1b::t_ab6ff131db77f1 21
+backend/market-phase-controls-06-cpu-sample-3-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-938
+backend/market-phase-controls-06-cleanup-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-43
+backend/market-phase-controls-06-preflight-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-38
+backend/market-phase-controls-06-deployment-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-41
+backend/market-phase-controls-06-readiness-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-173
+backend/market-phase-controls-06-cpu-sample-1-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-738
+backend/market-phase-controls-06-telemetry-1-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-226
+backend/market-phase-controls-06-seed-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-43
+backend/market-phase-controls-06-audit-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-44
+backend/market-phase-controls-06-dns-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-41
+backend/diagnostics/version-hash-entry-06.mjs
+  s_954afabfda404a::t_0e89269b34e274 1-42,44-46,49-55,66-91,96-102
+  s_f77094b140ca1b::t_e2660685c48bb6 56-57,62,64-65
+  s_f77094b140ca1b::t_5cbd84dba00237 61,63
+  s_f77094b140ca1b::t_92d8e61aa81c36 43,47-48,58-60,92-95
+backend/diagnostics/version-hash-plan-06.mjs
+  s_954afabfda404a::t_c551caeab3d02c 1-36
+backend/diagnostics/version-hash-preparation-06.mjs
+  s_954afabfda404a::t_c551caeab3d02c 1-12,14-27
+  s_f77094b140ca1b::t_e2660685c48bb6 13
+backend/diagnostics/version-hash-telemetry-06.mjs
+  s_f77094b140ca1b::t_78b14addd7c6af 1-82
+backend/diagnostics/version-hash-rehearsal-06.mjs
+  s_f77094b140ca1b::t_fdfda43d47d070 1-145
+backend/market-phase-controls-06-upload-artifact-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-43
+backend/market-phase-controls-06-lifecycle-v0.3.6.json
+  s_f77094b140ca1b::t_80f582931b5805 1-40
+backend/diagnostics/version-hash-client-06.mjs
+  s_f77094b140ca1b::t_53f46412749797 1-62
+backend/diagnostics/version-hash-engine-06.mjs
+  s_f77094b140ca1b::t_abe688b4221ff9 1-204
+backend/diagnostics/version-hash-transfer-analysis-06.mjs
+  s_f77094b140ca1b::t_5674812f5539d2 1-102
+backend/diagnostics/version-hash-transport-06.mjs
+  s_f77094b140ca1b::t_2a43ac91980eb9 1-109
+backend/scripts/cloud-version-hash-06.mjs
+  s_f77094b140ca1b::t_d692958829e5b7 1-124
+backend/tests/version-hash-cloud-06.test.mjs
+  s_f77094b140ca1b::t_58e5230bd73670 1-105
+docs/backend/version-hash-06-cloud-v0.3.6.md
+  s_f77094b140ca1b::t_813c7548104fa8 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "ec49071c87dfe93ba624ba8fecd24aaac4b76caa",
+  "prompts": {},
+  "sessions": {
+    "s_954afabfda404a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a9b2-b6e2-76c3-aab5-3b94b9edf2fc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    },
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
