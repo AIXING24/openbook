@@ -1,0 +1,738 @@
+{
+  "version": "backend v0.3.6 version hash cloud comparison",
+  "environment": "cloud-authorized",
+  "condition": {
+    "scriptName": "gaintrace-phase-controls-06",
+    "expectedClientRequests": 44,
+    "buckets": [
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:50Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 13832
+        },
+        "quantiles": {
+          "cpuTimeP50": 13832,
+          "cpuTimeP99": 13832
+        },
+        "sum": {
+          "cpuTimeUs": 13832,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:37:43Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 1599
+        },
+        "quantiles": {
+          "cpuTimeP50": 1599,
+          "cpuTimeP99": 1599
+        },
+        "sum": {
+          "cpuTimeUs": 1599,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:17Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2305
+        },
+        "quantiles": {
+          "cpuTimeP50": 2305,
+          "cpuTimeP99": 2305
+        },
+        "sum": {
+          "cpuTimeUs": 2305,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:37:58Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2185
+        },
+        "quantiles": {
+          "cpuTimeP50": 2185,
+          "cpuTimeP99": 2185
+        },
+        "sum": {
+          "cpuTimeUs": 2185,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:58Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 4454
+        },
+        "quantiles": {
+          "cpuTimeP50": 4454,
+          "cpuTimeP99": 4454
+        },
+        "sum": {
+          "cpuTimeUs": 4454,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:27Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 1324
+        },
+        "quantiles": {
+          "cpuTimeP50": 1324,
+          "cpuTimeP99": 1324
+        },
+        "sum": {
+          "cpuTimeUs": 1324,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:37Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 4048
+        },
+        "quantiles": {
+          "cpuTimeP50": 4048,
+          "cpuTimeP99": 4048
+        },
+        "sum": {
+          "cpuTimeUs": 4048,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:02Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 8549
+        },
+        "quantiles": {
+          "cpuTimeP50": 8549,
+          "cpuTimeP99": 8549
+        },
+        "sum": {
+          "cpuTimeUs": 8549,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:55Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 17431
+        },
+        "quantiles": {
+          "cpuTimeP50": 17431,
+          "cpuTimeP99": 17431
+        },
+        "sum": {
+          "cpuTimeUs": 17431,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:03Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 18232
+        },
+        "quantiles": {
+          "cpuTimeP50": 18232,
+          "cpuTimeP99": 18232
+        },
+        "sum": {
+          "cpuTimeUs": 18232,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:13Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2279
+        },
+        "quantiles": {
+          "cpuTimeP50": 2279,
+          "cpuTimeP99": 2279
+        },
+        "sum": {
+          "cpuTimeUs": 2279,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:11Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 4653
+        },
+        "quantiles": {
+          "cpuTimeP50": 4653,
+          "cpuTimeP99": 4653
+        },
+        "sum": {
+          "cpuTimeUs": 4653,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:19Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2814
+        },
+        "quantiles": {
+          "cpuTimeP50": 2814,
+          "cpuTimeP99": 2814
+        },
+        "sum": {
+          "cpuTimeUs": 2814,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:22Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 8242
+        },
+        "quantiles": {
+          "cpuTimeP50": 8242,
+          "cpuTimeP99": 8242
+        },
+        "sum": {
+          "cpuTimeUs": 8242,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:42Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 6018
+        },
+        "quantiles": {
+          "cpuTimeP50": 6018,
+          "cpuTimeP99": 6018
+        },
+        "sum": {
+          "cpuTimeUs": 6018,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:16Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 14474
+        },
+        "quantiles": {
+          "cpuTimeP50": 14474,
+          "cpuTimeP99": 14474
+        },
+        "sum": {
+          "cpuTimeUs": 14474,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:09Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 1572
+        },
+        "quantiles": {
+          "cpuTimeP50": 1572,
+          "cpuTimeP99": 1572
+        },
+        "sum": {
+          "cpuTimeUs": 1572,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:08Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 1887
+        },
+        "quantiles": {
+          "cpuTimeP50": 1887,
+          "cpuTimeP99": 1887
+        },
+        "sum": {
+          "cpuTimeUs": 1887,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:00Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 4992
+        },
+        "quantiles": {
+          "cpuTimeP50": 4992,
+          "cpuTimeP99": 4992
+        },
+        "sum": {
+          "cpuTimeUs": 4992,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:14Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 13975
+        },
+        "quantiles": {
+          "cpuTimeP50": 13975,
+          "cpuTimeP99": 13975
+        },
+        "sum": {
+          "cpuTimeUs": 13975,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:57Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 9005
+        },
+        "quantiles": {
+          "cpuTimeP50": 9005,
+          "cpuTimeP99": 9005
+        },
+        "sum": {
+          "cpuTimeUs": 9005,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:37:48Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2074
+        },
+        "quantiles": {
+          "cpuTimeP50": 2074,
+          "cpuTimeP99": 2074
+        },
+        "sum": {
+          "cpuTimeUs": 2074,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:05Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 9069
+        },
+        "quantiles": {
+          "cpuTimeP50": 9069,
+          "cpuTimeP99": 9069
+        },
+        "sum": {
+          "cpuTimeUs": 9069,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:06Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 12363
+        },
+        "quantiles": {
+          "cpuTimeP50": 12363,
+          "cpuTimeP99": 12363
+        },
+        "sum": {
+          "cpuTimeUs": 12363,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:20Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 10331
+        },
+        "quantiles": {
+          "cpuTimeP50": 10331,
+          "cpuTimeP99": 10331
+        },
+        "sum": {
+          "cpuTimeUs": 10331,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:54Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2076
+        },
+        "quantiles": {
+          "cpuTimeP50": 2076,
+          "cpuTimeP99": 2076
+        },
+        "sum": {
+          "cpuTimeUs": 2076,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:44Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 5905
+        },
+        "quantiles": {
+          "cpuTimeP50": 5905,
+          "cpuTimeP99": 5905
+        },
+        "sum": {
+          "cpuTimeUs": 5905,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:28Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2409
+        },
+        "quantiles": {
+          "cpuTimeP50": 2409,
+          "cpuTimeP99": 2409
+        },
+        "sum": {
+          "cpuTimeUs": 2409,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:45Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 8853
+        },
+        "quantiles": {
+          "cpuTimeP50": 8853,
+          "cpuTimeP99": 8853
+        },
+        "sum": {
+          "cpuTimeUs": 8853,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:34Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 7178
+        },
+        "quantiles": {
+          "cpuTimeP50": 7178,
+          "cpuTimeP99": 7178
+        },
+        "sum": {
+          "cpuTimeUs": 7178,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:52Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 2329
+        },
+        "quantiles": {
+          "cpuTimeP50": 2329,
+          "cpuTimeP99": 2329
+        },
+        "sum": {
+          "cpuTimeUs": 2329,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:39:13Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 15528
+        },
+        "quantiles": {
+          "cpuTimeP50": 15528,
+          "cpuTimeP99": 15528
+        },
+        "sum": {
+          "cpuTimeUs": 15528,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:47Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 38228
+        },
+        "quantiles": {
+          "cpuTimeP50": 38228,
+          "cpuTimeP99": 38228
+        },
+        "sum": {
+          "cpuTimeUs": 38228,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      },
+      {
+        "dimensions": {
+          "datetime": "2026-12-16T02:38:49Z",
+          "scriptName": "gaintrace-phase-controls-06",
+          "status": "success"
+        },
+        "max": {
+          "cpuTime": 8823
+        },
+        "quantiles": {
+          "cpuTimeP50": 8823,
+          "cpuTimeP99": 8823
+        },
+        "sum": {
+          "cpuTimeUs": 8823,
+          "errors": 0,
+          "requests": 1,
+          "subrequests": 0
+        }
+      }
+    ]
+  },
+  "observation": {
+    "status": "peak-reproduced",
+    "thresholdMs": 10,
+    "maxCpuMs": 38.228,
+    "observedRequests": 34,
+    "observedErrors": 0,
+    "observedSubrequests": 0,
+    "countsMatched": false,
+    "coldStartsProven": false,
+    "universalFreeHeadroomProven": false
+  },
+  "timeRange": {
+    "start": "2026-12-16T02:37:00.000Z",
+    "end": "2026-12-16T02:40:00.000Z"
+  },
+  "individualInvocationCpuProven": false,
+  "freeBudgetApproved": false,
+  "rootCauseEstablished": false,
+  "sourceHashes": {
+    "diagnostics/version-hash-plan-06.mjs": "9d649e70f6a54fe736894b0f5e01e001325ab7c65f8118123f9e337b70be0e9b",
+    "diagnostics/version-hash-entry-06.mjs": "fcd6d6a50149e321afad9cc5d13aa91ab53410cb0aa3c27dbd4f06660b4af689",
+    "diagnostics/version-hash-cache.mjs": "b98f7305f0ea0224e809266fe57b21ab1169fd3a1c6b044e437afa2625770b83",
+    "diagnostics/assembly-cloud-preparation.mjs": "59fbe98f45e9a665b8788e1664dafe18c33e1b6efadcab7aa478f7439c03bb7e",
+    "diagnostics/pair-ab-control.mjs": "b4fa84ed9716cf2d42ccf360bea5db12ea0fa0fd3666439cf6f469bc98dc1f47",
+    "scripts/cloud-phase-probe-control.mjs": "4005a72e6f93e14b31ee72b03bac951465d9ac419ad90edd829d70df7978d4c7",
+    "scripts/with-cloudflare-trust.mjs": "7023214e2373ea2575aca024290ff6352fe373522a62b29470b5ad408ffb3fd1",
+    "diagnostics/version-hash-engine-06.mjs": "c9b725b0daf9012559041fc3d90032fcc6068e7671fc4d861425e71e31f3a696",
+    "diagnostics/version-hash-client-06.mjs": "0d2c4f893a7f01e4620c9e0c068b999a7aea0c13c7546977a94044cc862bb143",
+    "diagnostics/version-hash-preparation-06.mjs": "afc7daaea07670e92c3b897a49c29866ac50dd457b54cafa672b4cdef14c3085",
+    "diagnostics/version-hash-transport-06.mjs": "6002f10b324d51bf45ea2f5bd629a697d6f3c87a5a8452798b039a5f307ac29e",
+    "diagnostics/version-hash-transfer-analysis-06.mjs": "ac8e8e29be2e7a7a5cf891b54d6124d0ed8743254f31a825e473a2b4f1c26476",
+    "diagnostics/assembly-join.mjs": "1f4b912952ae97c3e2efe6f97a597be811e93a7d0f7e425888a514dde8d52136",
+    "diagnostics/worker-upload-artifact.mjs": "0fed59956af46a36e104fb0f87f098c92f49de5abf2434b1e7931f039853795d",
+    "diagnostics/stage-readiness.mjs": "6eb5ecc6467e469acfdb343638ecdd66762529287e6e0092370e10f8d0946a16",
+    "diagnostics/stage-readiness-client.mjs": "4862dd04cfbfb5e452a0ebf44fcefc6ca4460eefe67bed408123d96a889a7daf",
+    "diagnostics/phase-version-proof.mjs": "9df43a7962112f882a5db74063bdf97a1a1ac3ae64d128e36ec4fef94ad0b96b",
+    "diagnostics/phase-auth-status.mjs": "4e1936b562c1eca61fc470b889cd4958350afef0d6849f7437328d1547977c83",
+    "diagnostics/stage-telemetry.mjs": "b01ac0de38aaec0c2b6ac5e20a29581fdb79520da284c4973f38d93fd2540530",
+    "diagnostics/version-hash-telemetry-06.mjs": "589c568e4346ccbfb384e62d0a9b5b6c6d73dd64a1202f3bcb2ccdeb7c2716cf",
+    "diagnostics/phase-probe-entry.mjs": "f18c3f1f85ac3f0f21dbb1ce92f68aac033aecb8f74821836f49faf5aa418405",
+    "diagnostics/phase-probe-preparation.mjs": "8c0ed794a49cf6753b38316322278472d71c123652a95d825d0f05662f725177",
+    "diagnostics/phase-client-diagnostics.mjs": "39d443dde2a1d747e262e71a095bbf2aebf3bae9a487303e303eb6f9bee44577",
+    "diagnostics/evidence-upload.mjs": "397c2966eaf26213de36167b20f096d6f44249d8cd909a73e02126a122b89858",
+    "diagnostics/evidence-shards.mjs": "425ed70a7c698a2cabbfb652ca83455c78ee691134e54c13a0f9ae131ff86bd0",
+    "scripts/cloud-version-hash-06.mjs": "1f73a769c2651d4f16e2c15119513f86b6344f5ec8468941468f5e899792dcb5",
+    "market-evidence.mjs": "23026240118998159573f87ac8f1d6388149892506e22a9a650bdd3c5527f822",
+    "market-validation.mjs": "434a9edb023cbf9951a69655a3a4160ff2cb3b88a923af7873ee70974f7b57af"
+  }
+}
