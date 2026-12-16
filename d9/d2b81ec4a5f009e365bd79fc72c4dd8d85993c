@@ -1,0 +1,24 @@
+backend/tests/runtime.mjs
+  s_f77094b140ca1b::t_e5d049a992fe0a 2,7-8
+backend/tests/fixtures/daily-recovery-worker.mjs
+  s_f77094b140ca1b::t_e5d049a992fe0a 1-27
+backend/tests/daily-recovery.test.mjs
+  s_f77094b140ca1b::t_51fc9e67272cdc 113-211
+  s_f77094b140ca1b::t_f5bc05091f9156 82,214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "d9d2b81ec4a5f009e365bd79fc72c4dd8d85993c",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
