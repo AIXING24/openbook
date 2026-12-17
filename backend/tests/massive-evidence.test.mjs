@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {massiveProbeRequests, assessMassiveSummary, assessMassiveHistory, assessMassiveActions} from '../massive-evidence.mjs';
+import {massiveProbeRequests, assessMassiveSummary, assessMassiveHistory, assessMassiveClose, assessMassiveActions} from '../massive-evidence.mjs';
 
 const context = {ticker: 'NVDA', from: '2025-11-25', through: '2026-11-24'};
 const summary = () => ({status: 'OK', symbol: 'NVDA', from: context.through, open: 10, high: 12, low: 9, close: 11, preMarket: 40, afterHours: 50});
@@ -56,6 +56,57 @@ test('history rejects invalid prices and timestamps without exposing provider fi
     value.results[0] = {...value.results[0], ...change};
     assert.equal(assessMassiveHistory(value, context).status, 'pending');
   }
+});
+
+test('history preserves old timestamps and maps Sunday overnight to Monday across the format cutover', () => {
+  const dates = {ticker: 'NVDA', from: '2026-12-04', through: '2026-12-07'};
+  const payload = {...history(), results: [row('2026-12-04T05:00:00Z'), row('2026-12-07T02:00:00Z')]};
+  const result = assessMassiveHistory(payload, dates);
+  assert.equal(result.status, 'valid-candidate');
+  assert.equal(result.firstDate, '2026-12-04');
+  assert.equal(result.lastDate, '2026-12-07');
+  assert.equal(payload.results[1].t, Date.parse('2026-12-07T02:00:00Z'));
+});
+
+test('overnight dates use the Eastern offset in winter and summer, including the DST transition Sundays', () => {
+  for (const [tradeDate, timestamp, wrongOffset] of [
+    ['2026-12-16', '2026-12-16T02:00:00Z', '2026-12-16T01:00:00Z'],
+    ['2027-03-15', '2027-03-15T01:00:00Z', '2027-03-15T02:00:00Z'],
+    ['2027-11-08', '2027-11-08T02:00:00Z', '2027-11-08T01:00:00Z'],
+  ]) {
+    const dates = {ticker: 'NVDA', from: tradeDate, through: tradeDate};
+    const payload = {...history(), resultsCount: 1, results: [row(timestamp)]};
+    assert.equal(assessMassiveHistory(payload, dates).lastDate, tradeDate);
+    payload.results = [row(wrongOffset)];
+    assert.equal(assessMassiveHistory(payload, dates).status, 'pending');
+  }
+});
+
+test('a new-format bar with a midnight or weekend start does not count as a trading day', () => {
+  for (const [tradeDate, timestamp] of [
+    ['2026-12-16', '2026-12-16T05:00:00Z'],
+    ['2026-12-19', '2026-12-19T02:00:00Z'],
+  ]) {
+    const dates = {ticker: 'NVDA', from: tradeDate, through: tradeDate};
+    assert.equal(assessMassiveHistory({...history(), resultsCount: 1, results: [row(timestamp)]}, dates).status, 'pending');
+  }
+});
+
+test('only agreement with the requested trading day yields a close candidate', () => {
+  const dates = {ticker: 'NVDA', from: '2026-12-15', through: '2026-12-16'};
+  const dailySummary = {...summary(), from: dates.through};
+  const payload = {...history(), results: [row('2026-12-15T02:00:00Z'), row('2026-12-16T02:00:00Z')]};
+  const result = assessMassiveClose(dailySummary, payload, dates);
+  assert.equal(result.status, 'valid-candidate');
+  assert.equal(result.dailyBarAgrees, true);
+  assert.equal(result.finalityVerified, false);
+  payload.results[1].c = dailySummary.afterHours = 12;
+  assert.deepEqual(assessMassiveClose(dailySummary, payload, dates), {
+    status: 'pending', reason: 'close-summary-daily-bar-mismatch', finalityVerified: false
+  });
+  payload.results.pop();
+  payload.resultsCount = 1;
+  assert.equal(assessMassiveClose(dailySummary, payload, dates).reason, 'close-daily-bar-unavailable');
 });
 
 test('action access does not prove complete history or ledger reconciliation', () => {

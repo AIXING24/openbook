@@ -2,7 +2,27 @@ const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.te
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0;
 const successful = payload => payload && ['OK', 'DELAYED'].includes(payload.status);
 const pending = reason => ({status: 'pending', reason, finalityVerified: false});
-const easternDate = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'});
+const overnightTradeDate = '2026-12-07';
+const easternDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+
+function dailyTradeDate(timestamp) {
+  const parts = Object.fromEntries(easternDate.formatToParts(timestamp).map(part => [part.type, part.value]));
+  const date = parts.year + '-' + parts.month + '-' + parts.day;
+  if (!validDate(date)) return null;
+  // Move the Eastern calendar date forward, independent of the UTC offset at the session boundary.
+  if (parts.hour === '21' && parts.minute === '00' && parts.second === '00' && timestamp % 1000 === 0) {
+    const next = new Date(Date.parse(date + 'T00:00:00Z') + 86400000);
+    const nextDate = next.toISOString().slice(0, 10);
+    if (nextDate >= overnightTradeDate) {
+      return !validDate(nextDate) || [0, 6].includes(next.getUTCDay()) ? null : nextDate;
+    }
+  }
+  // Historic rows keep their original Eastern date. New rows require the documented overnight start.
+  return date < overnightTradeDate ? date : null;
+}
 
 export function massiveProbeRequests({ticker, from, through}) {
   if (!/^[A-Z][A-Z0-9.]{0,14}$/.test(ticker) || !validDate(from) || !validDate(through) || from > through) throw new Error('Invalid public sample request');
@@ -28,14 +48,23 @@ export function assessMassiveHistory(payload, {ticker, from, through}) {
   const dates = [];
   for (const row of payload.results) {
     if (!row || !Number.isSafeInteger(row.t) || row.t < 0 || row.t > 8640000000000000 || !['o', 'h', 'l', 'c'].every(field => positive(row[field])) || row.l > Math.min(row.o, row.c) || row.h < Math.max(row.o, row.c)) return pending('invalid-history-row');
-    const parts = easternDate.formatToParts(new Date(row.t));
-    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-    const date = values.year + '-' + values.month + '-' + values.day;
-    if (date < from || date > through || (dates.length && date <= dates.at(-1))) return pending('history-date-order-or-range-invalid');
+    const date = dailyTradeDate(row.t);
+    if (date === null || date < from || date > through || (dates.length && date <= dates.at(-1))) return pending('history-date-order-or-range-invalid');
     dates.push(date);
   }
   if (payload.resultsCount !== undefined && payload.resultsCount !== dates.length) return pending('history-count-mismatch');
   return {status: 'valid-candidate', rows: dates.length, firstDate: dates[0], lastDate: dates.at(-1), hasMore: Boolean(payload.next_url), adjustmentReturned: 'unadjusted', dateBasis: 'America/New_York', finalityVerified: false, regularSessionCoverageVerified: false, calendarCompletenessVerified: false};
+}
+
+export function assessMassiveClose(summaryPayload, historyPayload, context) {
+  const summary = assessMassiveSummary(summaryPayload, context);
+  if (summary.status === 'pending') return pending('close-summary-unavailable');
+  const history = assessMassiveHistory(historyPayload, context);
+  if (history.status === 'pending' || history.hasMore || history.lastDate !== context.through) {
+    return pending('close-daily-bar-unavailable');
+  }
+  if (summaryPayload.close !== historyPayload.results.at(-1).c) return pending('close-summary-daily-bar-mismatch');
+  return {...summary, dailyBarAgrees: true};
 }
 
 export function assessMassiveActions(payload, {ticker, from, through}, kind) {
