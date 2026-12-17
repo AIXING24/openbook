@@ -1,0 +1,23 @@
+backend/tests/massive-evidence.test.mjs
+  s_f77094b140ca1b::t_65f02ceca475ba 3,61-109
+backend/scripts/recheck-massive-evidence.mjs
+  s_f77094b140ca1b::t_65f02ceca475ba 4,12,24,35
+backend/massive-evidence.mjs
+  s_f77094b140ca1b::t_65f02ceca475ba 5-25,51-52,59-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "a92fcee3d8df48767f6720e922a19f107c010208",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
