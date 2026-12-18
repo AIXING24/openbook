@@ -1,0 +1,530 @@
+{
+  "version": "backend v0.3.6",
+  "historicalMarketDataReplay": true,
+  "syntheticLedger": true,
+  "worker": "gaintrace-nvda-eod-replay-1218",
+  "target": "2026-12-17",
+  "previous": "2026-12-16",
+  "startedAt": "2026-12-18T02:42:16.155Z",
+  "observations": [
+    {
+      "at": "2026-12-18T02:43:04.961Z",
+      "readable": false,
+      "httpStatus": null,
+      "curlCode": 28
+    },
+    {
+      "at": "2026-12-18T02:43:29.186Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:43:53.680Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:44:17.955Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:44:41.701Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:45:05.497Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:45:29.029Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:45:52.518Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:46:16.374Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:46:39.957Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:47:03.677Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:47:27.485Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:47:52.188Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:48:16.402Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:48:40.703Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:49:07.833Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:49:33.428Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:49:57.055Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:50:20.598Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:50:44.569Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:51:08.345Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:51:32.163Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:51:56.164Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:52:19.790Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:52:43.713Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:53:07.807Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:53:31.339Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:53:55.331Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:54:19.087Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:54:42.780Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:55:06.558Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:55:30.501Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:55:54.005Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:56:17.718Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:56:41.566Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:57:05.039Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:57:28.758Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:57:52.715Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:58:16.797Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:58:40.373Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:59:04.623Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:59:28.731Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T02:59:54.931Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T03:00:19.422Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": false
+    },
+    {
+      "at": "2026-12-18T03:00:45.527Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": true
+    },
+    {
+      "at": "2026-12-18T03:01:11.789Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": true
+    },
+    {
+      "at": "2026-12-18T03:01:36.922Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": true
+    },
+    {
+      "at": "2026-12-18T03:02:00.895Z",
+      "readable": true,
+      "httpStatus": 200,
+      "curlCode": null,
+      "previousPreserved": true,
+      "targetConfirmed": true
+    }
+  ],
+  "ticks": [
+    {
+      "tick": 1797562421000,
+      "kind": "summary",
+      "state": "injected-source-failure",
+      "http": null,
+      "observed_at": 1797562422488
+    },
+    {
+      "tick": 1797562481000,
+      "kind": "summary",
+      "state": "summary-readable",
+      "http": 200,
+      "observed_at": 1797562482631
+    },
+    {
+      "tick": 1797562541000,
+      "kind": "history",
+      "state": "close-agrees",
+      "http": 200,
+      "observed_at": 1797562542285
+    },
+    {
+      "tick": 1797562601000,
+      "kind": "valuation",
+      "state": "started",
+      "http": null,
+      "observed_at": 1797562602910
+    },
+    {
+      "tick": 1797562661000,
+      "kind": "valuation",
+      "state": "valuing",
+      "http": null,
+      "observed_at": 1797562662947
+    },
+    {
+      "tick": 1797562721000,
+      "kind": "valuation",
+      "state": "progress",
+      "http": null,
+      "observed_at": 1797562723106
+    },
+    {
+      "tick": 1797562781000,
+      "kind": "valuation",
+      "state": "finalizing",
+      "http": null,
+      "observed_at": 1797562782815
+    },
+    {
+      "tick": 1797562841000,
+      "kind": "valuation",
+      "state": "confirmed",
+      "http": null,
+      "observed_at": 1797562842816
+    }
+  ],
+  "cleanup": true,
+  "armedAt": "2026-12-18T02:42:39.542Z",
+  "snapshotChecks": [
+    {
+      "tick": 1797562421000,
+      "observed_at": 1797562422913,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562481000,
+      "observed_at": 1797562483361,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562541000,
+      "observed_at": 1797562542733,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562601000,
+      "observed_at": 1797562603334,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562661000,
+      "observed_at": 1797562663393,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562721000,
+      "observed_at": 1797562723526,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562781000,
+      "observed_at": 1797562783232,
+      "readable": 1,
+      "target_confirmed": 0,
+      "previousPreserved": true
+    },
+    {
+      "tick": 1797562841000,
+      "observed_at": 1797562843243,
+      "readable": 1,
+      "target_confirmed": 1,
+      "previousPreserved": true
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-12-17",
+      "writes": 1
+    }
+  ],
+  "points": [
+    {
+      "date": "2026-12-16",
+      "status": "confirmed"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "confirmed"
+    }
+  ],
+  "confirmed": true,
+  "completedAutomaticRecovery": true,
+  "finishedAt": "2026-12-18T03:02:09.986Z"
+}
