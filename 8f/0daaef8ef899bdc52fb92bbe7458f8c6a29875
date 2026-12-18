@@ -1,0 +1,32 @@
+backend/nvda-eod-replay-1218-result-v0.3.6.json
+  s_f77094b140ca1b::t_6389af4f4dbb22 1-530
+backend/diagnostics/eod-pilot-worker.mjs
+  s_f77094b140ca1b::t_ae2f818e8e4d9b 1-15,26-31,34-35,39,41-47,59,71-74,76-105,107-109
+  s_f77094b140ca1b::t_2e3384984f1c16 16-25,32-33,36-38,40,48-58,60-70,75,106
+backend/scripts/cloud-eod-pilot.mjs
+  s_f77094b140ca1b::t_aa93d405c924b4 20,124-127
+  s_f77094b140ca1b::t_2e3384984f1c16 7,11,15-16,26,28,36-37,39-41,43,46,162-163,172,174,176-186,189,192,195-197,199,201,205-206,208-209,211
+  s_f77094b140ca1b::t_ae2f818e8e4d9b 1-6,8-10,12-14,17-19,21-25,27,29-35,38,42,44-45,47-123,128-161,164-171,173,175,187-188,190-191,193-194,198,200,202-204,207,210,212-226
+backend/diagnostics/eod-pilot-seed.mjs
+  s_f77094b140ca1b::t_2e3384984f1c16 7
+  s_f77094b140ca1b::t_ae2f818e8e4d9b 1-6,8-16
+backend/tests/eod-pilot-workerd.test.mjs
+  s_f77094b140ca1b::t_ae2f818e8e4d9b 1-15,18-25,27-42,45-52,58-61
+  s_f77094b140ca1b::t_2e3384984f1c16 16-17,26,43-44,53-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "8f0daaef8ef899bdc52fb92bbe7458f8c6a29875",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
