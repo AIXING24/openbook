@@ -59,3 +59,61 @@ test('scheduled NVDA pilot retains the prior point through source failure and di
   await tick();
   assert.equal(calls,5);
 });
+
+test('the US basket waits for the last ticker and publishes all three holdings once', async context => {
+  const instance = await runtime();
+  context.after(() => instance.close());
+  const DB = instance.db;
+  const tickers = ['NVDA', 'AAPL', 'MSFT'];
+  await seedPilot((sql, params = []) => DB.prepare(sql).bind(...params).run(), tickers);
+  let stamp = start;
+  let failedMsft = false;
+  const calls = [];
+  const pilot = createPilot(async (url, options) => {
+    assert.equal(options.redirect, 'manual');
+    const segments = new URL(url).pathname.split('/');
+    const summary = segments[2] === 'open-close';
+    const ticker = segments[summary ? 3 : 4];
+    calls.push(ticker + (summary ? ':summary' : ':history'));
+    const close = 11 + tickers.indexOf(ticker);
+    if (ticker === 'MSFT' && summary && !failedMsft) {
+      failedMsft = true;
+      return new Response(null, {status: 503});
+    }
+    return Response.json(summary
+      ? {status: 'OK', symbol: ticker, from: target, open: 10, low: 9, high: 15, close}
+      : {status: 'OK', ticker, adjusted: false, resultsCount: 1,
+        results: [{t: Date.parse('2026-12-17T02:00:00Z'), o: 10, l: 9, h: 15, c: close}]});
+  }, () => stamp);
+  const env = {DB, PILOT_START: String(start), PILOT_END: String(end), PILOT_INJECT_FAILURE: '1',
+    PILOT_MODE: 'isolated-nvda-eod', PILOT_TOKEN: 'a'.repeat(64), MASSIVE_API_KEY: 'mock-source-key-123'};
+  const status = async () => {
+    const response = await pilot.fetch(new Request('https://fixture.invalid/status', {
+      headers: {authorization: 'Bearer ' + env.PILOT_TOKEN}
+    }), env);
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const prior = await status();
+  const tick = async () => {
+    await pilot.scheduled({scheduledTime: stamp}, env);
+    stamp += 60000;
+  };
+
+  for (let index = 0; index < 8; index++) {
+    await tick();
+    assert.deepEqual(await status(), prior);
+  }
+  for (let index = 0; index < 9; index++) await tick();
+  assert.deepEqual(calls, [
+    'NVDA:summary', 'NVDA:history', 'AAPL:summary', 'AAPL:history',
+    'MSFT:summary', 'MSFT:summary', 'MSFT:history'
+  ]);
+  assert.deepEqual(await status(), {...prior, dates: [...prior.dates, {date: target, status: 'confirmed'}]});
+  assert.deepEqual((await DB.prepare('SELECT * FROM pilot_published').all()).results, [{date: target}]);
+  const published = await DB.prepare("SELECT json_array_length(payload,'$.positions') AS positions FROM gt_daily WHERE date=?").bind(target).first();
+  assert.equal(published.positions, tickers.length);
+  const checks = (await DB.prepare('SELECT readable,digest,target_confirmed FROM pilot_snapshot_checks ORDER BY tick').all()).results;
+  assert.ok(checks.every(check => check.readable === 1 && check.digest === prior.priorDigest));
+  assert.deepEqual(checks.filter(check => check.target_confirmed), [checks.at(-1)]);
+});

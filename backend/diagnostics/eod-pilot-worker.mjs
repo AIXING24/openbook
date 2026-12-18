@@ -9,8 +9,9 @@ export const target = '2026-12-17';
 export const previous = '2026-12-16';
 export const start = Date.parse('2026-12-18T01:11:00Z');
 export const end = Date.parse('2026-12-18T01:33:00Z');
-const context = {ticker: 'NVDA', from: target, through: target};
-const paths = massiveProbeRequests(context);
+export const instruments = Object.freeze({
+  NVDA: symbol, AAPL: 'us100003', MSFT: 'us100004'
+});
 const response = (body, status = 200) => Response.json(body, {status, headers: {'cache-control':'no-store'}});
 
 async function readSnapshot(db) {
@@ -37,11 +38,13 @@ export function createPilot(fetchSource = fetch, now = Date.now) {
       if (env.PILOT_MODE !== 'isolated-nvda-eod' || !Number.isFinite(opens) || !Number.isFinite(expires) ||
           controller.scheduledTime < opens || controller.scheduledTime >= expires || now() < opens || now() >= expires || !/^[A-Za-z0-9_-]{16,256}$/.test(env.MASSIVE_API_KEY ?? '')) return;
       const db = env.DB;
-      const status = await db.prepare('SELECT stopped,summary,ready,(SELECT count(*) FROM pilot_ticks) AS prior_ticks FROM pilot_state WHERE id=1').first();
+      const status = await db.prepare(`SELECT s.stopped,q.ticker,q.symbol,q.summary,(SELECT count(*) FROM pilot_ticks) AS prior_ticks
+        FROM pilot_state s LEFT JOIN pilot_quotes q ON q.ordinal=(SELECT min(ordinal) FROM pilot_quotes WHERE ready=0)
+        WHERE s.id=1`).first();
       if (!status || status.stopped) return;
       const tick = controller.scheduledTime;
-      const claimed = await db.prepare("INSERT OR IGNORE INTO pilot_ticks VALUES(?,?,'started',NULL,?)")
-        .bind(tick, status.ready ? 'valuation' : status.summary ? 'history' : 'summary', now()).run();
+      const claimed = await db.prepare("INSERT OR IGNORE INTO pilot_ticks VALUES(?,?,?,'started',NULL,?)")
+        .bind(tick, status.ticker, !status.ticker ? 'valuation' : status.summary ? 'history' : 'summary', now()).run();
       if (!claimed.meta.changes) return;
       const finish = (state, http = null) => db.prepare('UPDATE pilot_ticks SET state=?,http=?,observed_at=? WHERE tick=?')
         .bind(state,http,now(),tick);
@@ -61,13 +64,15 @@ export function createPilot(fetchSource = fetch, now = Date.now) {
   };
 
   async function advance(db, env, status, finish) {
-    if (status.ready) {
+    if (!status.ticker) {
       const result = await dailyStep(db, account, target);
       if (['confirmed','already-confirmed'].includes(result.status)) {
         await db.batch([finish(result.status), db.prepare('UPDATE pilot_state SET stopped=1 WHERE id=1')]);
       } else await finish(result.status).run();
       return;
     }
+      const context = {ticker:status.ticker,from:target,through:target};
+      const paths = massiveProbeRequests(context);
       const kind = status.summary ? 'history' : 'summary';
       let upstreamStatus, payload;
       try {
@@ -88,20 +93,20 @@ export function createPilot(fetchSource = fetch, now = Date.now) {
           await finish('pending',upstreamStatus).run();
           return;
         }
-        await db.batch([finish('summary-readable',upstreamStatus), db.prepare('UPDATE pilot_state SET summary=? WHERE id=1')
-          .bind(JSON.stringify({symbol:payload.symbol,from:payload.from,open:payload.open,high:payload.high,low:payload.low,close:payload.close,status:payload.status}))]);
+        await db.batch([finish('summary-readable',upstreamStatus), db.prepare('UPDATE pilot_quotes SET summary=? WHERE ticker=?')
+          .bind(JSON.stringify({symbol:payload.symbol,from:payload.from,open:payload.open,high:payload.high,low:payload.low,close:payload.close,status:payload.status}), status.ticker)]);
       } else {
         const summary = JSON.parse(status.summary);
         const evidence = assessMassiveClose(summary,payload,context);
         if (evidence.status !== 'valid-candidate') {
           if (evidence.reason === 'close-summary-daily-bar-mismatch') {
-            await db.batch([finish('pending-disagreement',upstreamStatus),db.prepare('UPDATE pilot_state SET summary=NULL WHERE id=1')]);
+            await db.batch([finish('pending-disagreement',upstreamStatus),db.prepare('UPDATE pilot_quotes SET summary=NULL WHERE ticker=?').bind(status.ticker)]);
           } else await finish('pending',upstreamStatus).run();
           return;
         }
         await db.batch([finish('close-agrees',upstreamStatus),
-          db.prepare('INSERT INTO gt_prices VALUES(?,?,?,1)').bind(target,symbol,summary.close),
-          db.prepare('UPDATE pilot_state SET ready=1,summary=NULL WHERE id=1')]);
+          db.prepare('INSERT INTO gt_prices VALUES(?,?,?,1)').bind(target,status.symbol,summary.close),
+          db.prepare('UPDATE pilot_quotes SET ready=1,summary=NULL WHERE ticker=?').bind(status.ticker)]);
       }
   }
 }

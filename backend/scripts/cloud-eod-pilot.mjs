@@ -8,12 +8,12 @@ import {isIP} from 'node:net';
 import {promisify} from 'node:util';
 import {setTimeout as pause} from 'node:timers/promises';
 import {buildWorkerUpload} from '../diagnostics/worker-upload-artifact.mjs';
-import {target,previous} from '../diagnostics/eod-pilot-worker.mjs';
+import {target,previous,instruments} from '../diagnostics/eod-pilot-worker.mjs';
 import {seedPilot} from '../diagnostics/eod-pilot-seed.mjs';
 
 const execute = promisify(execFile);
-const name = 'gaintrace-nvda-eod-replay-1218', entry = 'diagnostics/eod-pilot-worker.mjs';
-const logFile = 'nvda-eod-replay-1218.local.json', privateFile = '.nvda-eod-replay-1218-session.local.json';
+const name = 'gaintrace-us3-eod-replay-1218', entry = 'diagnostics/eod-pilot-worker.mjs';
+const logFile = 'us3-eod-replay-1218.local.json', privateFile = '.us3-eod-replay-1218-session.local.json';
 const [mode, confirmation] = process.argv.slice(2);
 assert.equal(process.argv.length,4);
 assert.equal(confirmation,'--confirm-scope=' + name);
@@ -23,7 +23,8 @@ assert.match(accountId,/^[a-f0-9]{32}$/);
 const base = '/accounts/' + accountId;
 const worker = base + '/workers/scripts/' + name, d1 = base + '/d1/database';
 const cron = '* * * * *';
-const start = Date.now(), end = start+26*60000;
+const start = Date.now(), end = start+39*60000;
+const tickers = Object.keys(instruments);
 const config = id => ({name, account_id:accountId, main:entry, compatibility_date:'2026-08-06', workers_dev:true,
   preview_urls:false, vars:{PILOT_MODE:'isolated-nvda-eod',PILOT_SCOPE:name,PILOT_START:String(start),PILOT_END:String(end),PILOT_INJECT_FAILURE:'1'}, version_metadata:{binding:'AUTH_VERSION'},
   d1_databases:[{binding:'DB',database_name:name,database_id:id}], triggers:{crons:[]}});
@@ -34,7 +35,7 @@ if (mode === 'compile') {
 }
 
 function transfer(url, method='GET', body, headers={}, address) {
-  assert.match(url,/^https:\/\/(?:api\.cloudflare\.com\/client\/v4\/|cloudflare-dns\.com\/dns-query\?name=gaintrace-nvda-eod-replay-1218\.[a-z0-9-]+\.workers\.dev&type=A$|gaintrace-nvda-eod-replay-1218\.[a-z0-9-]+\.workers\.dev\/status$)/);
+  assert.match(url,/^https:\/\/(?:api\.cloudflare\.com\/client\/v4\/|cloudflare-dns\.com\/dns-query\?name=gaintrace-us3-eod-replay-1218\.[a-z0-9-]+\.workers\.dev&type=A$|gaintrace-us3-eod-replay-1218\.[a-z0-9-]+\.workers\.dev\/status$)/);
   return new Promise((resolve,reject) => {
     if(address) assert.equal(isIP(address),4);
     const pin=address?['--resolve',new URL(url).hostname+':443:'+address]:[];
@@ -65,7 +66,7 @@ async function credentials() {
 }
 
 let token, state, stage = 'preflight';
-const report = {worker:name,target,previous,startedAt:new Date().toISOString(),observations:[],ticks:[],cleanup:false};
+const report = {worker:name,target,previous,tickers,historicalReplay:true,startedAt:new Date().toISOString(),observations:[],ticks:[],cleanup:false};
 const save = () => writeFileSync(logFile,JSON.stringify(report,null,2)+'\n',{mode:0o600});
 const checkpoint = () => writeFileSync(privateFile,JSON.stringify(state),{mode:0o600});
 function checkedFile(path) {
@@ -145,7 +146,7 @@ try {
     state.id=created.uuid;
     checkpoint();
     await sql(readFileSync('schema.sql','utf8'));
-    await seedPilot(sql);
+    await seedPilot(sql,tickers);
     stage='deploy';
     const artifact=await buildWorkerUpload(config(state.id));
     state.triedWorker=true;
@@ -196,7 +197,7 @@ try {
       priorDigest??=checks.find(row=>row.readable===1)?.digest;
       report.snapshotChecks=checks.map(({digest,...row})=>({...row,previousPreserved:Boolean(digest && digest===priorDigest)}));
       report.writes=await sql('SELECT date,count(*) AS writes FROM pilot_published GROUP BY date');
-      report.points=await sql('SELECT date,status FROM gt_daily ORDER BY date');
+      report.points=await sql("SELECT date,status,json_array_length(payload,'$.positions') AS positions FROM gt_daily ORDER BY date");
       save();
       if (report.ticks.some(tick=>['confirmed','already-confirmed'].includes(tick.state))) {
         confirmedAt??=Date.now();
@@ -207,7 +208,11 @@ try {
     }
     report.confirmed=report.points?.some(point=>point.date===target&&point.status==='confirmed')??false;
     report.completedAutomaticRecovery=report.confirmed && report.ticks.some(x=>x.state==='injected-source-failure');
-    if (report.confirmed) assert.deepEqual(report.writes,[{date:target,writes:1}]);
+    if (report.confirmed) {
+      assert.deepEqual(report.writes,[{date:target,writes:1}]);
+      assert.equal(report.points.find(point=>point.date===target).positions,tickers.length);
+      assert.deepEqual(report.ticks.filter(tick=>tick.state==='close-agrees').map(tick=>tick.ticker),tickers);
+    }
 
   }
 } catch (error) {
