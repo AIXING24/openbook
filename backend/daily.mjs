@@ -2,9 +2,10 @@ import {emptyPosition,applyTrade} from './valuation.mjs';
 import {read,all,run,statement as q} from './storage.mjs';
 import {validDate} from './validation.mjs';
 const done={status:'already-confirmed'};
+export const dailyValueBatchSize=5;
 const live=(job)=>['apply','value','finalize'].includes(job.phase);
 // Each invocation does one bounded, durable unit. SQL batches make checkpoint+outputs atomic.
-export async function dailyStep(db,account,date) {
+export async function dailyStep(db,account,date,marketClose) {
   if(!validDate(date))throw Error('Invalid date');
   const info=await read(db,`SELECT a.generation active_generation,a.revision active_revision,d.status daily_status,j.* FROM gt_accounts a LEFT JOIN gt_daily d ON d.account=a.id AND d.date=? LEFT JOIN gt_jobs j ON j.account=a.id AND j.date=? WHERE a.id=?`,date,date,account);
   const current={generation:info?.active_generation,revision:info?.active_revision};
@@ -37,10 +38,10 @@ export async function dailyStep(db,account,date) {
     return {status:result[0].meta.changes?'progress':'conflict',phase:'apply',processed:rows.length};
   }
   if(job.phase==='value'){
-    const rows=await all(db,`SELECT p.tc,p.cur,p.payload,r.px FROM gt_positions p LEFT JOIN gt_prices r ON r.tc=p.tc AND r.date=? AND r.finalized=1 WHERE p.job=? AND p.tc>? ORDER BY p.tc LIMIT 5`,date,job.id,job.cursor);
+    const rows=await all(db,`SELECT p.tc,p.cur,p.payload,r.px FROM gt_positions p LEFT JOIN gt_prices r ON r.tc=p.tc AND r.date=? AND r.finalized=1 WHERE p.job=? AND p.tc>? ORDER BY p.tc LIMIT ?`,date,job.id,job.cursor,dailyValueBatchSize);
     if(!rows.length){const result=await guard('finalize','').run();return {status:result.meta.changes?'finalizing':'conflict'};}
     const rate=await read(db,'SELECT payload FROM gt_rates WHERE date=?',date), fx=rate?JSON.parse(rate.payload):null;
-    const cutoff=Date.parse(date+'T23:59:00+08:00'), values=[];
+    const cutoff=marketClose?.closeAt ?? Date.parse(date+'T23:59:00+08:00'), values=[];
     for(const row of rows){
       const p=JSON.parse(row.payload);
       if(row.cur!=='CNY' && !(Number.isFinite(fx?.[row.cur==='USD'?'USDCNY':'HKDCNY']) && fx[row.cur==='USD'?'USDCNY':'HKDCNY']>0))return {status:'pending',reason:'fx'};
@@ -52,10 +53,12 @@ export async function dailyStep(db,account,date) {
     const result=await db.batch([guard('value',rows.at(-1).tc),q(db,`INSERT INTO gt_positions SELECT p.job,p.tc,p.cur,p.payload,json_extract(j.value,'$.value') FROM gt_positions p JOIN json_each(?) j ON p.tc=json_extract(j.value,'$.tc') WHERE p.job=? AND EXISTS(SELECT 1 FROM gt_jobs WHERE id=? AND token=?) ON CONFLICT(job,tc) DO UPDATE SET valuation=excluded.valuation`,JSON.stringify(values),job.id,job.id,token)]);
     return {status:result[0].meta.changes?'progress':'conflict',phase:'value',processed:rows.length};
   }
-  const cutoff=Date.parse(date+'T23:59:00+08:00');
+  const cutoff=marketClose?.closeAt ?? Date.parse(date+'T23:59:00+08:00');
+  const source=marketClose ? 'MASSIVE_ECB_CONFIRMED_CLOSE' : 'SYNTHETIC_CONFIRMED_CLOSE';
+  const extra=marketClose ? JSON.stringify({fxAsOfDate:marketClose.fxAsOfDate}) : '{}';
   const amount=cur=>`json_object('realized',COALESCE(sum(CASE WHEN cur='${cur}' THEN json_extract(valuation,'$.realized') ELSE 0 END),0),'unrealized',COALESCE(sum(CASE WHEN cur='${cur}' THEN json_extract(valuation,'$.unrealized') ELSE 0 END),0))`;
   const purchased=cur=>`COALESCE(sum(CASE WHEN cur='${cur}' THEN json_extract(valuation,'$.purchases') ELSE 0 END),0)`;
-  const payload=await read(db,`SELECT json_object('date',?,'capturedAt',?,'amounts',json_object('CNY',${amount('CNY')},'USD',${amount('USD')},'HKD',${amount('HKD')}),'purchases',json_object('CNY',${purchased('CNY')},'USD',${purchased('USD')},'HKD',${purchased('HKD')}),'rates',json_object('CNY',1,'USD',json_extract((SELECT payload FROM gt_rates WHERE date=?),'$.USDCNY'),'HKD',json_extract((SELECT payload FROM gt_rates WHERE date=?),'$.HKDCNY')),'fxAt',CASE WHEN EXISTS(SELECT 1 FROM gt_rates WHERE date=?) THEN ? ELSE NULL END,'fxApprox',json('false'),'positions',json((SELECT COALESCE(json_group_array(json_extract(valuation,'$.position')),'[]') FROM (SELECT valuation FROM gt_positions WHERE job=? AND json_extract(valuation,'$.position') IS NOT NULL ORDER BY tc))),'invalidatedAt',NULL,'valuationDate',?,'generatedAt',?,'source','SYNTHETIC_CONFIRMED_CLOSE','ledgerRevision',?) payload,count(*) n,sum(valuation IS NULL) missing FROM gt_positions WHERE job=?`,date,cutoff,date,date,date,cutoff,job.id,date,Date.now(),job.revision,job.id);
+  const payload=await read(db,`SELECT json_patch(json_object('date',?,'capturedAt',?,'amounts',json_object('CNY',${amount('CNY')},'USD',${amount('USD')},'HKD',${amount('HKD')}),'purchases',json_object('CNY',${purchased('CNY')},'USD',${purchased('USD')},'HKD',${purchased('HKD')}),'rates',json_object('CNY',1,'USD',json_extract((SELECT payload FROM gt_rates WHERE date=?),'$.USDCNY'),'HKD',json_extract((SELECT payload FROM gt_rates WHERE date=?),'$.HKDCNY')),'fxAt',CASE WHEN EXISTS(SELECT 1 FROM gt_rates WHERE date=?) THEN ? ELSE NULL END,'fxApprox',json('false'),'positions',json((SELECT COALESCE(json_group_array(json_extract(valuation,'$.position')),'[]') FROM (SELECT valuation FROM gt_positions WHERE job=? AND json_extract(valuation,'$.position') IS NOT NULL ORDER BY tc))),'invalidatedAt',NULL,'valuationDate',?,'generatedAt',?,'source',?,'ledgerRevision',?),json(?)) payload,count(*) n,sum(valuation IS NULL) missing FROM gt_positions WHERE job=?`,date,cutoff,date,date,date,marketClose ? null : cutoff,job.id,date,Date.now(),source,job.revision,extra,job.id);
   if(payload.missing)return {status:'pending',reason:'incomplete'};
   if(!payload.n)return {status:'pending',reason:'empty'};
   const result=await db.batch([

@@ -4,8 +4,8 @@ import {Miniflare} from 'miniflare';
 import {fixture,old} from '../../prototypes/cloudflare-migration/runtime.mjs';
 import {packImport} from '../import-format.mjs';
 export {fixture,old,packImport};
-export async function runtime({d1Persist=false, scriptPath=fileURLToPath(new URL('../worker.mjs',import.meta.url)), serviceBindings}={}) {
-  const mf=new Miniflare({modules:true,modulesRoot:fileURLToPath(new URL('../',import.meta.url)),scriptPath,compatibilityDate:'2026-08-06',cf:false,host:'127.0.0.1',port:0,d1Databases:{DB:'NORMALIZED-wipe-me'},d1Persist,serviceBindings,bindings:{VALIDATION_MODE:'mock-only',TEST_ALICE_TOKEN:'MOCK-ALICE',TEST_BOB_TOKEN:'MOCK-BOB-LOCAL',TEST_ADMIN_TOKEN:'MOCK-ADMIN-LOCAL'}});
+export async function runtime({d1Persist=false, scriptPath=fileURLToPath(new URL('../worker.mjs',import.meta.url)), serviceBindings,outboundService,bindings={}}={}) {
+  const mf=new Miniflare({modules:true,modulesRoot:fileURLToPath(new URL('../',import.meta.url)),scriptPath,compatibilityDate:'2026-08-06',cf:false,host:'127.0.0.1',port:0,d1Databases:{DB:'NORMALIZED-wipe-me'},d1Persist,serviceBindings,outboundService,bindings:{VALIDATION_MODE:'mock-only',TEST_ALICE_TOKEN:'MOCK-ALICE',TEST_BOB_TOKEN:'MOCK-BOB-LOCAL',TEST_ADMIN_TOKEN:'MOCK-ADMIN-LOCAL',...bindings}});
   const db=await mf.getD1Database('DB');
   try{await db.exec(readFileSync(new URL('../schema.sql',import.meta.url),'utf8').split('\n').filter(line=>line && !line.startsWith('--')).join('\n'));}catch(error){await mf.dispose();throw error;}
   const call=async(role,path,body)=>{const r=await mf.dispatchFetch('http://mock.invalid'+path,{method:body===undefined?'GET':'POST',headers:{authorization:'Bearer '+(role==='alice'?'MOCK-ALICE':role==='bob'?'MOCK-BOB-LOCAL':role==='admin'?'MOCK-ADMIN-LOCAL':'no-access'),'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});const text=await r.text();let value;try{value=JSON.parse(text);}catch{value={error:text.slice(0,500)};}return {status:r.status,body:value};};
