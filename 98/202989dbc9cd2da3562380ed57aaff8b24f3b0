@@ -1,0 +1,32 @@
+backend/us-eod-worker.mjs
+  s_f77094b140ca1b::t_c7f950c339d143 2-74,76-80,82-132
+  s_f77094b140ca1b::t_3414eed705a711 1,75,81
+backend/daily.mjs
+  s_f77094b140ca1b::t_c7f950c339d143 8,44,56-58,61
+  s_f77094b140ca1b::t_3414eed705a711 5,41
+backend/wrangler.us-eod.example.json
+  s_f77094b140ca1b::t_3414eed705a711 1-17
+backend/schema-us-eod.sql
+  s_f77094b140ca1b::t_c7f950c339d143 1-30
+backend/tests/us-eod.test.mjs
+  s_f77094b140ca1b::t_c7f950c339d143 3,55
+  s_f77094b140ca1b::t_3414eed705a711 10-50,65-120
+docs/backend/personal-us-eod.md
+  s_f77094b140ca1b::t_3414eed705a711 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "98202989dbc9cd2da3562380ed57aaff8b24f3b0",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
