@@ -1,0 +1,137 @@
+{
+  "startedAt": "2026-12-22T03:15:37.552Z",
+  "plan": "Massive Stocks Basic (Free)",
+  "ticker": "NVDA",
+  "controls": {
+    "historical": "2026-12-18",
+    "latestCompleted": "2026-12-21",
+    "notYetClosed": "2026-12-22"
+  },
+  "request": {
+    "method": "GET",
+    "origin": "https://api.massive.com",
+    "authentication": "Authorization Bearer",
+    "adjusted": false,
+    "redirectsFollowed": false,
+    "tlsVerificationEnabled": true
+  },
+  "probes": [
+    {
+      "control": "historical",
+      "date": "2026-12-18",
+      "kind": "summary",
+      "path": "/v1/open-close/NVDA/2026-12-18?adjusted=false",
+      "observedAt": "2026-12-22T03:15:38.504Z",
+      "httpStatus": 200,
+      "json": true,
+      "serverDate": "2026-12-22T03:15:38.000Z",
+      "redirectCount": 0,
+      "locationHeaderPresent": false,
+      "providerStatus": "OK",
+      "message": null,
+      "validation": "valid-candidate",
+      "payloadDate": "2026-12-18"
+    },
+    {
+      "control": "historical",
+      "date": "2026-12-18",
+      "kind": "history",
+      "path": "/v2/aggs/ticker/NVDA/range/1/day/2026-12-18/2026-12-18?adjusted=false&sort=asc&limit=500",
+      "observedAt": "2026-12-22T03:15:39.397Z",
+      "httpStatus": 200,
+      "json": true,
+      "serverDate": "2026-12-22T03:15:39.000Z",
+      "redirectCount": 0,
+      "locationHeaderPresent": false,
+      "providerStatus": "OK",
+      "message": null,
+      "validation": "valid-candidate",
+      "payloadDate": "2026-12-18",
+      "validatedRows": 1
+    },
+    {
+      "control": "latestCompleted",
+      "date": "2026-12-21",
+      "kind": "summary",
+      "path": "/v1/open-close/NVDA/2026-12-21?adjusted=false",
+      "observedAt": "2026-12-22T03:15:40.358Z",
+      "httpStatus": 200,
+      "json": true,
+      "serverDate": "2026-12-22T03:15:40.000Z",
+      "redirectCount": 0,
+      "locationHeaderPresent": false,
+      "providerStatus": "OK",
+      "message": null,
+      "validation": "valid-candidate",
+      "payloadDate": "2026-12-21"
+    },
+    {
+      "control": "latestCompleted",
+      "date": "2026-12-21",
+      "kind": "history",
+      "path": "/v2/aggs/ticker/NVDA/range/1/day/2026-12-21/2026-12-21?adjusted=false&sort=asc&limit=500",
+      "observedAt": "2026-12-22T03:15:41.237Z",
+      "httpStatus": 200,
+      "json": true,
+      "serverDate": "2026-12-22T03:15:41.000Z",
+      "redirectCount": 0,
+      "locationHeaderPresent": false,
+      "providerStatus": "OK",
+      "message": null,
+      "validation": "valid-candidate",
+      "payloadDate": "2026-12-21",
+      "validatedRows": 1
+    },
+    {
+      "control": "notYetClosed",
+      "date": "2026-12-22",
+      "kind": "summary",
+      "path": "/v1/open-close/NVDA/2026-12-22?adjusted=false",
+      "observedAt": "2026-12-22T03:15:42.110Z",
+      "httpStatus": 403,
+      "json": true,
+      "serverDate": "2026-12-22T03:15:42.000Z",
+      "redirectCount": 0,
+      "locationHeaderPresent": false,
+      "providerStatus": "NOT_AUTHORIZED",
+      "message": "Other provider message omitted."
+    }
+  ],
+  "closeComparisons": {
+    "historical": {
+      "status": "valid-candidate",
+      "agrees": true,
+      "reason": null
+    },
+    "latestCompleted": {
+      "status": "valid-candidate",
+      "agrees": true,
+      "reason": null
+    }
+  },
+  "completedAt": "2026-12-22T03:15:42.110Z",
+  "controlRecheck": {
+    "date": "2026-12-22",
+    "kind": "summary",
+    "path": "/v1/open-close/NVDA/2026-12-22?adjusted=false",
+    "observedAt": "2026-12-22T03:16:48.069Z",
+    "httpStatus": 403,
+    "providerStatus": "NOT_AUTHORIZED",
+    "message": "Attempted to request today's data before end of day. Please upgrade your plan at [link]"
+  },
+  "priorCloudObservation": {
+    "tradeDate": "2026-12-21",
+    "probeWindowUtc": [
+      "2026-12-21T21:00:41.509Z",
+      "2026-12-21T22:58:41.357Z"
+    ],
+    "summaryStatus": 403,
+    "requests": 60
+  },
+  "providerPolicy": {
+    "timezone": "America/New_York",
+    "stocksBasicRestAvailableAt": "20:15",
+    "source": "https://massive.com/knowledge-base/article/on-the-free-basic-plan-when-can-i-pull-the-previous-trading-days-data",
+    "firstSuccessfulMinuteNotObserved": true
+  }
+}
