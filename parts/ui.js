@@ -125,10 +125,7 @@ function bindSeg(sel, fn, attr) {
   });
 }
 
-/* ===== 当日盈亏(用户口径) =====
-   A股/港股: 始终计入当前交易时段变动(API chg)
-   美股: 仅北京时间21:30(美股开盘)至次日09:30(A股开盘前)计入
-   09:30~21:30 期间美股不计入(今晚的美股还没开) */
+/* ===== 当前持仓当日涨跌 ===== */
 let demoMarketCache = null;
 function demoMarket() {
   if (!S.trades.length || !S.trades.every(trade => trade.demo)) return null;
@@ -147,23 +144,24 @@ function demoMarket() {
   return demoMarketCache;
 }
 function calcDailyPnL(market = demoMarket()) {
-  const now = new Date();
-  const hour = now.getHours() + now.getMinutes() / 60;
-  const usOpen = hour >= 21.5 || hour < 9.5;
+  const usDay = usMarketAt(Date.now()).date;
   const F = market?.fx || fxInfo();
-  let pnl = 0, startVal = 0;
+  let pnl = 0, startVal = 0, omittedUs = 0, counted = 0;
   for (const p of Core.calcPositions(S.trades)) {
     if (p.shares <= 0) continue;
-    const q = (market?.quotes || quotes)[p.tc];
-    if (!q || !q.px || !q.chg) continue;
-    if (p.mkt === 'us' && !usOpen) continue;
+    const q = displayQuote(p.tc, market);
+    if (!market && p.mkt === 'us' && (!q?.sessionDate || usDay && q.sessionDate !== usDay || !Number.isFinite(q.chg))) {
+      omittedUs++; continue;
+    }
+    if (!q || !positivePrice(q.px) || !Number.isFinite(q.chg)) continue;
+    counted++;
     const dayChg = Core.toBase(q.chg * p.shares, p.cur, S.base, F);
     const mktVal = Core.toBase(q.px * p.shares, p.cur, S.base, F);
     startVal += mktVal - dayChg;
     pnl += dayChg;
   }
   const pct = startVal > 0 ? pnl / startVal * 100 : 0;
-  return { pnl, pct, usOpen };
+  return { pnl, pct, omittedUs, counted };
 }
 
 /* ===== 持仓页 ===== */
@@ -204,7 +202,16 @@ function openPositionSort() {
 }
 function netBadge() {
   if (net.ok === false) return '<span class="netbad">行情不可用</span>';
-  return net.at ? fmtTs(net.at) + ' 更新' : '待获取行情';
+  return net.priceAt ? '报价 ' + fmtTs(net.priceAt) : '待获取行情';
+}
+function usQuoteMeta(quote) {
+  if (!quote?.sessionDate || !Number.isFinite(quote.sourceAt)) return '美股报价时间未知';
+  const market = usMarketAt(Date.now());
+  const labels = {regular:'常规盘', afterHours:'盘后', overnight:'隔夜', premarket:'盘前'};
+  const status = market.session === 'paused' ? ' · 暂停，沿用旧价'
+    : market.session === 'closed' ? ' · 休市，沿用旧价'
+    : market.date !== quote.sessionDate || market.session !== quote.session ? ' · 沿用旧价' : '';
+  return '美股 ' + quote.sessionDate + ' · ' + labels[quote.session] + ' · ' + usClockParts(quote.sourceAt).time + ' 美东' + status;
 }
 function emptyHtml() {
   return `<div class="card empty">
@@ -219,16 +226,17 @@ function renderPos() {
   const poss = positionList();
   let mktB = 0, costB = 0, realB = 0, noPx = 0;
   const rows = poss.map(p => {
-    const q = (market?.quotes || quotes)[p.tc]; const has = q && isFinite(q.px);
+    const q = displayQuote(p.tc, market); const has = q && isFinite(q.px);
     const mvB = has ? Core.toBase(q.px * p.shares, p.cur, S.base, F) : null;
     const cB = Core.toBase(p.cost, p.cur, S.base, F);
     if (p.shares > 0) { costB += cB; if (mvB != null) mktB += mvB; else noPx++; }
     realB += Core.toBase(p.realized, p.cur, S.base, F);
     const pnl = p.shares > 0 && mvB != null ? mvB - cB : null;
     const left = `<div class="pr-l"><div class="pr-name"><span class="nm">${esc(p.name)}</span><span class="tag">${MKT_TAG[p.mkt] || ''}</span></div>
-      <div class="pr-sub num">${p.shares > 0 ? maskQty(fmtQty(p.shares)) + '股 · 成本 ' + maskAmt(fmtAmt(p.avg, p.cur)) : '已清仓 · 已实现 ' + maskAmt(fmtAmt(p.realized, p.cur, true))}</div></div>`;
+      <div class="pr-sub num">${p.shares > 0 ? maskQty(fmtQty(p.shares)) + '股 · 成本 ' + maskAmt(fmtAmt(p.avg, p.cur)) : '已清仓 · 已实现 ' + maskAmt(fmtAmt(p.realized, p.cur, true))}</div>
+      ${!market && p.mkt === 'us' && p.shares > 0 ? `<div class="pr-sub us-quote-meta">${esc(usQuoteMeta(q))}</div>` : ''}</div>`;
     const right = p.shares > 0
-      ? `<div class="pr-r"><div class="pr-px num">${has ? fmtPx(q.px) : '--'}${has ? ` <span class="pill ${q.pct >= 0 ? 'up' : 'down'}">${fmtPct(q.pct)}</span>` : ''}</div>
+      ? `<div class="pr-r"><div class="pr-px num">${has ? fmtPx(q.px) : '--'}${has && Number.isFinite(q.pct) ? ` <span class="pill ${q.pct >= 0 ? 'up' : 'down'}">${fmtPct(q.pct)}</span>` : ''}</div>
          <div class="pr-val num">${mvB != null ? maskAmt(fmtAmt(mvB, S.base)) : '现价不可用'}${pnl != null ? ` <span class="pnl ${pcl(pnl)}">${maskAmt(fmtAmt(pnl, S.base, true))}</span>` : ''}</div></div>`
       : `<div class="pr-r"><div class="pr-px num" style="color:var(--faint)">--</div>
          <div class="pr-val num"><span class="${pcl(p.realized)}">${maskAmt(fmtAmt(Core.toBase(p.realized, p.cur, S.base, F), S.base, true))}</span></div></div>`;
@@ -251,7 +259,8 @@ function renderPos() {
    <div class="card sum">
      <div class="lbl">总市值（折${CN[S.base]}）</div>
      <div class="big num">${maskAmt(fmtAmt(mktB, S.base))}</div>
-     <div class="daily-pnl num ${pcl(daily.pnl)}">当日 ${maskAmt(fmtAmtC(daily.pnl, S.base, true))} <span class="dp-pct">(${daily.pnl >= 0 ? '+' : ''}${daily.pct.toFixed(2)}%)</span></div>
+     <div class="daily-pnl num ${daily.counted ? pcl(daily.pnl) : ''}">当日 ${!daily.counted && daily.omittedUs ? '—' : `${maskAmt(fmtAmtC(daily.pnl, S.base, true))} <span class="dp-pct">(${daily.pnl >= 0 ? '+' : ''}${daily.pct.toFixed(2)}%)</span>`}</div>
+     ${daily.omittedUs ? '<div class="fx-line">部分美股当日涨跌待更新</div>' : ''}
      <div class="sum-grid">
        <div><div class="lbl">浮动盈亏</div><div class="v num ${pcl(unreal)}">${maskAmt(fmtAmtC(unreal, S.base, true))}</div></div>
        <div><div class="lbl">持仓成本（摊薄）</div><div class="v num">${maskAmt(fmtAmtC(costB, S.base))}</div></div>
@@ -276,7 +285,7 @@ function renderPicked() {
   const el = $('#f-pick');
   if (!picked) { el.hidden = true; return; }
   el.hidden = false;
-  const q = quotes[picked.tc];
+  const q = displayQuote(picked.tc);
   $('#pk-name').innerHTML = esc(picked.name || picked.code) + ' <span class="tag">' + (MKT_TAG[picked.mkt] || '') + (picked.ty ? '·' + esc(picked.ty) : '') + '</span>';
   $('#pk-sub').textContent = picked.code + ' · ' + picked.cur +
     (q && isFinite(q.px) ? ' · 现价 ' + fmtPx(q.px) : '');
@@ -299,7 +308,7 @@ function renderSugg(list) {
 }
 function fetchOneQuote(tc) {
   if (/^us/.test(tc)) {
-    usQuote(tc).then(q => { if (q) { quotes[tc] = Object.assign({ ts: Date.now() }, q); saveQuotes(); renderPicked(); } });
+    usQuote(tc).then(result => { if (result) { saveQuotes(); renderPicked(); } });
   } else {
     ftext('https://qt.gtimg.cn/q=' + tc, 6000, 'gbk')
       .then(txt => { const p = parseQtText(txt); if (p.quotes && p.quotes[tc]) { quotes[tc] = Object.assign({ ts: Date.now() }, p.quotes[tc]); saveQuotes(); renderPicked(); } })
@@ -313,7 +322,7 @@ async function pickTc(tc) {
     ty: /^(51|56|58|15)/.test(cd) ? 'ETF' : /^(50|16)/.test(cd) ? 'LOF' : '' };
   setPicked(base); hideSugg(); $('#f-q').value = '';
   try {
-    if (mkt === 'us') { const q = await usQuote(tc); if (q) { quotes[tc] = Object.assign({ ts: Date.now() }, q); saveQuotes(); } }
+    if (mkt === 'us') { if (await usQuote(tc)) saveQuotes(); }
     else {
       const txt = await ftext('https://qt.gtimg.cn/q=' + tc, 6000, 'gbk');
       const p = parseQtText(txt); const qq = p.quotes && p.quotes[tc];
@@ -321,7 +330,7 @@ async function pickTc(tc) {
       quotes[tc] = Object.assign({ ts: Date.now() }, qq); saveQuotes();
     }
   } catch (e) { /* 离线: 保留代码形式的选择 */ }
-  const q = quotes[tc];
+  const q = displayQuote(tc);
   if (q && q.name) setPicked(Object.assign({}, base, { name: q.name }));
   renderPicked();
 }
@@ -388,7 +397,7 @@ function initAdd() {
     updateAmt();
   });
   $('#f-unpick').onclick = () => setPicked(null);
-  $('#f-usepx').onclick = () => { const q = quotes[picked && picked.tc]; if (q && isFinite(q.px)) { $('#f-px').value = q.px; updateAmt(); } };
+  $('#f-usepx').onclick = () => { const q = displayQuote(picked && picked.tc); if (q && isFinite(q.px)) { $('#f-px').value = q.px; updateAmt(); } };
   ['f-px', 'f-qty', 'f-fee'].forEach(id => $('#' + id).addEventListener('input', updateAmt));
   $('#f-q').addEventListener('input', () => qInput(false));
   $('#f-q').addEventListener('keydown', e => {
@@ -929,7 +938,7 @@ function closeSheet(fromPop) {
 function renderSheetQuote() {
   if (!sheetTc) return;
   const g = $('#sh-qgrid'); if (!g) return;
-  const q = (demoMarket()?.quotes || quotes)[sheetTc];
+  const q = displayQuote(sheetTc, demoMarket());
   const cell = (l, v, c) => `<div><div class="l">${l}</div><div class="v num ${c || ''}">${v}</div></div>`;
   if (!q || !isFinite(q.px)) {
     g.innerHTML = cell('现价', '--') + cell('涨跌', '--') + cell('涨跌幅', '--') + cell('昨收', '--') + cell('今开', '--') + cell('最高', '--') + cell('最低', '--');
@@ -937,12 +946,16 @@ function renderSheetQuote() {
     $('#sh-px').className = 'p num'; $('#sh-chg').className = 'c num';
     return;
   }
-  const cls = q.chg >= 0 ? 'up' : 'down';
-  g.innerHTML = cell('现价', fmtPx(q.px)) + cell('涨跌', (q.chg > 0 ? '+' : '') + q.chg.toFixed(2), cls) + cell('涨跌幅', fmtPct(q.pct), cls)
-    + cell('昨收', fmtPx(q.prev)) + cell('今开', q.open ? fmtPx(q.open) : '--') + cell('最高', q.hi ? fmtPx(q.hi) : '--') + cell('最低', q.lo ? fmtPx(q.lo) : '--');
+  const validMove = Number.isFinite(q.chg) && Number.isFinite(q.pct);
+  const cls = validMove ? (q.chg >= 0 ? 'up' : 'down') : '';
+  const change = validMove ? (q.chg > 0 ? '+' : '') + q.chg.toFixed(2) : '--';
+  const percent = validMove ? fmtPct(q.pct) : '--';
+  g.innerHTML = cell('现价', fmtPx(q.px)) + cell('涨跌', change, cls) + cell('涨跌幅', percent, cls)
+    + cell('昨收', positivePrice(q.prev) ? fmtPx(q.prev) : '--') + cell('今开', q.open ? fmtPx(q.open) : '--')
+    + cell('最高', q.hi ? fmtPx(q.hi) : '--') + cell('最低', q.lo ? fmtPx(q.lo) : '--');
   $('#sh-px').textContent = fmtPx(q.px);
   $('#sh-px').className = 'p num ' + cls;
-  $('#sh-chg').textContent = (q.chg > 0 ? '+' : '') + q.chg.toFixed(2) + '  ' + fmtPct(q.pct);
+  $('#sh-chg').textContent = validMove ? change + '  ' + percent : '涨跌待更新';
   $('#sh-chg').className = 'c num ' + cls;
 }
 function renderSheetPos() {
@@ -951,7 +964,7 @@ function renderSheetPos() {
   const p = Core.calcPositions(S.trades).find(x => x.tc === sheetTc);
   if (!p) { elc.innerHTML = '<p class="footnote" style="padding:0">暂无交易记录</p>'; return; }
   const market = demoMarket();
-  const q = (market?.quotes || quotes)[p.tc]; const has = q && isFinite(q.px);
+  const q = displayQuote(p.tc, market); const has = q && isFinite(q.px);
   const mv = has ? p.shares * q.px : null;
   const pnl = (mv != null && p.shares > 0) ? mv - p.cost : null;
   const F = market?.fx || fxInfo();
@@ -1017,6 +1030,7 @@ async function loadKline() {
         fetchKline(sheetTc, kPeriod, count, '').catch(() => null)   // 不复权, 用于标记复权因子
       ]);
       r = qfqRes;
+      if (key !== sheetTc + '|' + kPeriod) return;
       if (!r || !r.k.length) throw new Error('empty');
       /* 构建日期→复权因子映射(qfq÷raw), B/S标记价格乘以该因子即可贴合前复权K线 */
       if (rawRes && rawRes.k && rawRes.k.length) {
@@ -1028,7 +1042,9 @@ async function loadKline() {
         }
       }
       kCache[key] = r;
-      if (r.qt) {   // K线响应自带最新报价, 顺带更新
+      if (r.qt && /^us/.test(sheetTc)) {
+        if (kPeriod === 'day' && updateUsQuote(sheetTc, r)) { saveQuotes(); renderSheetQuote(); renderSheetPos(); }
+      } else if (r.qt) {   // K线响应自带最新报价, 顺带更新
         const q = r.qt, px = +q[3];
         if (px > 0) {
           quotes[sheetTc] = Object.assign({ ts: Date.now() },

@@ -21,12 +21,12 @@ async function open(options = {}) {
   const errors = [], charts = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => { if (error.type === 'unhandled exception') errors.push(error); });
-  const network = { price: 110, incomplete: false };
+  const network = { price: 110, incomplete: false, usQuote: options.usQuote };
   const dom = new JSDOM(html, {
     url: 'https://offline-gaintrace.invalid/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole,
     beforeParse(window) {
       const RealDate = window.Date;
-      window.Date = class extends RealDate { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } };
+      window.Date = class extends RealDate { constructor(...args) { super(...(args.length ? args : [options.clock?.now ?? now])); } static now() { return options.clock?.now ?? now; } };
       window.structuredClone = structuredClone;
       window.TextDecoder = TextDecoder;
       window.indexedDB = options.database === null ? undefined : options.database || new IDBFactory();
@@ -38,6 +38,9 @@ async function open(options = {}) {
         proto.setItem = function(key, value) { if (key === 'cj.v1') throw new Error('Quota exceeded'); return original.call(this, key, value); };
       }
       window.fetch = async url => {
+        if (network.usQuote && String(url).startsWith('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?')) {
+          return { ok: true, json: async () => network.usQuote };
+        }
         if (!String(url).startsWith('https://qt.gtimg.cn/q=')) throw new Error('Offline fixture only');
         const fields = Array(50).fill('0'); fields[1] = '测试股票'; fields[3] = String(network.price); fields[4] = '100';
         const text = (network.incomplete ? '' : 'v_sh600000="' + fields.join('~') + '";') + 'v_whUSDCNY="0~0~0~7~0";v_whHKDCNY="0~0~0~0.9~0";';
@@ -498,5 +501,85 @@ test('existing iPhone safe-area configuration and diagnostic privacy are preserv
     const report = JSON.parse(app.evaluate('LayoutDiagnostics.report()'));
     assert.equal(report.version, 'v1.16.0'); assert.equal(report.build, 'layout-20261115-01');
     assert.equal(JSON.stringify(report).includes('测试股票'), false);
+  } finally { app.close(); }
+});
+
+function usHoldingsState() {
+  return { ...copy(fixture), base: 'USD', trades: [{ ...fixture.trades[0],
+    tc: 'usNVDA.OQ', code: 'NVDA.OQ', name: 'NVDA', mkt: 'us', cur: 'USD', date: '2026-12-18' }] };
+}
+
+function usTencentQuote({last, time, netchange = '3.00', tag = 'after', season = 'EST'}) {
+  const tc = 'usNVDA.OQ';
+  const fields = Array(50).fill('');
+  Object.assign(fields, {0:'delay', 1:'NVDA', 3:'110', 4:'100', 30:'2026-12-22 16:00:01', 31:'10', 32:'10'});
+  return {data:{[tc]:{qt:{[tc]:fields}, day:[
+    ['2026-12-18','94','96','97','93','1'],
+    ['2026-12-21','99','100','101','98','1'],
+    ['2026-12-22','107','110','111','106','1'],
+  ], pandata:{last,time,netchange,tag,season}}}};
+}
+
+test('at 21:00 ET the visible US move changes from the prior close to the new trade-date reference', async () => {
+  const clock = {now:Date.parse('2026-12-22T19:50:30-05:00')};
+  const app = await open({state:usHoldingsState(), clock,
+    usQuote:usTencentQuote({last:'112',time:'2026-12-22 19:50:00',netchange:'9'})});
+  try {
+    app.click('#btn-privacy');
+    const move = () => app.document.querySelector('.daily-pnl').textContent;
+    const meta = () => app.document.querySelector('.us-quote-meta').textContent;
+    assert.match(move(), /\+\$120\.00/);
+    assert.match(meta(), /美股 2026-12-22.*盘后/);
+    clock.now = Date.parse('2026-12-22T21:00:10-05:00');
+    app.network.usQuote = usTencentQuote({last:'113',time:'2026-12-22 21:00:00',netchange:'99'});
+    await app.evaluate('refreshQuotes()');
+    assert.match(move(), /\+\$30\.00/);
+    assert.match(meta(), /美股 2026-12-23.*隔夜/);
+  } finally { app.close(); }
+});
+
+test('a fresh quote after New York midnight stays in the same overnight trade date and keeps its reference', async () => {
+  const clock = {now:Date.parse('2026-12-22T22:15:10-05:00')};
+  const app = await open({state:usHoldingsState(), clock,
+    usQuote:usTencentQuote({last:'113',time:'2026-12-22 22:15:00'})});
+  try {
+    app.click('#btn-privacy');
+    assert.match(app.document.querySelector('.daily-pnl').textContent, /\+\$30\.00/);
+    clock.now = Date.parse('2026-12-23T02:30:09-05:00');
+    app.network.usQuote = usTencentQuote({last:'114',time:'2026-12-23 02:30:00',netchange:'-88'});
+    await app.evaluate('refreshQuotes()');
+    assert.match(app.document.querySelector('.daily-pnl').textContent, /\+\$40\.00/);
+    assert.match(app.document.querySelector('.us-quote-meta').textContent, /美股 2026-12-23.*隔夜.*02:30:00/);
+    const history = await app.evaluate('PnlHistory.exportData()');
+    assert.equal(history.snapshots.at(-1).positions[0].px, 110);
+  } finally { app.close(); }
+});
+
+test('during the pause a new HTTP response retains the visible price, source time and trading date', async () => {
+  const clock = {now:Date.parse('2026-12-22T19:59:50-05:00')};
+  const app = await open({state:usHoldingsState(), clock,
+    usQuote:usTencentQuote({last:'112',time:'2026-12-22 19:59:45'})});
+  try {
+    app.click('#btn-privacy');
+    const header = app.document.querySelector('.pagehead .sub').textContent.split(' · ').at(-1);
+    for (const minute of ['15','45']) {
+      clock.now = Date.parse(`2026-12-22T20:${minute}:59-05:00`);
+      app.network.usQuote = usTencentQuote({last:'119',time:'2026-12-22 20:01:00'});
+      await app.evaluate('refreshQuotes()');
+      assert.match(app.document.querySelector('.pr-px').textContent, /112\.00/);
+      assert.match(app.document.querySelector('.daily-pnl').textContent, /\+\$120\.00/);
+      assert.match(app.document.querySelector('.us-quote-meta').textContent, /美股 2026-12-22.*19:59:45.*暂停/);
+      assert.equal(app.document.querySelector('.pagehead .sub').textContent.split(' · ').at(-1), header);
+    }
+  } finally { app.close(); }
+});
+
+test('a holiday evening does not open an overnight session for the closed trade date', async () => {
+  const clock = {now:Date.parse('2026-12-24T21:10:10-05:00')};
+  const app = await open({state:usHoldingsState(), clock,
+    usQuote:usTencentQuote({last:'125',time:'2026-12-24 21:10:00'})});
+  try {
+    assert.match(app.document.querySelector('.pr-px').textContent, /110\.00/);
+    assert.doesNotMatch(app.document.querySelector('.us-quote-meta').textContent, /2026-12-25/);
   } finally { app.close(); }
 });
