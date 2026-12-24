@@ -68,7 +68,7 @@ async function loadQuote(db, date, {tc, ticker, summary}, key) {
   return verified.meta.changes ? {status: 'progress', phase: 'quote-confirmed'} : {status: 'pending', reason: 'price-conflict'};
 }
 
-async function runDay(db, account, date, closeAt, fxDate, tick, key) {
+async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, tick, key) {
   if (await read(db, "SELECT 1 FROM gt_daily WHERE account=? AND date=? AND status='confirmed'", account, date)) {
     return {status: 'already-confirmed'};
   }
@@ -83,13 +83,16 @@ async function runDay(db, account, date, closeAt, fxDate, tick, key) {
       (position.shares && !position.ticker))) return {status: 'pending', reason: 'unsupported-instrument'};
     if (positions.length) {
       const rate = await read(db, `SELECT 1 FROM gt_rates WHERE date=?
-        AND json_extract(payload,'$.asOfDate')=? AND json_extract(payload,'$.basis')='ECB_REFERENCE'`, date, fxDate);
-      if (!rate) return loadFx(db, date, fxDate, tick);
+        AND json_extract(payload,'$.asOfDate')=? AND json_extract(payload,'$.basis')='ECB_REFERENCE'`, date, fxAsOfDate);
+      if (!rate) return loadFx(db, date, fxAsOfDate, tick);
       const quote = positions.find(position => position.shares && !position.ready);
-      if (quote) return loadQuote(db, date, quote, key);
+      if (quote) {
+        if (tick < quotesOpenAt) return {status: 'pending', reason: 'quote-window'};
+        return loadQuote(db, date, quote, key);
+      }
     }
   }
-  return dailyStep(db, account, date, {closeAt, fxAsOfDate: fxDate});
+  return dailyStep(db, account, date, {closeAt, fxAsOfDate});
 }
 
 export default {
@@ -118,7 +121,10 @@ export default {
         const closeAt = marketCloseAt(date, 'us', session.close_et);
         if (closeAt > tick) return {status: 'idle'};
         if (!validDate(session.fx_date)) return {status: 'pending', reason: 'calendar'};
-        result = await runDay(db, account, date, closeAt, session.fx_date, tick, env.MASSIVE_API_KEY);
+        // New York has the same UTC offset at the session close and at 20:15 on that date.
+        const easternToUtc = closeAt - Date.parse(date + 'T' + session.close_et + ':00Z');
+        const quotesOpenAt = Date.parse(date + 'T20:15:00Z') + easternToUtc;
+        result = await runDay(db, account, date, {closeAt, fxAsOfDate: session.fx_date, quotesOpenAt}, tick, env.MASSIVE_API_KEY);
       }
       if (['closed', 'confirmed', 'already-confirmed'].includes(result.status)) {
         const nextDate = new Date(start + day).toISOString().slice(0, 10);
