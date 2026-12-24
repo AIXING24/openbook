@@ -555,21 +555,25 @@ test('a fresh quote after New York midnight stays in the same overnight trade da
   } finally { app.close(); }
 });
 
-test('during the pause a new HTTP response retains the visible price, source time and trading date', async () => {
+test('during the pause a verified 20:01 quote cannot replace the existing display quote or cache', async () => {
   const clock = {now:Date.parse('2026-12-22T19:59:50-05:00')};
   const app = await open({state:usHoldingsState(), clock,
     usQuote:usTencentQuote({last:'112',time:'2026-12-22 19:59:45'})});
   try {
     app.click('#btn-privacy');
     const header = app.document.querySelector('.pagehead .sub').textContent.split(' · ').at(-1);
+    const cached = app.window.localStorage.getItem('cj.us-display-quotes.v1');
+    assert.ok(cached);
     for (const minute of ['15','45']) {
       clock.now = Date.parse(`2026-12-22T20:${minute}:59-05:00`);
-      app.network.usQuote = usTencentQuote({last:'119',time:'2026-12-22 20:01:00'});
+      app.network.usQuote = usTencentQuote({last:'119',time:'2026-12-22 20:01:00',netchange:'9'});
       await app.evaluate('refreshQuotes()');
       assert.match(app.document.querySelector('.pr-px').textContent, /112\.00/);
+      assert.equal(app.document.querySelector('.sum .big').textContent.trim(), '$1,120.00');
       assert.match(app.document.querySelector('.daily-pnl').textContent, /\+\$120\.00/);
       assert.match(app.document.querySelector('.us-quote-meta').textContent, /美股 2026-12-22.*19:59:45.*暂停/);
       assert.equal(app.document.querySelector('.pagehead .sub').textContent.split(' · ').at(-1), header);
+      assert.equal(app.window.localStorage.getItem('cj.us-display-quotes.v1'), cached);
     }
   } finally { app.close(); }
 });
@@ -584,7 +588,7 @@ test('a holiday evening does not open an overnight session for the closed trade 
   } finally { app.close(); }
 });
 
-test('opening for the first time during the pause uses the verified final after-hours quote and its original time', async () => {
+test('opening during the pause without a display cache uses a verified 20:01 quote and its source time', async () => {
   const clock = {now:Date.parse('2026-12-22T20:45:10-05:00')};
   const app = await open({state:usHoldingsState(), clock,
     usQuote:usTencentQuote({last:'112',time:'2026-12-22 20:01:00',netchange:'2'})});
@@ -593,6 +597,9 @@ test('opening for the first time during the pause uses the verified final after-
     assert.equal(app.document.querySelector('.sum .big').textContent.trim(), '$1,120.00');
     assert.match(app.document.querySelector('.daily-pnl').textContent, /\+\$120\.00/);
     assert.match(app.document.querySelector('.us-quote-meta').textContent, /美股 2026-12-22.*盘后.*20:01:00.*暂停/);
+    const cached = JSON.parse(app.window.localStorage.getItem('cj.us-display-quotes.v1'))['usNVDA.OQ'];
+    assert.equal(cached.px, 112);
+    assert.equal(cached.sourceAt, Date.parse('2026-12-22T20:01:00-05:00'));
   } finally { app.close(); }
 });
 

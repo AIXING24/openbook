@@ -197,8 +197,7 @@ function regularUsQuote(q) {
   return {px, prev: +q[4] || px, open: +q[5] || 0, hi: +q[33] || 0, lo: +q[34] || 0,
     chg: +q[31] || 0, pct: +q[32] || 0, name: q[1] || '', sourceAt: parseUsSourceTime(q[30])};
 }
-function usDisplayCandidate(response, regular, now) {
-  const market = usMarketAt(now);
+function usDisplayCandidate(response, regular, now, market) {
   const extended = response.pandata;
   const extAt = parseUsSourceTime(extended?.time, extended?.season ?? '');
   const extMarket = extAt === null ? null : usMarketAt(extAt);
@@ -250,7 +249,10 @@ function updateUsQuote(tc, response) {
   const {sourceAt, ...historyQuote} = regular;
   quotes[tc] = {...historyQuote, ts: now};
   const current = usDisplayQuotes[tc];
-  const selected = usDisplayCandidate(response, regular, now);
+  const market = usMarketAt(now);
+  // During the pause, a trusted final quote can fill an empty display cache.
+  if (current && market.session === 'paused') return {updatedAt: null};
+  const selected = usDisplayCandidate(response, regular, now, market);
   if (!selected || current && selected.sourceAt <= current.sourceAt) return {updatedAt: null};
   usDisplayQuotes[tc] = selected;
   lsSet('cj.us-display-quotes.v1', usDisplayQuotes);
