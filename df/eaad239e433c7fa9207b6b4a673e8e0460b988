@@ -1,0 +1,20 @@
+docs/backend/personal-us-eod-live-20-15-v0.3.6.md
+  s_f77094b140ca1b::t_f65e10905e6bfd 9
+  s_f77094b140ca1b::t_a048fb4b2d5e9f 1-8,10-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "dfeaad239e433c7fa9207b6b4a673e8e0460b988",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
