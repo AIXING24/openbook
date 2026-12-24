@@ -1,0 +1,21 @@
+parts/data.js
+  s_f77094b140ca1b::t_624fd37163dd44 206-220,222
+index.html
+  s_f77094b140ca1b::t_624fd37163dd44 901-915,917
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "c52c23e52bdf265fc6f19bce2ffee6ca5c79b9ab",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
