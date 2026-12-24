@@ -1,0 +1,25 @@
+backend/us-eod-worker.mjs
+  s_f77094b140ca1b::t_42d319a165c587 71,86-87,89-92,95,124-127
+docs/backend/personal-us-eod.md
+  s_f77094b140ca1b::t_8ef7cc27de3be1 7
+backend/tests/us-eod.test.mjs
+  s_f77094b140ca1b::t_9bb2263046ce1f 61-85
+  s_f77094b140ca1b::t_b512ba48bfe468 92-95,102
+  s_f77094b140ca1b::t_8b37e665e13c02 19,23,26,31,34-35,37,39,44-52,54-60,86-89,112-117,128,130-134,151,153-207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "8ea529edf62ecb507163b0d76f7eb69ff34b3f3d",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
