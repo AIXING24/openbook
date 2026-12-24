@@ -898,12 +898,25 @@ function usDisplayCandidate(response, regular, now) {
   const extAt = parseUsSourceTime(extended?.time, extended?.season ?? '');
   const extMarket = extAt === null ? null : usMarketAt(extAt);
   const regularTime = regular.sourceAt === null ? null : usClockParts(regular.sourceAt);
-  const extType = extMarket?.session;
+  const closeMinute = regularTime && (usEarlyCloseDates.has(regularTime.date) ? 780 : 960);
+  const sourceTime = extAt === null ? null : usClockParts(extAt);
+  // Tencent's sampled frozen after-hours response uses 20:01:00 ET.
+  // Accept that marker only when the regular close and the implied extended reference agree.
+  const frozenAfterHours = extended?.tag === 'after' && sourceTime?.time === '20:01:00' &&
+    extMarket?.date === regularTime?.date && extMarket?.session === 'paused' && closeMinute === 960 &&
+    regularTime.minute === closeMinute &&
+    sameUsPrice(regular.px, response.k?.find(row => row.d === regularTime.date)?.c) &&
+    sameUsPrice(regular.px, +extended.last - +extended.netchange);
+  const extType = frozenAfterHours ? 'afterHours' : extMarket?.session;
+  const awaitingNewTradeDate = market.session === 'overnight' || market.session === 'premarket';
+  const mayKeepAfterHours = extType === 'afterHours' && (
+    market.session === 'paused' && extMarket.date === market.date ||
+    awaitingNewTradeDate && extMarket.date === usPreviousTradingDay(market.date) ||
+    market.session === 'closed' && extMarket.date === regularTime?.date);
   const useExtended = extAt !== null && extAt <= now && positivePrice(+extended.last) &&
-    extMarket.date === market.date && (extType === market.session || market.session === 'paused' && extType === 'afterHours') &&
+    (extMarket.date === market.date && extType === market.session || mayKeepAfterHours) &&
     (extType === 'premarket' && extended.tag === 'before' ||
       (extType === 'overnight' || extType === 'afterHours') && extended.tag === 'after');
-  const closeMinute = regularTime && (usEarlyCloseDates.has(regularTime.date) ? 780 : 960);
   const validRegular = regularTime && regular.sourceAt <= now && usTradingDay(regularTime.date) &&
     regularTime.minute >= 570 && regularTime.minute <= closeMinute;
   if (!useExtended && !validRegular) return null;
@@ -932,7 +945,6 @@ function updateUsQuote(tc, response) {
   const {sourceAt, ...historyQuote} = regular;
   quotes[tc] = {...historyQuote, ts: now};
   const current = usDisplayQuotes[tc];
-  if (current && ['paused', 'closed'].includes(usMarketAt(now).session)) return {updatedAt: null};
   const selected = usDisplayCandidate(response, regular, now);
   if (!selected || current && selected.sourceAt <= current.sourceAt) return {updatedAt: null};
   usDisplayQuotes[tc] = selected;
