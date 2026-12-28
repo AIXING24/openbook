@@ -10,8 +10,8 @@ const minute = 60_000;
 const day = 86_400_000;
 const ecb = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A';
 
-async function sourceText(url, limit, headers) {
-  const response = await fetch(url, {headers, redirect: 'manual', signal: AbortSignal.timeout(8_000)});
+async function sourceText(fetchSource, url, limit, headers) {
+  const response = await fetchSource(url, {headers, redirect: 'manual', signal: AbortSignal.timeout(8_000)});
   if (!response.ok) {
     await response.body?.cancel();
     throw Error('Daily input unavailable');
@@ -19,11 +19,11 @@ async function sourceText(url, limit, headers) {
   return boundedSourceText(response, limit);
 }
 
-async function loadFx(db, date, referenceDate, now) {
+async function loadFx(db, date, referenceDate, now, fetchSource) {
   let reference;
   try {
     const url = ecb + '?startPeriod=' + referenceDate + '&endPeriod=' + referenceDate + '&format=csvdata';
-    reference = ecbReferenceRates(await sourceText(url, 24_000), {date: referenceDate, observedAt: now});
+    reference = ecbReferenceRates(await sourceText(fetchSource, url, 24_000), {date: referenceDate, observedAt: now});
   } catch {
     return {status: 'pending', reason: 'fx'};
   }
@@ -32,13 +32,13 @@ async function loadFx(db, date, referenceDate, now) {
   return {status: 'progress', phase: 'fx'};
 }
 
-async function loadQuote(db, date, {tc, ticker, summary}, key) {
+async function loadQuote(db, date, {tc, ticker, summary}, key, fetchSource) {
   const context = {ticker, from: date, through: date};
   const kind = summary ? 'history' : 'summary';
   let payload;
   try {
     const {path} = massiveProbeRequests(context).find(request => request.kind === kind);
-    payload = JSON.parse(await sourceText('https://api.massive.com' + path, 16_384, {authorization: 'Bearer ' + key}));
+    payload = JSON.parse(await sourceText(fetchSource, 'https://api.massive.com' + path, 16_384, {authorization: 'Bearer ' + key}));
   } catch {
     return {status: 'pending', reason: 'quotes'};
   }
@@ -68,7 +68,7 @@ async function loadQuote(db, date, {tc, ticker, summary}, key) {
   return verified.meta.changes ? {status: 'progress', phase: 'quote-confirmed'} : {status: 'pending', reason: 'price-conflict'};
 }
 
-async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, tick, key) {
+async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, tick, key, fetchSource) {
   if (await read(db, "SELECT 1 FROM gt_daily WHERE account=? AND date=? AND status='confirmed'", account, date)) {
     return {status: 'already-confirmed'};
   }
@@ -84,55 +84,58 @@ async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, ti
     if (positions.length) {
       const rate = await read(db, `SELECT 1 FROM gt_rates WHERE date=?
         AND json_extract(payload,'$.asOfDate')=? AND json_extract(payload,'$.basis')='ECB_REFERENCE'`, date, fxAsOfDate);
-      if (!rate) return loadFx(db, date, fxAsOfDate, tick);
+      if (!rate) return loadFx(db, date, fxAsOfDate, tick, fetchSource);
       const quote = positions.find(position => position.shares && !position.ready);
       if (quote) {
         if (tick < quotesOpenAt) return {status: 'pending', reason: 'quote-window'};
-        return loadQuote(db, date, quote, key);
+        return loadQuote(db, date, quote, key, fetchSource);
       }
     }
   }
   return dailyStep(db, account, date, {closeAt, fxAsOfDate});
 }
 
-export default {
-  async scheduled(controller, env) {
-    const account = env.US_EOD_ACCOUNT;
-    const tick = controller.scheduledTime;
-    const now = Date.now();
-    if (env.US_EOD_ENABLED !== '1' || !account || !/^[A-Za-z0-9_-]{16,256}$/.test(env.MASSIVE_API_KEY ?? '') ||
-        !Number.isSafeInteger(tick) || tick < 0 || tick > now) return {status: 'disabled'};
-    const db = env.DB;
-    // A repeated tick is a no-op. An interrupted invocation relinquishes its claim by expiration.
-    const target = await read(db, `UPDATE gt_us_eod_target SET last_tick=?,lease_until=? WHERE account=?
-      AND (last_tick IS NULL OR last_tick<?) AND lease_until<=?
-      AND EXISTS(SELECT 1 FROM gt_accounts WHERE id=? AND generation IS NOT NULL) RETURNING next_date`,
-    tick, now + 2 * minute, account, tick, now, account);
-    if (!target) return {status: 'idle'};
-    try {
-      const date = target.next_date;
-      if (!validDate(date)) return {status: 'pending', reason: 'calendar'};
-      const start = Date.parse(date + 'T00:00:00Z');
-      if (tick < start) return {status: 'idle'};
-      const session = await read(db, 'SELECT close_et,fx_date FROM gt_us_eod_calendar WHERE date=?', date);
-      if (!session) return {status: 'pending', reason: 'calendar'};
-      let result = {status: 'closed'};
-      if (session.close_et !== null) {
-        const closeAt = marketCloseAt(date, 'us', session.close_et);
-        if (closeAt > tick) return {status: 'idle'};
-        if (!validDate(session.fx_date)) return {status: 'pending', reason: 'calendar'};
-        // New York has the same UTC offset at the session close and at 20:15 on that date.
-        const easternToUtc = closeAt - Date.parse(date + 'T' + session.close_et + ':00Z');
-        const quotesOpenAt = Date.parse(date + 'T20:15:00Z') + easternToUtc;
-        result = await runDay(db, account, date, {closeAt, fxAsOfDate: session.fx_date, quotesOpenAt}, tick, env.MASSIVE_API_KEY);
-      }
-      if (['closed', 'confirmed', 'already-confirmed'].includes(result.status)) {
-        const nextDate = new Date(start + day).toISOString().slice(0, 10);
-        await run(db, 'UPDATE gt_us_eod_target SET next_date=? WHERE account=? AND last_tick=?', nextDate, account, tick);
-      }
-      return result;
-    } finally {
-      await run(db, 'UPDATE gt_us_eod_target SET lease_until=0 WHERE account=? AND last_tick=?', account, tick);
+export async function runUsEodTick(controller, env, {now, fetchSource}) {
+  const account = env.US_EOD_ACCOUNT;
+  const tick = controller.scheduledTime;
+  if (env.US_EOD_ENABLED !== '1' || !account || !/^[A-Za-z0-9_-]{16,256}$/.test(env.MASSIVE_API_KEY ?? '') ||
+      !Number.isSafeInteger(tick) || tick < 0 || tick > now) return {status: 'disabled'};
+  const db = env.DB;
+  // A repeated tick is a no-op. An interrupted invocation relinquishes its claim by expiration.
+  const target = await read(db, `UPDATE gt_us_eod_target SET last_tick=?,lease_until=? WHERE account=?
+    AND (last_tick IS NULL OR last_tick<?) AND lease_until<=?
+    AND EXISTS(SELECT 1 FROM gt_accounts WHERE id=? AND generation IS NOT NULL) RETURNING next_date`,
+  tick, now + 2 * minute, account, tick, now, account);
+  if (!target) return {status: 'idle'};
+  try {
+    const date = target.next_date;
+    if (!validDate(date)) return {status: 'pending', reason: 'calendar'};
+    const start = Date.parse(date + 'T00:00:00Z');
+    if (tick < start) return {status: 'idle'};
+    const session = await read(db, 'SELECT close_et,fx_date FROM gt_us_eod_calendar WHERE date=?', date);
+    if (!session) return {status: 'pending', reason: 'calendar'};
+    let result = {status: 'closed'};
+    if (session.close_et !== null) {
+      const closeAt = marketCloseAt(date, 'us', session.close_et);
+      if (closeAt > tick) return {status: 'idle'};
+      if (!validDate(session.fx_date)) return {status: 'pending', reason: 'calendar'};
+      // New York has the same UTC offset at the session close and at 20:15 on that date.
+      const easternToUtc = closeAt - Date.parse(date + 'T' + session.close_et + ':00Z');
+      const quotesOpenAt = Date.parse(date + 'T20:15:00Z') + easternToUtc;
+      result = await runDay(db, account, date, {closeAt, fxAsOfDate: session.fx_date, quotesOpenAt}, tick, env.MASSIVE_API_KEY, fetchSource);
     }
+    if (['closed', 'confirmed', 'already-confirmed'].includes(result.status)) {
+      const nextDate = new Date(start + day).toISOString().slice(0, 10);
+      await run(db, 'UPDATE gt_us_eod_target SET next_date=? WHERE account=? AND last_tick=?', nextDate, account, tick);
+    }
+    return result;
+  } finally {
+    await run(db, 'UPDATE gt_us_eod_target SET lease_until=0 WHERE account=? AND last_tick=?', account, tick);
+  }
+}
+
+export default {
+  scheduled(controller, env) {
+    return runUsEodTick(controller, env, {now: Date.now(), fetchSource: fetch});
   }
 };

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {runtime} from './runtime.mjs';
+import {runStageFaultTick, stageFaultSchema} from '../diagnostics/us-eod-stage-faults.mjs';
 
 const oldDate = '2026-11-25';
 const missedDate = '2026-11-27';
@@ -205,3 +206,72 @@ for (const [scenario, date, closeEt, closeUtc, quoteOpenUtc] of quoteWindows) {
     assert.deepEqual(await publications(), [{date}]);
   });
 }
+
+test('stage faults trigger with a 27-second Cron offset, resume from the summary, and publish once per day', async context => {
+  const previous = {...prior, date: '2026-12-16'};
+  const dates = ['2026-12-17', '2026-12-18', '2026-12-21'];
+  const {db, history, publications} = await openFixture(context, () => {
+    throw Error('Unexpected outbound request');
+  }, {
+    previous, firstDate: dates[0],
+    calendar: [...dates.map(date => [date, '16:00', date]), ['2026-12-19', null, null], ['2026-12-20', null, null]]
+  });
+  await db.prepare(stageFaultSchema).run();
+  const env = {DB: db, VALIDATION_MODE: 'mock-only', PILOT_STAGE_FAULTS: 'isolated-synthetic-only',
+    US_EOD_ACCOUNT: 'alice', US_EOD_ENABLED: '1', MASSIVE_API_KEY: 'synthetic-source-key'};
+  const fetchFixture = input => {
+    const url = new URL(input);
+    if (url.hostname === 'data-api.ecb.europa.eu') {
+      return new Response(csv(url.searchParams.get('startPeriod')));
+    }
+    assert.equal(url.hostname, 'api.massive.com');
+    const date = url.pathname.split('/').at(-1);
+    assert.ok(dates.includes(date));
+    return url.pathname.startsWith('/v1/open-close/')
+      ? Response.json({status: 'OK', symbol: 'NVDA', from: date, open: 115, low: 100, high: 140, close: 120})
+      : Response.json({status: 'OK', ticker: 'NVDA', adjusted: false, resultsCount: 1,
+        results: [{t: Date.parse(date + 'T02:00:00Z'), o: 115, l: 100, h: 140, c: 120}]});
+  };
+  const minute = 60_000;
+  // The first slot is absent. All delivered ticks have the observed platform offset.
+  const first = Date.parse('2026-12-22T03:01:27Z');
+  const controller = timestamp => ({scheduledTime: timestamp, cron: '* * * * *'});
+  const dependencies = timestamp => ({clock: () => timestamp + 250, fetchFixture});
+  const tick = timestamp => runStageFaultTick(controller(timestamp), env, dependencies(timestamp));
+  await assert.rejects(runStageFaultTick(controller(first), {...env, PILOT_STAGE_FAULTS: undefined},
+    dependencies(first)), /Isolated US end-of-day fault rehearsal required/);
+
+  const oldPoint = {...previous, status: 'confirmed'};
+  const skipped = {result: {status: 'injected'}, fault: 'skipped'};
+  assert.deepEqual(await tick(first), skipped);
+  assert.deepEqual(await tick(first), skipped);
+  assert.equal((await db.prepare("SELECT last_tick FROM gt_us_eod_target WHERE account='alice'").first()).last_tick, null);
+  assert.deepEqual(await history(), [oldPoint]);
+
+  const runs = [];
+  for (let n = 1; n <= 42; n++) {
+    const timestamp = first + n * minute;
+    runs.push({timestamp, ...await tick(timestamp)});
+    assert.deepEqual((await history())[0], oldPoint);
+  }
+  const fxFailure = runs.findIndex(run => run.fault === 'fx-unavailable');
+  assert.deepEqual(runs[fxFailure].result, {status: 'pending', reason: 'fx'});
+  assert.equal(runs[fxFailure + 1].result.phase, 'fx');
+  const abandoned = runs.findIndex(run => run.fault === 'abandoned-lease');
+  assert.equal(runs[abandoned].result.phase, 'quote-summary');
+  assert.deepEqual(runs[abandoned + 1].result, {status: 'idle'});
+  assert.equal(runs[abandoned + 2].result.phase, 'quote-confirmed');
+  assert.equal(runs[abandoned + 2].timestamp - runs[abandoned].timestamp, 2 * minute);
+
+  const faultCounts = await db.prepare('SELECT kind,count(*) AS n FROM eod_stage_faults GROUP BY kind ORDER BY kind').all();
+  assert.deepEqual(faultCounts.results, [
+    {kind: 'abandoned-lease', n: 1}, {kind: 'fx-unavailable', n: 1},
+    {kind: 'skipped', n: 1}, {kind: 'source-unavailable', n: 3}
+  ]);
+  const points = await history();
+  assert.deepEqual(points.map(point => point.date), [previous.date, ...dates]);
+  assert.ok(points.slice(1).every(point => point.positions[0].px === 120));
+  assert.deepEqual(await tick(first), skipped);
+  assert.deepEqual(await history(), points);
+  assert.deepEqual(await publications(), dates.map(date => ({date})));
+});
