@@ -1,0 +1,25 @@
+backend/diagnostics/us-eod-stage-faults.mjs
+  s_f77094b140ca1b::t_5afe62ebc293e1 1-67
+backend/tests/us-eod.test.mjs
+  s_f77094b140ca1b::t_f5cda1f59c150a 6,209-277
+docs/backend/personal-us-eod-free-rehearsal-plan.md
+  s_f77094b140ca1b::t_f5cda1f59c150a 41-42
+backend/us-eod-worker.mjs
+  s_f77094b140ca1b::t_5afe62ebc293e1 13-14,22,26,35,41,71,87,91,98-129,131-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "5b0d23404ebcabddfbbd71d8d0f918809427ad85",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
