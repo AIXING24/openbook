@@ -26,9 +26,34 @@ export async function ledgerRoute(request,env,account) {
   if(path==='/history' && request.method==='GET'){
     const after=url.searchParams.get('after')||'';
     if(after && !validDate(after))return response({error:'Invalid history cursor'},422);
+    const migratedOnly=url.searchParams.get('source')==='migrated';
     // Version and points come from one query, so a concurrent retroactive
     // edit cannot pair an old revision with newly invalidated history.
-    const row=await read(db,`SELECT json_object('revision',a.revision,'next',COALESCE((SELECT max(date) FROM (SELECT date FROM gt_daily WHERE account=a.id AND date>? ORDER BY date LIMIT 20)),?),'points',json((SELECT COALESCE(json_group_array(json_set(payload,'$.status',status)),'[]') FROM (SELECT payload,status FROM gt_daily WHERE account=a.id AND date>? ORDER BY date LIMIT 20)))) payload FROM gt_accounts a WHERE a.id=?`,after,after,after,account);
+    const row=await read(db,`WITH owner AS (SELECT id,generation,revision FROM gt_accounts WHERE id=?),
+      migrated AS (
+        SELECT json_extract(p.payload,'$.value.date') date,json_extract(p.payload,'$.value') payload
+        FROM owner a JOIN gt_parts p ON p.generation=a.generation AND p.kind='legacy-snapshot'
+        WHERE json_extract(p.payload,'$.value.date')>?
+      ), page AS (
+        SELECT d.date,d.payload,d.status FROM owner a JOIN gt_daily d ON d.account=a.id
+        WHERE NOT ? AND d.date>?
+        UNION ALL
+        SELECT m.date,m.payload,'legacy' FROM migrated m
+        WHERE ? OR NOT EXISTS(SELECT 1 FROM gt_daily d WHERE d.account=? AND d.date=m.date)
+        ORDER BY date LIMIT 20
+      ) SELECT json_object('revision',a.revision,'next',COALESCE((SELECT max(date) FROM page),?),
+        'points',json((SELECT json_group_array(json_set(payload,'$.status',status)) FROM page))) payload FROM owner a`,
+    account,after,+migratedOnly,after,+migratedOnly,account,after);
+    if (migratedOnly && !after && row) {
+      const original=await read(db,`SELECT p.payload FROM gt_accounts a JOIN gt_parts p ON p.generation=a.generation
+        WHERE a.id=? AND p.kind='legacy-header'`,account);
+      const ledger=original ? await read(db,`SELECT json_group_array(json(value)) payload FROM (
+        SELECT j.value FROM gt_accounts a JOIN gt_parts p ON p.generation=a.generation AND p.kind='legacy-ledger',json_each(p.payload,'$.rows') j
+        WHERE a.id=? ORDER BY p.number,CAST(j.key AS INTEGER))`,account) : null;
+      return response({...JSON.parse(row.payload),original:original ? {
+        anchor:JSON.parse(original.payload).value.anchor??null,ledger:JSON.parse(ledger.payload)
+      } : null});
+    }
     return row?jsonText(row.payload):response({revision:0,next:after,points:[]});
   }
   if(path==='/state' && request.method==='GET'){
@@ -44,5 +69,11 @@ export async function ledgerRoute(request,env,account) {
     return row?jsonText(row.payload):response({revision:0,next:after,trades:[]});
   }
   if(path==='/operation' && request.method==='POST'){const r=await operation(db,account,b);return response(r.body,r.status);}
+  if(path==='/operation' && request.method==='GET'){
+    const id=url.searchParams.get('id');
+    if(!id || id.length>200)return response({error:'Invalid operation ID'},422);
+    const receipt=await read(db,'SELECT revision,hash FROM gt_operations WHERE account=? AND id=?',account,id);
+    return response({receipt:receipt??null});
+  }
   return response({error:'Unknown route'},404);
 }

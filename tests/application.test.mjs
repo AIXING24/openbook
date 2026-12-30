@@ -5,6 +5,8 @@ import vm from 'node:vm';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { IDBFactory } from 'fake-indexeddb';
 import * as echarts from 'echarts';
+import { cloudSync } from '../client/sync.mjs';
+import { indexedDbStore } from '../client/indexeddb-store.mjs';
 
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
@@ -434,6 +436,44 @@ test('export includes complete history; import validates then restores both stor
     assert.equal(app.evaluate('PnlHistory.state.snapshots.length'), 1);
     assert.throws(() => app.evaluate('prepareImport({v:1,trades:[null]})'));
   } finally { app.close(); }
+});
+
+test('a local rollback backup restores synced and pending trades exactly once, including after reload', async () => {
+  const database=new IDBFactory();
+  const app=await open({database});
+  const store=indexedDbStore({indexedDB:database});
+  let reopened;
+  try{
+    app.click('#tabs button[data-view="set"]');
+    await app.evaluate('doExport()');
+    const {pnlHistory: original,...frozen}=JSON.parse(app.document.querySelector('#exp-ta').value);
+    const identityKey='synthetic-rollback';
+    const synced={...frozen.trades[0],id:'synced',date:'2026-11-13'};
+    const pending={...frozen.trades[0],id:'pending',date:'2026-11-14'};
+    const initial={generation:'synthetic-import',revision:1,state:frozen};
+    const latest={...initial,revision:2,state:{...frozen,trades:[...frozen.trades,synced]}};
+    const sync=cloudSync({store,identityKey,api:{identityKey,readSnapshot:async()=>latest,readMigratedHistory:async()=>original,
+      readOperationReceipt:async()=>null,operation:async()=>{throw Error('Link failed before commit');}}});
+    await sync.initialize(initial);
+    await sync.enqueue({kind:'upsert-trade',trade:pending},{id:'pending-op'});
+    assert.equal((await sync.flush()).mode,'offline');
+    app.window.rollbackBackup=await sync.exportLocalBackup();
+    const restore=`(async()=>{
+      const prepared=prepareImport(rollbackBackup);
+      return restoreDataset(prepared.state,prepared.history);
+    })()`;
+    for(let attempt=0;attempt<2;attempt++)assert.equal(await app.evaluate(restore),true);
+    const saved=JSON.parse(app.window.localStorage.getItem('cj.v1'));
+    assert.deepEqual(saved.trades.map(trade=>trade.id),['fixture','synced','pending']);
+    assert.equal(app.window.localStorage.getItem('cj.pnl-restore.v1'),null);
+    app.close();
+    reopened=await open({state:saved,database});
+    assert.deepEqual(copy(reopened.window.__cj.S.trades),saved.trades);
+    assert.deepEqual(copy(await reopened.evaluate('PnlHistory.exportData()')).snapshots,original.snapshots);
+  }finally{
+    if(reopened)reopened.close();else app.close();
+    await store.close();
+  }
 });
 
 test('legacy imports and confirmed clear remove history; cancellation leaves it intact', async () => {

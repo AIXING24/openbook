@@ -77,7 +77,11 @@ test('Native Workerd binds cloud ledgers and durable queues to authenticated ide
     const largeApi=ledgerApi({endpoint:origin,identityKey:session.identityKey,getSession:()=>session,fetch:network});
     const large=await largeApi.readSnapshot();assert.equal(large.state.trades.length,45);
     const writes=Array.from({length:25},(_,i)=>{const date='2026-10-'+String(i+1).padStart(2,'0');return db.prepare('INSERT INTO gt_daily VALUES(?,?,?,?,?)').bind('email:'+largeId,date,1,'confirmed',JSON.stringify({date,amounts:{USD:{realized:10,unrealized:20}}}));});await db.batch(writes);
-    const history=await largeApi.readHistory(large.revision);assert.equal(history.length,25);assert.equal((await bobApi.readHistory(1)).length,0);
+    const history=await largeApi.readHistory(large.revision);
+    assert.equal(history.filter(point=>point.status==='confirmed').length,25);
+    assert.equal(history.filter(point=>point.status==='legacy').length,2);
+    assert.equal(new Set(history.map(point=>point.date)).size,27);
+    assert.equal((await bobApi.readHistory(1)).length,0);
     let mutate=true;const changing=ledgerApi({endpoint:origin,identityKey:session.identityKey,getSession:()=>session,fetch:async(url,options)=>{const response=await network(url,options);if(mutate&&url.includes('/trades?')){mutate=false;const result=await largeApi.operation({id:'pagination-change',kind:'delete-trade',tradeId:large.state.trades[0].id,expectedRevision:large.revision});assert.equal(result.status,200);}return response;}});
     await assert.rejects(changing.readSnapshot(),/changed during pagination/);
   });

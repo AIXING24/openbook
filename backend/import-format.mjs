@@ -1,6 +1,7 @@
 // Browser-side packing after existing prepareImport has validated the whole backup.
 export const digest = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('');
 export const tradeSignature = t => JSON.stringify([t.date,t.tc,t.mkt,t.cur,t.side,t.px,t.qty,t.fee||0,t.amt??null,t.ts||0]);
+export const operationDigest = b => digest(JSON.stringify({kind:b.kind,trade:b.trade,tradeId:b.tradeId,preferences:b.preferences}));
 export async function packImport(backup, prepared) {
   const {trades,...metadata}=prepared.state;
   const history=prepared.history;

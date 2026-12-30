@@ -30,8 +30,21 @@ async function historyRead(){
   if(!sync)return;
   try{
     const view=await sync.snapshot(),points=await api.readHistory(view.confirmedRevision);el('history').replaceChildren();
-    el('history-status').textContent=points.length?'以下是云端保存的模拟日终记录；失效记录等待重算。':'尚无日终点。此阶段先验证账本同步，日终调度将在下一阶段验收。';
-    for(const point of points){const p=document.createElement('p');p.textContent=point.date+' · '+(point.status==='confirmed'?'模拟已确认：$'+number(point.amounts.USD.realized+point.amounts.USD.unrealized):'待重算');el('history').append(p);}
+    el('history-status').textContent=points.length?'历史记录按日期显示，失效记录等待重算。':'尚无日终记录。';
+    for(const point of points){
+      const p=document.createElement('p');
+      const legacy=point.status==='legacy';
+      const usd=Object.entries(point.amounts??{}).reduce((total,[currency,amount])=>{
+        const native=amount.realized+amount.unrealized;
+        if(!native)return total;
+        if(currency==='USD')return total+native;
+        return point.rates?.USD && point.rates?.[currency] ? total+native*point.rates[currency]/point.rates.USD : NaN;
+      },point.amounts?0:NaN);
+      const amount=Number.isFinite(usd)?'$'+number(usd):'原汇率不足';
+      p.textContent=point.date+' · '+((point.status==='confirmed'||legacy)&&!point.invalidatedAt
+        ? (legacy?'迁移快照：':'模拟已确认：')+amount : legacy?'迁移快照 · 待重算':'待重算');
+      el('history').append(p);
+    }
   }catch{el('history').replaceChildren();el('history-status').textContent='日终记录暂时无法读取，账本同步状态见上方。';}
 }
 const action=async work=>{
@@ -52,7 +65,16 @@ el('trade-form').onsubmit=event=>{event.preventDefault();action(async()=>{
   const fields=new FormData(event.target),tc=fields.get('tc'),trade=normalizeTrade({id:crypto.randomUUID(),date:dateAt(Date.now()),tc,mkt:'us',name:'Mock stock '+(tc==='us100001'?1:2),cur:'USD',side:fields.get('side'),px:Number(fields.get('px')),qty:Number(fields.get('qty')),fee:0,broker:'Mock HSBC',note:'模拟数据',ts:Date.now()});
   await sync.enqueue({kind:'upsert-trade',trade});await render();await sync.flush();await render();
 });};
-el('export').onclick=()=>action(async()=>{const record=await sync.exportPending();const blob=new Blob([JSON.stringify({format:'GainTrace simulated pending edits',schema:1,record},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gaintrace-mock-pending.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+el('export').onclick=()=>action(async()=>download({format:'GainTrace simulated pending edits',schema:1,record:await sync.exportPending()},'gaintrace-mock-pending.json'));
+el('rollback-backup').onclick=()=>action(async()=>{
+  try{
+    download(await sync.exportLocalBackup(),'gaintrace-local-rollback.json');
+    el('sync-status').textContent='本地回滚备份已生成。请退出测试登录，再在本地账本导入备份。';
+  }catch{
+    el('sync-status').textContent='回滚备份未生成。请确认网络可用，且云端与待同步编辑没有冲突，再重试。';
+  }
+});
 window.addEventListener('online',()=>{if(sync)action(async()=>{await sync.flush();await render();});});
 window.addEventListener('focus',()=>{if(sync)action(()=>render());});
 try{

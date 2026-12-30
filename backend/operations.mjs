@@ -1,9 +1,9 @@
-import {digest,tradeSignature} from './import-format.mjs';
+import {operationDigest,tradeSignature} from './import-format.mjs';
 import {normalizeTrade,validMetadata,mockTrade} from './validation.mjs';
 import {read,statement as q} from './storage.mjs';
 export async function operation(db,account,b) {
   if(typeof b.id!=='string' || !b.id || b.id.length>200 || !Number.isInteger(b.expectedRevision) || !['upsert-trade','delete-trade','preferences'].includes(b.kind))return {status:422,body:{error:'Invalid operation'}};
-  const hash=await digest(JSON.stringify({kind:b.kind,trade:b.trade,tradeId:b.tradeId,preferences:b.preferences}));
+  const hash=await operationDigest(b);
   const prior=await read(db,'SELECT hash,revision FROM gt_operations WHERE account=? AND id=?',account,b.id);
   if(prior)return prior.hash===hash?{status:200,body:{duplicate:true,revision:prior.revision}}:{status:409,body:{error:'Operation ID reused'}};
   const a=await read(db,'SELECT generation,revision FROM gt_accounts WHERE id=?',account);

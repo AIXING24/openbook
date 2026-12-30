@@ -11,12 +11,13 @@ export function ledgerApi({endpoint,getSession,identityKey,fetch:fetcher=globalT
     return {status:response.status,body:value,text};
   };
   const read=async path=>{const reply=await request(path);if(reply.status!==200)throw Error('Ledger read failed: '+reply.status);return reply.body;};
-  const pages=async(path,field,revision,initial,maximum)=>{
+  const pages=async(path,field,revision,initial,maximum,query='',firstPage)=>{
     const rows=[];let cursor=initial;
     for(let n=0;n<maximum;n++){
-      const page=await read(path+'?after='+encodeURIComponent(cursor));
+      const page=await read(path+'?after='+encodeURIComponent(cursor)+query);
       if(page.revision!==revision)throw Error('Cloud changed during pagination; refresh again');
       if(!Array.isArray(page[field])||page[field].length>20)throw Error('Invalid page');
+      if(n===0)firstPage?.(page);
       rows.push(...page[field]);
       if(page[field].length<20)return rows;
       if(page.next<=cursor)throw Error('Invalid pagination cursor');cursor=page.next;
@@ -32,7 +33,16 @@ export function ledgerApi({endpoint,getSession,identityKey,fetch:fetcher=globalT
       if(after.revision!==meta.revision||after.generation!==meta.generation)throw Error('Cloud changed during pagination; refresh again');
       return {...meta,state:{...meta.state,trades}};
     },
-    readHistory:revision=>pages('/history','points',revision,'',20),
+    readHistory:revision=>pages('/history','points',revision,'',40),
+    async readMigratedHistory(revision){
+      let original;
+      const points=await pages('/history','points',revision,'',20,'&source=migrated',page=>{original=page.original;});
+      if(original===undefined || (!original && points.length))throw Error('Missing migrated history metadata');
+      return original && {...original,snapshots:points.map(({status,...point})=>point)};
+    },
+    async readOperationReceipt(id){
+      return (await read('/operation?id='+encodeURIComponent(id))).receipt;
+    },
     operation:body=>request('/operation',body),
   };
 }

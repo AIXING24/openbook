@@ -1,4 +1,5 @@
 import {normalizeTrade,validMetadata} from '../backend/validation.mjs';
+import {operationDigest,tradeSignature} from '../backend/import-format.mjs';
 const clone=value=>structuredClone(value);
 const paused=record=>['conflict','rejected'].includes(record.mode);
 const required=record=>{if(!record)throw Error('Cloud account not initialized');if(record.schema!==1)throw Error('Unsupported local cache schema');return record;};
@@ -42,6 +43,25 @@ function conflict(record,snapshot,reason) {
   record.mode='conflict';record.reason=reason;record.observedCloud=clone(snapshot);return record;
 }
 
+function target(state,operation) {
+  if(operation.kind==='preferences')return metadata(state);
+  const id=operation.trade?.id??operation.tradeId;
+  return state.trades.find(trade=>trade.id===id)??null;
+}
+
+function backupHistory(original,trades) {
+  const ledger=trades.map(trade=>({id:trade.id,date:trade.date,signature:tradeSignature(trade)}));
+  const before=new Map(original.ledger.map(row=>[row.id,row]));
+  const after=new Map(ledger.map(row=>[row.id,row]));
+  const changedDates=[];
+  for(const row of before.values())if(after.get(row.id)?.signature!==row.signature)changedDates.push(row.date);
+  for(const row of after.values())if(before.get(row.id)?.signature!==row.signature)changedDates.push(row.date);
+  const since=changedDates.sort()[0];
+  const preserve=point=>point && since && point.date>=since
+    ? {...point,invalidatedAt:[since,point.invalidatedAt].filter(Boolean).sort()[0]} : point;
+  return {schema:1,complete:true,snapshots:original.snapshots.map(preserve),anchor:preserve(original.anchor),ledger};
+}
+
 // The API is bound to the verified identity. Session tokens belong in that API,
 // never in this account record. A production API must load history separately.
 export function cloudSync({store,identityKey,api,makeId=()=>crypto.randomUUID()}) {
@@ -49,6 +69,35 @@ export function cloudSync({store,identityKey,api,makeId=()=>crypto.randomUUID()}
   let running;
   const mutate=reduce=>store.change(identityKey,record=>reduce(required(record)));
   const updateHead=(id,reduce)=>mutate(record=>record.queue[0]?.edit.id===id?reduce(record):record);
+  async function exportLocalBackup(){
+    if(running)throw Error('Wait for synchronization before exporting');
+    const record=required(await store.read(identityKey));
+    const latest=cloudSnapshot(await api.readSnapshot());
+    if(latest.generation!==record.confirmed.generation || latest.revision<record.confirmed.revision)
+      throw Error('Cloud ledger changed; verify the active ledger before exporting');
+    let expected=record.confirmed.state,state=latest.state;
+    for(const {edit:operation,wire} of record.queue){
+      const edited=apply(expected,operation);
+      const receipt=wire ? await api.readOperationReceipt(operation.id) : null;
+      if(receipt){
+        if(receipt.revision<=wire.expectedRevision || receipt.revision>latest.revision || receipt.hash!==await operationDigest(wire))
+          throw Error('Operation receipt changed; refresh before exporting');
+      }else{
+        const observed=JSON.stringify(target(state,operation));
+        if(observed!==JSON.stringify(target(expected,operation)) && observed!==JSON.stringify(target(edited,operation)))
+          throw Error('Cloud and pending edits conflict; review the affected record before exporting');
+        state=apply(state,operation);
+      }
+      expected=edited;
+    }
+    const original=await api.readMigratedHistory(latest.revision);
+    const check=cloudSnapshot(await api.readSnapshot());
+    const saved=required(await store.read(identityKey));
+    if(running || check.generation!==latest.generation || check.revision!==latest.revision ||
+      saved.confirmed.revision!==record.confirmed.revision || saved.confirmed.generation!==record.confirmed.generation ||
+      JSON.stringify(saved.queue)!==JSON.stringify(record.queue))throw Error('Ledger changed during export; retry');
+    return original ? {...state,pnlHistory:backupHistory(original,state.trades)} : state;
+  }
   const refreshRecord=(record,snapshot)=>{
     if(record.confirmed.generation!==snapshot.generation)return conflict(record,snapshot,'cloud-generation-changed');
     if(snapshot.revision<record.confirmed.revision)throw Error('Stale cloud read');
@@ -125,6 +174,7 @@ export function cloudSync({store,identityKey,api,makeId=()=>crypto.randomUUID()}
     // queue inside it, so concurrent local edits cannot disappear.
     async refresh(){const snapshot=cloudSnapshot(await api.readSnapshot());return view(await mutate(record=>refreshRecord(record,snapshot)));},
     flush({limit=20}={}){return running??=(flush(limit).finally(()=>{running=undefined;}));},
+    exportLocalBackup,
     exportPending:async()=>clone(required(await store.read(identityKey))),
   };
 }
