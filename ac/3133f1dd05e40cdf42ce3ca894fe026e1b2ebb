@@ -1,0 +1,25 @@
+docs/backend/personal-us-eod-local-cpu-v0.3.6.md
+  s_f77094b140ca1b::t_89f64367faab78 19-33
+backend/diagnostics/us-eod-cpu-spans.mjs
+  s_f77094b140ca1b::t_af9795ffa8e5bd 1-23
+backend/tests/us-eod-detached-audit.test.mjs
+  s_f77094b140ca1b::t_af9795ffa8e5bd 1-12
+backend/diagnostics/us-eod-detached-audit.mjs
+  s_f77094b140ca1b::t_af9795ffa8e5bd 1-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "ac3133f1dd05e40cdf42ce3ca894fe026e1b2ebb",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
