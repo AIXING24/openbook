@@ -1,0 +1,43 @@
+backend/ledger-routes.mjs
+  s_f77094b140ca1b::t_992c0fc2721cb6 29,32-56,72-77
+backend/ledger-page.mjs
+  s_f77094b140ca1b::t_33397a2f90c27f 2
+tests/application.test.mjs
+  s_f77094b140ca1b::t_8bb98172197381 8-9,441-454,457-458,460-476
+  s_f77094b140ca1b::t_79d7af7087c289 455-456,459
+backend/import-format.mjs
+  s_f77094b140ca1b::t_c291f1f1934650 4
+backend/operations.mjs
+  s_f77094b140ca1b::t_c291f1f1934650 1,6
+client/ledger-api.mjs
+  s_f77094b140ca1b::t_c291f1f1934650 14,17,20,36-45
+backend/tests/ledger-link.test.mjs
+  s_f77094b140ca1b::t_6adc857dbe0a94 80-84
+client/ledger-validation.mjs
+  s_f77094b140ca1b::t_f6749b260adace 33-36,38-41,43-47,68-77
+  s_f77094b140ca1b::t_79d7af7087c289 37,42
+client/ledger-test.html
+  s_f77094b140ca1b::t_f6749b260adace 12
+client/sync.mjs
+  s_f77094b140ca1b::t_c633a087274b87 2,46-64,72-100,177
+backend/tests/kinde-workerd.test.mjs
+  s_f77094b140ca1b::t_a25741fd075ff5 6,8,10,15,18,22-25,28-30,35-37,45-74,83-87,100-101
+  s_f77094b140ca1b::t_b902b42e732364 75-82
+  s_f77094b140ca1b::t_a65f0938c5908f 5,7,9,88-99,102-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "5424e5170f547fad4b42b3e00e447bd370a39c4b",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
