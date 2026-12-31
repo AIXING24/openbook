@@ -40,6 +40,7 @@ async function observationWindow(db,scope,expectedRunning){
     !calendar.every((row,index)=>epoch(row.date)===epoch(startDate)+index*dayMs)||
     jobs.length===154||sessions.length>3||sessions.at(-1)?.date!==endDate||sessions.some(s=>s.symbols.length>50))
     throw Error('Observation calendar or checkpoint unavailable');
+  if(target.next_date<startDate)throw Error('Observation window excludes the pending checkpoint');
 
   const knownDates=new Set(jobs.map(job=>job.date));
   const windowOpenAt=usQuotesOpenAt(endDate);
@@ -82,10 +83,10 @@ async function ledgerHealth(db,account,window){
     Promise.all(window.sessions.map(async ({date})=>{
       const [point,audit]=await Promise.all([
         visiblePoint(db,account,date,window.revision),
-        read(db,'SELECT count FROM gt_us_eod_publications WHERE account=? AND date=?',account,date),
+        read(db,'SELECT count,baseline_known FROM gt_us_eod_publications WHERE account=? AND date=?',account,date),
       ]);
-      // A pre-audit snapshot cannot establish single publication.
-      if(point?.status==='confirmed'&&!audit)throw Error('Publication evidence unavailable');
+      // A pre-audit snapshot cannot establish single publication, even after a rewrite.
+      if(point?.status==='confirmed'&&audit?.baseline_known!==1)throw Error('Publication evidence unavailable');
       return {date,pending:window.nextDate<=date,readable:point?.status==='confirmed',publicationCount:audit?.count??0};
     })),
   ]);
