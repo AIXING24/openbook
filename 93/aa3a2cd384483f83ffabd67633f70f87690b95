@@ -1,0 +1,26 @@
+backend/tests/kinde-auth.test.mjs
+  s_f77094b140ca1b::t_2648f233c32efe 51-53
+backend/ops/production-ingress.example.json
+  s_f77094b140ca1b::t_5c5a5b34c93d9b 1-46
+backend/tests/kinde-workerd.test.mjs
+  s_f77094b140ca1b::t_ce057aa717a6e5 157-184
+  s_f77094b140ca1b::t_3b511d125ef928 14-15,282-313
+docs/backend/production-ingress-preflight.md
+  s_f77094b140ca1b::t_5c5a5b34c93d9b 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "93aa3a2cd384483f83ffabd67633f70f87690b95",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
