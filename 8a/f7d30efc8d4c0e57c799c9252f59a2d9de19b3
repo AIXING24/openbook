@@ -1,0 +1,45 @@
+backend/wrangler.eod-observer.example.json
+  s_f77094b140ca1b::t_8b6839c541d491 1-13
+backend/ops/eod-observer-worker.mjs
+  s_f77094b140ca1b::t_8b6839c541d491 1-60
+backend/ops/eod-observer-service.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 6,31
+backend/ops/observer-cycle.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 1-20
+backend/ops/eod-health.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 1-38
+backend/ops/production-release.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 3-5
+docs/backend/production-release-runbook.md
+  s_f77094b140ca1b::t_42b4f1ebe724f0 67-73,75-77
+  s_f77094b140ca1b::t_3b6bcdfe2e148f 74
+backend/ops/local-eod-observer.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 3,11
+backend/ops/observer-evidence.mjs
+  s_f77094b140ca1b::t_7656220b3f6ebb 1-35,37-54
+  s_f77094b140ca1b::t_85a2214c19846b 36
+backend/tests/eod-observer-worker.test.mjs
+  s_f77094b140ca1b::t_f9607fe25fb39a 1-52,54-72,74-75,80-93,95-111,116-128
+  s_f77094b140ca1b::t_85a2214c19846b 53,76-79,112-115
+  s_f77094b140ca1b::t_2968a532f24688 73,94
+backend/ops/observer-outbox.mjs
+  s_f77094b140ca1b::t_275b1ceab7ab2e 3,10-11,25-26
+backend/ops/observer-incidents.mjs
+  s_f77094b140ca1b::t_275b1ceab7ab2e 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "8af7d30efc8d4c0e57c799c9252f59a2d9de19b3",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
