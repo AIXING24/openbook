@@ -38,4 +38,10 @@ node backend/ops/production-release.mjs verify-stop /path/to/stop-sample.json
 node --test backend/tests/production-release.test.mjs
 ```
 
+本机独立观察器演练使用 `node --test backend/tests/local-eod-observer.test.mjs`。测试启动单独的观察进程、仅监听 `127.0.0.1` 的样本和回执端及临时 D1。模拟漏投后，期望收到一条告警；首次回执失败后用同一事件 ID 重试。投递恢复后应收到同一事件的恢复通知。随后关闭调度，让在途调用结束，再模拟三个延迟到达的触发，分别核对未增加业务写入、未向行情源发请求、旧快照内容一致。
+
+本机回执端按事件 ID 去重。观察进程的待发队列保存在内存中，进程重启后的续发不在本轮验收范围。正式接收渠道、采集器和观察进程部署仍待配置。
+
+本机合成验收在已推送的 `7b23944` 基线上通过 13 项发布、停机与日终回归。漏投 3 分钟时收到告警，首次回执返回 503，接收端按原事件 ID 只记一条。恢复投递后收到同一事件的恢复通知。关闭开关与调度并排空在途调用后，三个迟到触发均返回 `disabled`，没有新增业务写入或行情源请求，旧快照内容一致。
+
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)
