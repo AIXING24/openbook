@@ -1,0 +1,56 @@
+backend/us-eod-calendar.mjs
+  s_f77094b140ca1b::t_41a932b435d430 1-6
+backend/wrangler.us-eod.example.json
+  s_f77094b140ca1b::t_3321eadab4dff5 7
+backend/ledger-history.mjs
+  s_f77094b140ca1b::t_cb15a8032f3978 1-21
+backend/us-eod-worker.mjs
+  s_f77094b140ca1b::t_41a932b435d430 5
+  s_f77094b140ca1b::t_3ca1d56889f57b 23,32,36,65,67,72,88
+backend/wrangler.eod-evidence.example.json
+  s_f77094b140ca1b::t_41a932b435d430 1-14
+backend/wrangler.eod-observer.example.json
+  s_f77094b140ca1b::t_41a932b435d430 9
+backend/wrangler.eod-sources.example.json
+  s_f77094b140ca1b::t_41a932b435d430 1-19
+docs/backend/production-release-runbook.md
+  s_f77094b140ca1b::t_cb15a8032f3978 101-111
+  s_f77094b140ca1b::t_a05df0ea39b762 112
+backend/tests/eod-production-sources.test.mjs
+  s_f77094b140ca1b::t_a2f3a01aa637b4 1-127,131-138
+  s_f77094b140ca1b::t_3321eadab4dff5 128-130
+backend/ledger-routes.mjs
+  s_f77094b140ca1b::t_3ca1d56889f57b 31
+  s_f77094b140ca1b::t_cb15a8032f3978 3
+backend/diagnostics/observer-rehearsal-logs.mjs
+  s_f77094b140ca1b::t_37ad7a7bdba9bc 1,4,6
+backend/ops/eod-production-sources.mjs
+  s_f77094b140ca1b::t_aa00d04c2e9af0 85,87-88
+  s_f77094b140ca1b::t_cb15a8032f3978 1,34,41
+  s_f77094b140ca1b::t_41a932b435d430 2
+  s_f77094b140ca1b::t_005bc76aae3313 3-33,35-40,42-58,60-84,86,89-134
+  s_f77094b140ca1b::t_3321eadab4dff5 59
+backend/schema-us-eod-observation.sql
+  s_f77094b140ca1b::t_aa00d04c2e9af0 5-6,13,20
+  s_f77094b140ca1b::t_37ad7a7bdba9bc 1-4,7-12,14-19,21
+backend/ops/eod-evidence-worker.mjs
+  s_f77094b140ca1b::t_005bc76aae3313 9,12-13,97-98,100
+backend/ops/worker-delivery-log.mjs
+  s_f77094b140ca1b::t_37ad7a7bdba9bc 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "d5fc6a2aa4b5e1e87a09811d5a4220f5aef381c5",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
