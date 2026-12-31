@@ -246,6 +246,7 @@ test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects'
     get('[data-cloud="activate"]').click();
     await until(()=>!get('[data-cloud="sync"]').hidden,'Activate reviewed backup');
     assert.deepEqual(read().trades,trades);
+    assert.deepEqual(copy((await window.eval('PnlHistory.exportData()')).snapshots),[point]);
     const accountRow=await db.prepare("SELECT a.id,a.generation FROM gt_accounts a JOIN gt_auth_users u ON a.id='email:'||u.id WHERE u.email='bob@example.test'").first();
     assert.ok(accountRow.generation);
     const cloudTrades=async()=> (await db.prepare('SELECT payload FROM gt_trades WHERE generation=? ORDER BY ordinal').bind(accountRow.generation).all()).results.map(row=>JSON.parse(row.payload));

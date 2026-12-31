@@ -68,9 +68,11 @@ async function setup(context, {gate, missingQuote = false} = {}) {
   const previousRun = await finishDate(current, 'alice', previousDay);
   assert.equal(previousRun.at(-1).status, 'confirmed');
   const oldHistory = await history(current);
-  assert.equal(oldHistory.length, 1);
-  assert.equal(oldHistory[0].date, previousDay);
-  assert.equal(oldHistory[0].status, 'confirmed');
+  // The regular history endpoint also exposes the two migrated fixture snapshots.
+  assert.deepEqual(oldHistory.slice(0, -1), backup.pnlHistory.snapshots.map(point => ({...point, status: 'legacy'})));
+  const previous = oldHistory.at(-1);
+  assert.equal(previous.date, previousDay);
+  assert.equal(previous.status, 'confirmed');
 
   await current.db.batch([
     current.db.prepare("INSERT INTO gt_control VALUES('mock-calendar-enabled','1')"),
@@ -106,20 +108,21 @@ async function advanceToFirstCheckpoint(instance, setupData) {
 async function finishAndVerify(instance, {oldHistory, symbols}, jobId) {
   for (let step = 0; step < 8; step++) await schedule(instance);
   const after = await history(instance);
-  assert.equal(after.length, 2);
-  assert.deepEqual(after[0], oldHistory[0]);
-  assert.equal(after[1].date, nextDay);
-  assert.equal(after[1].status, 'confirmed');
+  assert.deepEqual(after.slice(0, -1), oldHistory);
+  const previous = oldHistory.at(-1);
+  const published = after.at(-1);
+  assert.equal(published.date, nextDay);
+  assert.equal(published.status, 'confirmed');
   assert.deepEqual(
-    after[1].positions.map(({tc, cur, shares, cost, px}) => ({tc, cur, shares, cost, px})),
-    oldHistory[0].positions.map(({tc, cur, shares, cost}) => ({tc, cur, shares, cost, px: 125}))
+    published.positions.map(({tc, cur, shares, cost, px}) => ({tc, cur, shares, cost, px})),
+    previous.positions.map(({tc, cur, shares, cost}) => ({tc, cur, shares, cost, px: 125}))
   );
-  assert.deepEqual(after[1].purchases, oldHistory[0].purchases);
-  for (const [currency, amounts] of Object.entries(oldHistory[0].amounts)) {
-    const shares = oldHistory[0].positions.filter(position => position.cur === currency)
+  assert.deepEqual(published.purchases, previous.purchases);
+  for (const [currency, amounts] of Object.entries(previous.amounts)) {
+    const shares = previous.positions.filter(position => position.cur === currency)
       .reduce((total, position) => total + position.shares, 0);
-    assert.equal(after[1].amounts[currency].realized, amounts.realized);
-    assert.ok(Math.abs(after[1].amounts[currency].unrealized - amounts.unrealized - shares * 10) < 1e-8);
+    assert.equal(published.amounts[currency].realized, amounts.realized);
+    assert.ok(Math.abs(published.amounts[currency].unrealized - amounts.unrealized - shares * 10) < 1e-8);
   }
   assert.deepEqual(await checkpoint(instance), {
     id: jobId, phase: 'done', cursor: '', previous_date: previousDay, valued: symbols.length
@@ -274,7 +277,9 @@ test('lost acknowledgements after a checkpoint and after publication cannot reap
   await loseAcknowledgement();
   assert.equal(dropped, 2);
   const published = await history(data.current);
-  assert.equal(published.length, 2);
+  assert.deepEqual(published.slice(0, -1), data.oldHistory);
+  assert.equal(published.at(-1).date, nextDay);
+  assert.equal(published.at(-1).status, 'confirmed');
   const publishedWrites = await writes(data.current);
   await data.stop(data.current);
   const reopened = await data.open();
