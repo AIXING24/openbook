@@ -1,7 +1,8 @@
 import {operationDigest,tradeSignature} from './import-format.mjs';
-import {normalizeTrade,validMetadata,mockTrade} from './validation.mjs';
+import {normalizeLedgerTrade} from './ledger-trade.mjs';
+import {validMetadata} from './validation.mjs';
 import {read,statement as q} from './storage.mjs';
-export async function operation(db,account,b) {
+export async function operation(db,account,b,{syntheticOnly=true}={}) {
   if(typeof b.id!=='string' || !b.id || b.id.length>200 || !Number.isInteger(b.expectedRevision) || !['upsert-trade','delete-trade','preferences'].includes(b.kind))return {status:422,body:{error:'Invalid operation'}};
   const hash=await operationDigest(b);
   const prior=await read(db,'SELECT hash,revision FROM gt_operations WHERE account=? AND id=?',account,b.id);
@@ -12,7 +13,9 @@ export async function operation(db,account,b) {
   const guard='EXISTS(SELECT 1 FROM gt_accounts WHERE id=? AND revision=? AND last_operation=?)';
   let since=null;
   if(b.kind==='upsert-trade'){
-    let t;try{t=normalizeTrade(b.trade);if(!mockTrade(t))throw Error();}catch{return {status:422,body:{error:'Synthetic valid trade required'}};}
+    let t;
+    try { t=normalizeLedgerTrade(b.trade,{syntheticOnly}); }
+    catch { return {status:422,body:{error:syntheticOnly?'Synthetic valid trade required':'Invalid trade'}}; }
     if(await read(db,'SELECT id FROM gt_trades WHERE generation=? AND tc=? AND cur<>? AND id<>? LIMIT 1',a.generation,t.tc,t.cur,t.id))return {status:422,body:{error:'Currency conflict'}};
     const count=await read(db,'SELECT count(*) n,count(DISTINCT tc) symbols,COALESCE(max(ordinal),-1)+1 ordinal FROM gt_trades WHERE generation=?',a.generation);
     if((!old && count.n>=100000) || (count.symbols>=50 && !await read(db,'SELECT id FROM gt_trades WHERE generation=? AND tc=? LIMIT 1',a.generation,t.tc)))return {status:422,body:{error:'Validation capacity exceeded'}};

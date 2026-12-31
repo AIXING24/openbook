@@ -4,10 +4,11 @@ import {readFileSync} from 'node:fs';
 import {Miniflare} from 'miniflare';
 import {IDBFactory} from 'fake-indexeddb';
 import {ledgerApi} from '../../client/ledger-api.mjs';
+import {stageBackup} from '../../client/backup-migration.mjs';
 import {initializeDemo} from '../../client/mock-ledger.mjs';
 import {cloudSync} from '../../client/sync.mjs';
 import {indexedDbStore} from '../../client/indexeddb-store.mjs';
-import {fixture,upload} from './runtime.mjs';
+import {fixture,old,upload} from './runtime.mjs';
 const origin='https://pilot.example.test',hash=async token=>Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('base64url');
 test('Native Workerd binds cloud ledgers and durable queues to authenticated identities',async t=>{
   const mf=new Miniflare({modules:true,scriptPath:new URL('../kinde-pages.mjs',import.meta.url).pathname,compatibilityDate:'2026-08-06',cf:false,host:'127.0.0.1',port:0,d1Databases:{DB:'ledger-link-test'},d1Persist:false,bindings:{VALIDATION_MODE:'mock-only',AUTH_MODE:'kinde-test-only',AUTH_ISSUER:'https://test.kinde.com',AUTH_CLIENT_ID:'test-public-client-id',AUTH_API_ORIGIN:origin,AUTH_ALLOWED_EMAILS:'["alice@example.test","bob@example.test"]',TEST_ALICE_TOKEN:'MOCK-ALICE-LOCAL',TEST_BOB_TOKEN:'MOCK-BOB-LOCAL'}});
@@ -44,6 +45,15 @@ test('Native Workerd binds cloud ledgers and durable queues to authenticated ide
     for(const path of ['/import/verify','/import/activate'])assert.equal((await invoke(bob,'/api/ledger'+path,{id:initial.generation,root:'0'.repeat(64),account:'email:'+alice.user.id})).status,404);
     const accounts=(await db.prepare('SELECT id FROM gt_accounts').all()).results;assert.deepEqual(new Set(accounts.map(a=>a.id)),new Set(['email:'+alice.user.id,'email:'+bob.user.id]));
     assert.equal((await invoke(alice,'/api/ledger/meta?account=email:'+bob.user.id)).status,200);
+  });
+  await t.test('the test-only entry rejects ordinary trade formats on import and edit',async()=>{
+    const trade={...initial.state.trades[0],name:'Example Equity',broker:'Example Broker',note:''};
+    const backup={...initial.state,trades:[trade],positionOrder:[trade.tc]};
+    const prepared=old.prepareImport(backup);
+    await assert.rejects(stageBackup(api,backup,prepared,[]),/Backup request failed: 422/);
+    const edit=await api.operation({id:'ordinary-edit',expectedRevision:initial.revision,kind:'upsert-trade',trade});
+    assert.equal(edit.status,422);
+    assert.deepEqual(await api.readSnapshot(),initial);
   });
   const factory=new IDBFactory();let store=indexedDbStore({indexedDB:factory,name:'linked-queue'}),sync=cloudSync({store,identityKey:alice.identityKey,api});t.after(()=>store.close());
   await t.test('an offline edit survives reopen and a lost committed response retries without duplication',async()=>{

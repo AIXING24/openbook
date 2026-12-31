@@ -35,3 +35,21 @@ node backend/ops/production-release.mjs preflight \
 ```
 
 未部署、未切 Live、未发送邮件或开启正式 Cron，未访问真实账本或历史快照数据。
+
+## 真实交易格式本机验收
+
+- 正式账本 API 的导入、新增和编辑使用现有交易字段校验。正式入口仍从 Kinde 会话取得账本归属，验证用入口仍只接收合成测试格式。
+- 用模拟 Kinde 和临时 D1，导入按实际交易格式构造的 A 股、美股混合备份。确认交易及旧快照可读，编辑断网后可重试，提交回执丢失时只写入一次。回滚备份带回已同步交易和待同步编辑，重复导出结果一致。两套合成账户的读写保持隔离。正式 Pages 本机打包通过。
+- 后端全量并行回归 608/620 通过。12 项因本机回环端口连接失败或日终测试进程停滞未通过。串行复跑覆盖这 12 项及相关用例，共 **51/51** 通过。
+- 正式账本归属和 iPhone Safari 正式登录仍待核验。API 认证保持停用，未部署、切 Kinde Live、发邮件、开启正式 Cron 或改动历史快照和真实账本。 [iPhone Safari 验收清单](production-login-iphone-safari-checklist.md)
+
+串行复跑命令从后端仓库根目录执行。
+
+```sh
+cd backend
+node --test --test-concurrency=1 --test-timeout=25000 \
+  tests/production-ledger-worker.test.mjs tests/ledger-link.test.mjs \
+  tests/kinde-auth.test.mjs tests/kinde-pages.test.mjs tests/kinde-workerd.test.mjs \
+  tests/phase-round2-workerd.test.mjs tests/phase-round3-workerd.test.mjs \
+  tests/us-eod.test.mjs tests/version-hash-06.test.mjs tests/version-hash-cloud-06.test.mjs
+```

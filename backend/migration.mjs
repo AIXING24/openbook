@@ -1,9 +1,10 @@
 import {digest,tradeSignature} from './import-format.mjs';
-import {normalizeTrade,validMetadata,validSnapshot,mockTrade} from './validation.mjs';
+import {normalizeLedgerTrade} from './ledger-trade.mjs';
+import {validMetadata,validSnapshot} from './validation.mjs';
 import {read,all,run,statement as q} from './storage.mjs';
 const json=Response.json;
 const owns=(db,account,id)=>read(db,'SELECT * FROM gt_imports WHERE id=? AND account=?',id,account);
-export async function migrationRoute(request,db,account,path,body) {
+export async function migrationRoute(request,db,account,path,body,tradePolicy) {
   if(path==='/import/start'){
     if(!/^[a-f0-9]{64}$/.test(body.sourceHash||'') || !/^[a-f0-9]{64}$/.test(body.root||'') || !Number.isInteger(body.parts) || body.parts<1 || body.parts>1024 || !Number.isInteger(body.trades) || body.trades<1 || body.trades>1000 || !Number.isInteger(body.snapshots) || body.snapshots<0 || body.snapshots>366 || typeof body.hasHistory!=='boolean')return json({error:'Invalid manifest'},{status:422});
     await db.batch([q(db,'INSERT OR IGNORE INTO gt_accounts(id) VALUES(?)',account),q(db,'INSERT OR IGNORE INTO gt_imports(id,account,source_hash,root,parts,trade_count,snapshot_count,has_history) VALUES(?,?,?,?,?,?,?,?)',crypto.randomUUID(),account,body.sourceHash,body.root,body.parts,body.trades,body.snapshots,+body.hasHistory)]);
@@ -41,10 +42,9 @@ export async function migrationRoute(request,db,account,path,body) {
         if(!Number.isInteger(p.offset) || !Array.isArray(p.rows) || !p.rows.length || p.rows.length>10)throw Error();
         const count=await read(db,'SELECT count(*) n FROM gt_trades WHERE generation=?',m.id);
         if(p.offset!==count.n || count.n+p.rows.length>m.trade_count)throw Error();
-        for(const [i,t] of p.rows.entries()){
-          const normalized=normalizeTrade(t);
-          if(JSON.stringify(t)!==JSON.stringify(normalized) || !mockTrade(t))throw Error();
-
+        for(const t of p.rows){
+          const normalized=normalizeLedgerTrade(t,tradePolicy);
+          if(JSON.stringify(t)!==JSON.stringify(normalized))throw Error();
         }
         const currencies=new Map();for(const t of p.rows){if(currencies.has(t.tc) && currencies.get(t.tc)!==t.cur)throw Error();currencies.set(t.tc,t.cur);}
         if(await read(db,`SELECT t.id FROM gt_trades t JOIN json_each(?) j ON t.tc=json_extract(j.value,'$.tc') WHERE t.generation=? AND t.cur<>json_extract(j.value,'$.cur') LIMIT 1`,JSON.stringify(p.rows),m.id))throw Error();

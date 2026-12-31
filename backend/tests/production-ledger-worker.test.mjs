@@ -25,7 +25,7 @@ test('production draft fails closed, and the local frontend bundle accepts an ex
   assert.match(await buildLocalFrontendSync({apiOrigin}),/\{apiOrigin:"https:\/\/api\.example\.test"\}/);
 });
 
-test('production HTTPS ledger logs in across origins, migrates, retries edits and reads isolated history',async context=>{
+test('production HTTPS ledger logs in across origins, migrates, retries edits and isolates reads and writes',async context=>{
   const mock=createFetchMock();
   mock.disableNetConnect();
   const runtime=new Miniflare({modules:true,scriptPath:new URL('../production-ledger-worker.mjs',import.meta.url).pathname,
@@ -45,8 +45,10 @@ test('production HTTPS ledger logs in across origins, migrates, retries edits an
   const jwk={...await crypto.subtle.exportKey('jwk',rsa.publicKey),kid:'synthetic-production-key',alg:'RS256',use:'sig'};
   mock.get(issuer).intercept({path:'/.well-known/jwks',method:'GET'}).reply(200,{keys:[jwk]});
   let dropReceipt=false;
+  let offline=false;
   const operationRequests=[];
   const browserFetch=async(url,options={})=>{
+    if(offline)throw Error('Synthetic browser offline');
     assert.equal(new URL(url).origin,apiOrigin);
     const method=options.method??'GET';
     const headers=new Headers(options.headers);
@@ -118,6 +120,7 @@ test('production HTTPS ledger logs in across origins, migrates, retries edits an
 
   const alice=await login('alice');
   const bob=await login('bob');
+  assert.notEqual(alice.session.user.id,bob.session.user.id);
   assert.equal((await browserFetch(apiOrigin+'/api/session/me',{headers:{authorization:'Bearer '+alice.session.token}})).status,200);
   const oversized=await browserFetch(apiOrigin+'/api/ledger/operation',{method:'POST',headers:{
     authorization:'Bearer '+alice.session.token,'content-type':'application/json',
@@ -127,11 +130,21 @@ test('production HTTPS ledger logs in across origins, migrates, retries edits an
   const store=indexedDbStore({indexedDB:new IDBFactory()});
   context.after(()=>store.close());
   const backup=await fixture(15,3);
+  backup.brokers=['合成券商'];
+  backup.lastBroker=backup.brokers[0];
+  for(const trade of backup.trades){
+    trade.broker=backup.lastBroker;
+    trade.name={sh:'示例沪市股票',hk:'示例港股',us:'Example US Equity'}[trade.mkt];
+    trade.note=trade.mkt==='us'?'Monthly purchase':'定投记录';
+  }
   const prepared=old.prepareImport(backup);
   const positions=old.Core.calcPositions(prepared.state.trades).map(p=>({code:p.tc,shares:p.shares,cost:p.cost}));
   const staged=await stageBackup(alice.ledger,backup,prepared,positions);
   assert.equal((await alice.ledger.readSnapshot()).state,null);
   const active=await activateBackup(alice.ledger,staged);
+  assert.deepEqual(active.state.trades,backup.trades);
+  assert.ok(active.state.trades.some(trade=>trade.mkt==='sh'&&trade.cur==='CNY'));
+  assert.ok(active.state.trades.some(trade=>trade.mkt==='us'&&trade.cur==='USD'));
   const before=await alice.ledger.readHistory(active.revision);
   assert.deepEqual(before,backup.pnlHistory.snapshots.map(point=>({...point,status:'legacy'})));
   assert.ok(before.length>0);
@@ -139,18 +152,92 @@ test('production HTTPS ledger logs in across origins, migrates, retries edits an
   await sync.initialize(active);
   const added={...active.state.trades[0],id:'synthetic-cross-origin-edit',date:'2026-11-30'};
   await sync.enqueue({kind:'upsert-trade',trade:added},{id:'synthetic-operation'});
+  offline=true;
+  assert.equal((await sync.flush()).mode,'offline');
+  assert.equal((await sync.snapshot()).pending,1);
+  offline=false;
   dropReceipt=true;
   assert.equal((await sync.flush()).mode,'offline');
   assert.equal((await sync.flush()).mode,'synced');
   assert.deepEqual(operationRequests,[operationRequests[0],operationRequests[0]]);
+  const withPurchase=await alice.ledger.readSnapshot();
+  assert.equal(withPurchase.revision,active.revision+1);
+  const amended={...added,fee:1.25,note:'补记手续费'};
+  await sync.enqueue({kind:'upsert-trade',trade:amended},{id:'synthetic-amendment'});
+  assert.equal((await sync.flush()).mode,'synced');
   const after=await alice.ledger.readSnapshot();
-  assert.equal(after.revision,active.revision+1);
-  assert.deepEqual(after.state.trades.filter(trade=>trade.id===added.id),[added]);
+  assert.equal(after.revision,withPurchase.revision+1);
+  assert.deepEqual(after.state.trades.filter(trade=>trade.id===amended.id),[amended]);
   assert.deepEqual(await alice.ledger.readHistory(after.revision),before);
+  for(const [label,trade] of [['invalid',{...amended,qty:-1}],['demo',{...amended,demo:true}]]){
+    const rejected=await alice.ledger.operation({
+      id:'rejected-'+label,kind:'upsert-trade',expectedRevision:after.revision,trade,
+    });
+    assert.equal(rejected.status,422);
+  }
+  assert.deepEqual(await alice.ledger.readSnapshot(),after);
+
+  const pending={...active.state.trades.find(trade=>trade.mkt==='us'),
+    id:'pending-us-purchase',date:'2026-11-30',qty:1.5,note:'Pending USD purchase'};
+  await sync.enqueue({kind:'upsert-trade',trade:pending},{id:'rollback-pending'});
+  const rollback=await sync.exportLocalBackup();
+  assert.deepEqual(await sync.exportLocalBackup(),rollback);
+  const restored=old.prepareImport(JSON.parse(JSON.stringify(rollback)));
+  assert.deepEqual(JSON.parse(JSON.stringify(restored.state.trades)),[...after.state.trades,pending]);
+  assert.deepEqual(rollback.pnlHistory.snapshots,backup.pnlHistory.snapshots);
+  assert.deepEqual(await alice.ledger.readSnapshot(),after);
   assert.deepEqual(await bob.ledger.readHistory(0),[]);
   const foreign=await bob.ledger.request('/history?account=email:'+alice.session.user.id);
   assert.equal(foreign.status,200);
   assert.deepEqual(foreign.body.points,[]);
+
+  const bobBackup=await fixture(8,1);
+  const bobPrepared=old.prepareImport(bobBackup);
+  const bobStaged=await stageBackup(bob.ledger,bobBackup,bobPrepared,[]);
+  const bobActive=await activateBackup(bob.ledger,bobStaged);
+  assert.deepEqual(await bob.ledger.readHistory(bobActive.revision),
+    bobBackup.pnlHistory.snapshots.map(point=>({...point,status:'legacy'})));
+  const aliceAccount='email:'+alice.session.user.id;
+  const bobAccount='email:'+bob.session.user.id;
+  const owners=await db.prepare('SELECT id,generation FROM gt_accounts').all();
+  assert.deepEqual(new Map(owners.results.map(row=>[row.id,row.generation])),
+    new Map([[aliceAccount,after.generation],[bobAccount,bobActive.generation]]));
+
+  const aliceQuery='?account='+encodeURIComponent(aliceAccount)+'&generation='+after.generation;
+  for(const [path,field] of [['/meta','generation'],['/trades','trades'],['/history','points']]){
+    const own=await bob.ledger.request(path);
+    const withAliceSelector=await bob.ledger.request(path+aliceQuery);
+    assert.equal(withAliceSelector.status,200);
+    assert.deepEqual(withAliceSelector.body[field],own.body[field]);
+  }
+  assert.equal(await bob.ledger.readOperationReceipt('synthetic-operation'),null);
+  assert.equal((await bob.ledger.request('/import/part?id='+staged.id+'&number=0')).status,404);
+  for(const path of ['/import/part','/import/verify','/import/activate']){
+    assert.equal((await bob.ledger.request(path,{...staged,number:0,text:'{}',account:aliceAccount})).status,404);
+  }
+
+  // The same operation and trade IDs are scoped to the session's ledger.
+  const bobEdit={...bobActive.state.trades[0],id:added.id};
+  const edit=await bob.ledger.request('/operation'+aliceQuery,{
+    id:'synthetic-operation',kind:'upsert-trade',expectedRevision:bobActive.revision,
+    trade:bobEdit,account:aliceAccount,generation:after.generation,
+  });
+  assert.equal(edit.status,200);
+  const bobAfter=await bob.ledger.readSnapshot();
+  assert.equal(bobAfter.revision,bobActive.revision+1);
+  assert.deepEqual(bobAfter.state.trades.filter(trade=>trade.id===added.id),[bobEdit]);
+  const removed=await bob.ledger.request('/operation'+aliceQuery,{
+    id:'synthetic-delete',kind:'delete-trade',expectedRevision:bobAfter.revision,
+    tradeId:added.id,account:aliceAccount,generation:after.generation,
+  });
+  assert.equal(removed.status,200);
+  assert.ok(!(await bob.ledger.readSnapshot()).state.trades.some(trade=>trade.id===added.id));
+  assert.deepEqual(await alice.ledger.readSnapshot(),after);
+  assert.deepEqual(await alice.ledger.readHistory(after.revision),before);
+  const aliceAgain=await login('alice');
+  assert.equal(aliceAgain.session.user.id,alice.session.user.id);
+  assert.deepEqual(await aliceAgain.ledger.readSnapshot(),after);
+
   await db.prepare('UPDATE gt_auth_users SET email=? WHERE id=?').bind('unlisted@example.test',bob.session.user.id).run();
   assert.equal((await bob.ledger.request('/history')).status,401);
   assert.deepEqual(await alice.manager.logout(),{remoteRevoked:true});

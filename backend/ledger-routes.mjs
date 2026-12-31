@@ -13,7 +13,7 @@ export async function ledgerRoute(request,env,account) {
   return authenticatedLedgerRoute(request,env.DB,account);
 }
 
-export async function authenticatedLedgerRoute(request,db,account) {
+export async function authenticatedLedgerRoute(request,db,account,tradePolicy) {
   const url=new URL(request.url),path=url.pathname;
   if(!['GET','POST'].includes(request.method))return response({error:'Method not allowed'},405);
   let b={};
@@ -24,7 +24,7 @@ export async function authenticatedLedgerRoute(request,db,account) {
   }else if(path==='/import/part')b={id:url.searchParams.get('id'),number:Number(url.searchParams.get('number'))};
   if(path.startsWith('/import/')){
     if((path!=='/import/part' || request.method!=='GET') && request.method!=='POST')return response({error:'POST required'},405);
-    return migrationRoute(request,db,account,path,b);
+    return migrationRoute(request,db,account,path,b,tradePolicy);
   }
   if(path==='/meta' && request.method==='GET'){
     const row=await read(db,"SELECT json_object('revision',revision,'generation',generation,'state',json(metadata)) payload FROM gt_accounts WHERE id=? AND generation IS NOT NULL",account);
@@ -59,7 +59,7 @@ export async function authenticatedLedgerRoute(request,db,account) {
     const row=await read(db,`SELECT json_object('revision',a.revision,'next',COALESCE((SELECT max(ordinal) FROM (SELECT ordinal FROM gt_trades WHERE account=a.id AND generation=a.generation AND ordinal>? ORDER BY ordinal LIMIT 20)),?),'trades',json((SELECT COALESCE(json_group_array(json(payload)),'[]') FROM (SELECT payload FROM gt_trades WHERE account=a.id AND generation=a.generation AND ordinal>? ORDER BY ordinal LIMIT 20)))) payload FROM gt_accounts a WHERE a.id=?`,after,after,after,account);
     return row?jsonText(row.payload):response({revision:0,next:after,trades:[]});
   }
-  if(path==='/operation' && request.method==='POST'){const r=await operation(db,account,b);return response(r.body,r.status);}
+  if(path==='/operation' && request.method==='POST'){const r=await operation(db,account,b,tradePolicy);return response(r.body,r.status);}
   if(path==='/operation' && request.method==='GET'){
     const id=url.searchParams.get('id');
     if(!id || id.length>200)return response({error:'Invalid operation ID'},422);

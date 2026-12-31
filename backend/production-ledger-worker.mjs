@@ -95,7 +95,7 @@ export default {
       if(request.method==='POST'&&request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
         return error(415,'JSON required',headers);
       url.pathname=ledgerPath;
-      const result=await authenticatedLedgerRoute(new Request(url,request),env.DB,'email:'+user.id);
+      const result=await authenticatedLedgerRoute(new Request(url,request),env.DB,'email:'+user.id,{syntheticOnly:false});
       return withHeaders(result,headers);
     }catch{
       return error(503,'Ledger request unavailable',headers);
