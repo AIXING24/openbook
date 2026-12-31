@@ -6,10 +6,11 @@ const timestamp=value=>Number.isSafeInteger(value)&&value>=0;
 const observedTime=(value,observedAt)=>timestamp(value)&&value<=observedAt;
 const unique=values=>new Set(values).size===values.length;
 
-async function readSource(binding,path,windowId){
+async function readSource(binding,path,windowId,token){
   const url=new URL(path,sourceOrigin);
   if(windowId)url.searchParams.set('window',windowId);
-  const result=await binding.fetch(url,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(1500)});
+  const result=await binding.fetch(url,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(1500),
+    ...(token?{headers:{authorization:'Bearer '+token}}:{})});
   if(!result.ok)throw Error('Evidence source unavailable');
   const body=await result.json();
   if(!body||!timestamp(body.observedAt)||typeof body.windowId!=='string'||!body.windowId||
@@ -93,9 +94,10 @@ export default {
     if(!env.GAINTRACE_OBSERVER_READ_TOKEN||
       request.headers.get('authorization')!=='Bearer '+env.GAINTRACE_OBSERVER_READ_TOKEN)return reply({error:'unauthorized'},401);
     try{
-      const window=await readSource(env.WINDOW_SOURCE,'/window');
+      const token=env.GAINTRACE_EVIDENCE_SOURCE_TOKEN;
+      const window=await readSource(env.WINDOW_SOURCE,'/window',null,token);
       validateWindow(window);
-      const source=await readSource(env[route.binding],route.path,window.windowId);
+      const source=await readSource(env[route.binding],route.path,window.windowId,token);
       return reply({...route.project(window,source),windowId:window.windowId,
         observedAt:Math.min(window.observedAt,source.observedAt)});
     }catch{

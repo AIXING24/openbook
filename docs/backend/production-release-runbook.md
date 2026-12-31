@@ -98,3 +98,15 @@ SQLite 在首次出站前保存发送内容和时间。重启以原事件 ID 和
 正式绑定、最小权限、控制面只读核对及隔离验收步骤见 [Workers Free 隔离验收方案](eod-observer-free-isolation-plan-v0.3.6.md)。
 
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)
+
+### 正式只读数据源本机候选
+
+观察器通过 `OBSERVER_EVIDENCE` 访问采集 Worker，采集 Worker 的四个内部绑定统一指向正式来源 Worker。三份 [观察器配置](../../backend/wrangler.eod-observer.example.json)、[采集配置](../../backend/wrangler.eod-evidence.example.json) 和 [数据源配置](../../backend/wrangler.eod-sources.example.json) 均关闭公开入口、预览和 Cron。观察器与采集 Worker 不绑定账本 D1。只有数据源 Worker 持有账本 D1 绑定，其请求路径以固定参数执行查询，没有写入或任意 SQL 端点。
+
+- `EOD_OBSERVER_SCOPE` 是经审核的 JSON，包含 `account`、`startDate`、`endDate`、`previousDate`。日期范围含显式闭市行，最多 14 个日历日、3 个交易日，`endDate` 必须是交易日。观察窗口从该日美东 20:15 开始。窗口 ID 与账本版本和持仓证据绑定，跨窗口请求失败。当前候选使用审核过的固定窗口，连续运行需要安排窗口轮转。
+- Cron 证据限定 Cloudflare 账号、目标 Worker、计划调用类型和窗口。数据源保存独立的 `EOD_LOG_READ_TOKEN`，仅需所选账户的 Workers Observability Read；只读查询留一分钟摄取余量。证据不完整、超出 240 条或窗口超过四小时均返回不可用。生产方案如需跨越此边界，须先落实续接和恢复时间持久化。业务 Worker 必须开启投递日志。
+- 行情只有在摘要与日线核对通过、终价写入且一致后才记录确认时间。ECB 汇率在参考日及完整性核验后记录确认时间。采集检查所需持仓、终价和参考日。旧记录缺核验时间时视为未就绪。
+- 账本检查复用常规历史页读取逻辑。待补状态取自日终检查点，重复发布由 [独立审计迁移](../../backend/schema-us-eod-observation.sql) 统计。同日再次写入已确认快照也会增加计数。审计在首次受观察发布前安装，已有确认快照缺审计时返回不可用；已有历史无需改写。
+- `GAINTRACE_OBSERVER_READ_TOKEN` 仅用于观察器到采集 Worker，`GAINTRACE_EVIDENCE_SOURCE_TOKEN` 仅用于采集 Worker 到数据源。保留独立的日志凭证和发送凭证。先用合成数据验证三路来源，再单独核对正式账户、D1、窗口配置及实际日志访问。
+
+本机正式来源回归经合成 Worker、D1 和实际日终入口，覆盖漏投、日志 403、行情摘要与日线冲突、汇率参考日、新旧快照可读、相同内容重复发布和跨账户访问拒绝。后端全量 614 项通过，三个 Worker 配置的 Wrangler 本机打包均通过。正式配置、权限、调度及邮件发送仍需另行验收。

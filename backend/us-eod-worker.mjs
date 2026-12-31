@@ -2,6 +2,7 @@ import {dailyStep, dailyValueBatchSize} from './daily.mjs';
 import {ecbReferenceRates} from './ecb-fx.mjs';
 import {assessMassiveClose, assessMassiveSummary, massiveProbeRequests} from './massive-evidence.mjs';
 import {marketCloseAt} from './market-evidence.mjs';
+import {usQuotesOpenAt} from './us-eod-calendar.mjs';
 import {boundedSourceText} from './market-validation.mjs';
 import {all, read, run, statement} from './storage.mjs';
 import {validDate} from './validation.mjs';
@@ -19,7 +20,7 @@ async function sourceText(fetchSource, url, limit, headers) {
   return boundedSourceText(response, limit);
 }
 
-async function loadFx(db, date, referenceDate, now, fetchSource) {
+async function loadFx(db, date, referenceDate, now, fetchSource, clock) {
   let reference;
   try {
     const url = ecb + '?startPeriod=' + referenceDate + '&endPeriod=' + referenceDate + '&format=csvdata';
@@ -28,11 +29,11 @@ async function loadFx(db, date, referenceDate, now, fetchSource) {
     return {status: 'pending', reason: 'fx'};
   }
   await run(db, 'INSERT INTO gt_rates VALUES(?,?) ON CONFLICT(date) DO UPDATE SET payload=excluded.payload', date,
-    JSON.stringify({USDCNY: reference.rates.USD, HKDCNY: reference.rates.HKD, asOfDate: reference.asOfDate, basis: reference.basis}));
+    JSON.stringify({USDCNY: reference.rates.USD, HKDCNY: reference.rates.HKD, asOfDate: reference.asOfDate, basis: reference.basis, verifiedAt: clock()}));
   return {status: 'progress', phase: 'fx'};
 }
 
-async function loadQuote(db, date, {tc, ticker, summary}, key, fetchSource) {
+async function loadQuote(db, date, {tc, ticker, summary}, key, fetchSource, clock) {
   const context = {ticker, from: date, through: date};
   const kind = summary ? 'history' : 'summary';
   let payload;
@@ -61,14 +62,14 @@ async function loadQuote(db, date, {tc, ticker, summary}, key, fetchSource) {
   const [, verified] = await db.batch([
     statement(db, `INSERT INTO gt_prices VALUES(?,?,?,1)
       ON CONFLICT(date,tc) DO UPDATE SET px=excluded.px,finalized=1 WHERE gt_prices.finalized=0`, date, tc, candidate.close),
-    statement(db, `UPDATE gt_us_eod_quotes SET ready=1 WHERE date=? AND tc=? AND ticker=?
+    statement(db, `UPDATE gt_us_eod_quotes SET ready=1,summary=json_set(summary,'$.verifiedAt',?) WHERE date=? AND tc=? AND ticker=? AND ready=0
       AND EXISTS(SELECT 1 FROM gt_prices WHERE date=? AND tc=? AND finalized=1 AND px=?)`,
-    date, tc, ticker, date, tc, candidate.close)
+    clock(), date, tc, ticker, date, tc, candidate.close)
   ]);
   return verified.meta.changes ? {status: 'progress', phase: 'quote-confirmed'} : {status: 'pending', reason: 'price-conflict'};
 }
 
-async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, tick, key, fetchSource) {
+async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, tick, key, fetchSource, clock) {
   if (await read(db, "SELECT 1 FROM gt_daily WHERE account=? AND date=? AND status='confirmed'", account, date)) {
     return {status: 'already-confirmed'};
   }
@@ -84,18 +85,18 @@ async function runDay(db, account, date, {closeAt, fxAsOfDate, quotesOpenAt}, ti
     if (positions.length) {
       const rate = await read(db, `SELECT 1 FROM gt_rates WHERE date=?
         AND json_extract(payload,'$.asOfDate')=? AND json_extract(payload,'$.basis')='ECB_REFERENCE'`, date, fxAsOfDate);
-      if (!rate) return loadFx(db, date, fxAsOfDate, tick, fetchSource);
+      if (!rate) return loadFx(db, date, fxAsOfDate, tick, fetchSource, clock);
       const quote = positions.find(position => position.shares && !position.ready);
       if (quote) {
         if (tick < quotesOpenAt) return {status: 'pending', reason: 'quote-window'};
-        return loadQuote(db, date, quote, key, fetchSource);
+        return loadQuote(db, date, quote, key, fetchSource, clock);
       }
     }
   }
   return dailyStep(db, account, date, {closeAt, fxAsOfDate});
 }
 
-export async function runUsEodTick(controller, env, {now, fetchSource}) {
+export async function runUsEodTick(controller, env, {now, fetchSource, clock = () => now}) {
   const account = env.US_EOD_ACCOUNT;
   const tick = controller.scheduledTime;
   if (env.US_EOD_ENABLED !== '1' || !account || !/^[A-Za-z0-9_-]{16,256}$/.test(env.MASSIVE_API_KEY ?? '') ||
@@ -119,10 +120,8 @@ export async function runUsEodTick(controller, env, {now, fetchSource}) {
       const closeAt = marketCloseAt(date, 'us', session.close_et);
       if (closeAt > tick) return {status: 'idle'};
       if (!validDate(session.fx_date)) return {status: 'pending', reason: 'calendar'};
-      // New York has the same UTC offset at the session close and at 20:15 on that date.
-      const easternToUtc = closeAt - Date.parse(date + 'T' + session.close_et + ':00Z');
-      const quotesOpenAt = Date.parse(date + 'T20:15:00Z') + easternToUtc;
-      result = await runDay(db, account, date, {closeAt, fxAsOfDate: session.fx_date, quotesOpenAt}, tick, env.MASSIVE_API_KEY, fetchSource);
+      const quotesOpenAt = usQuotesOpenAt(date);
+      result = await runDay(db, account, date, {closeAt, fxAsOfDate: session.fx_date, quotesOpenAt}, tick, env.MASSIVE_API_KEY, fetchSource, clock);
     }
     if (['closed', 'confirmed', 'already-confirmed'].includes(result.status)) {
       const nextDate = new Date(start + day).toISOString().slice(0, 10);
@@ -136,6 +135,6 @@ export async function runUsEodTick(controller, env, {now, fetchSource}) {
 
 export default {
   scheduled(controller, env) {
-    return runUsEodTick(controller, env, {now: Date.now(), fetchSource: fetch});
+    return runUsEodTick(controller, env, {now: Date.now(), fetchSource: fetch, clock: Date.now});
   }
 };

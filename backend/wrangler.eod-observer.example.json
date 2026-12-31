@@ -6,6 +6,7 @@
   "preview_urls": false,
   "triggers": { "crons": [] },
   "vars": { "OBSERVER_ENABLED": "0", "OBSERVER_DELIVERY": "webhook" },
+  "services": [{"binding": "OBSERVER_EVIDENCE", "service": "gaintrace-eod-evidence"}],
   "durable_objects": {
     "bindings": [{ "name": "OBSERVER_OUTBOX", "class_name": "ObserverOutbox" }]
   },
