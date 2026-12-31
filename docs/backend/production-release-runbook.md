@@ -95,4 +95,6 @@ SQLite 在首次出站前保存发送内容和时间。重启以原事件 ID 和
 
 运行 `node --test backend/tests/eod-evidence-worker.test.mjs` 可复验。在干净的 `53f865d` 基线上加入本机采集改动后，20 项采集、告警、重启、发布和日终定向回归全部通过。正式接入仍需绑定交易窗口、Cloudflare 投递记录、行情汇率证据和受限账本健康接口。投递记录来源需提供完整的当前观察窗口序列，候选单次最多接受 240 条。未核验正式数据源权限及 Free 云端 CPU。
 
+正式绑定、最小权限、控制面只读核对及隔离验收步骤见 [Workers Free 隔离验收方案](eod-observer-free-isolation-plan-v0.3.6.md)。
+
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)
