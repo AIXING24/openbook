@@ -1,5 +1,6 @@
-// Shared mock ledger routes. The caller supplies an already verified owner;
+// Shared ledger operations. The caller supplies an already verified owner;
 // request fields and test credentials can never select that owner here.
+import {readBoundedText} from './bounded-text.mjs';
 import {readLedgerHistoryPage} from './ledger-history.mjs';
 import {migrationRoute} from './migration.mjs';
 import {operation} from './operations.mjs';
@@ -9,11 +10,16 @@ const response=(data,status=200)=>Response.json(data,{status});
 const jsonText=text=>new Response(text,{headers:{'content-type':'application/json'}});
 export async function ledgerRoute(request,env,account) {
   if(env.VALIDATION_MODE!=='mock-only')return response({error:'Mock validation disabled'},503);
-  const url=new URL(request.url),path=url.pathname,db=env.DB;
+  return authenticatedLedgerRoute(request,env.DB,account);
+}
+
+export async function authenticatedLedgerRoute(request,db,account) {
+  const url=new URL(request.url),path=url.pathname;
   if(!['GET','POST'].includes(request.method))return response({error:'Method not allowed'},405);
   let b={};
   if(request.method==='POST'){
-    const text=await request.text();if(new TextEncoder().encode(text).length>32000)return response({error:'Request too large'},413);
+    let text;
+    try{text=await readBoundedText(request,32000);}catch{return response({error:'Request too large'},413);}
     try{b=JSON.parse(text);if(!b||typeof b!=='object'||Array.isArray(b))throw Error();}catch{return response({error:'Invalid JSON'},400);}
   }else if(path==='/import/part')b={id:url.searchParams.get('id'),number:Number(url.searchParams.get('number'))};
   if(path.startsWith('/import/')){

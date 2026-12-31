@@ -19,7 +19,11 @@ const panel=`<div class="sec-t">本机云同步验收</div>
      <button class="btn" data-cloud="rollback" hidden>切回本地</button>
    </div>`;
 
-export async function buildLocalFrontendSync(){
+export async function buildLocalFrontendSync({apiOrigin}={}){
+  if(apiOrigin!==undefined){
+    const endpoint=new URL(apiOrigin);
+    if(endpoint.protocol!=='https:'||endpoint.origin!==apiOrigin)throw Error('Fixed HTTPS API origin required');
+  }
   const buildResult=await build({absWorkingDir:root,entryPoints:['client/local-frontend-sync.mjs'],
     bundle:true,write:false,format:'iife',globalName:'GainTraceLocalAcceptance',target:'es2022'});
   let html=execFileSync('git',['show','67df5cc:index.html'],{cwd:root,encoding:'utf8'});
@@ -62,11 +66,11 @@ const localFrontendSync=GainTraceLocalAcceptance.installLocalFrontendSync({
     applyTheme();
   },
   refresh:rerender,
-});
+}${apiOrigin===undefined?'':', {apiOrigin:'+JSON.stringify(apiOrigin)+'}'});
 localFrontendSync.start().then(boot).then(()=>localFrontendSync.connect(location.href));`);
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   if(!process.argv[2])throw Error('Provide an output file for the isolated acceptance build');
-  await writeFile(process.argv[2],await buildLocalFrontendSync());
+  await writeFile(process.argv[2],await buildLocalFrontendSync({apiOrigin:process.argv[3]}));
 }

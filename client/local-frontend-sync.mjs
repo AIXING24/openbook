@@ -20,10 +20,9 @@ function changes(previous,next){
 
 // Included only by the local acceptance build. The original storage key keeps
 // the displayed ledger and the unsent journal in a single synchronous write.
-export function installLocalFrontendSync(host,{fetch:network=window.fetch.bind(window)}={}){
-  const {origin}=location;
+export function installLocalFrontendSync(host,{apiOrigin=location.origin,fetch:network=window.fetch.bind(window)}={}){
   const store=indexedDbStore({name:'gaintrace-frontend-acceptance'});
-  const manager=emailSession({endpoint:origin,fetch:network,
+  const manager=emailSession({endpoint:apiOrigin,fetch:network,
     stripFragment:()=>window.history.replaceState(null,'',location.pathname)});
   const rawState=()=>host.read();
   const journal=()=>rawState()?.[journalKey];
@@ -67,7 +66,7 @@ export function installLocalFrontendSync(host,{fetch:network=window.fetch.bind(w
   async function connect(url){
     const session=await manager.complete(url);
     if(!session)return;
-    api=ledgerApi({endpoint:origin,identityKey:session.identityKey,getSession:manager.get,fetch:network});
+    api=ledgerApi({endpoint:apiOrigin,identityKey:session.identityKey,getSession:manager.get,fetch:network});
     const active=journal();
     if(active){
       if(active.identityKey!==session.identityKey){

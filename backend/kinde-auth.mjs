@@ -1,3 +1,5 @@
+import {readBoundedText} from './bounded-text.mjs';
+
 // Kinde public-client PKCE adapter. Not enabled in the public mock Worker.
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -7,13 +9,8 @@ const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const opaque=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{43}$/.test(value);
 const email=value=>typeof value==='string'&&value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value.toLowerCase():null;
 const cookieName='__Host-gaintrace-kinde';
-async function bodyText(response,limit){
-  const reader=response.body?.getReader(),chunks=[];let size=0;
-  if(reader)for(;;){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>limit){await reader.cancel();throw Error('Response exceeds limit');}chunks.push(part.value);}
-  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
-  return decoder.decode(bytes);
-}
-export function kindeAuth({db,issuer,clientId,apiOrigin,allowedOrigin,returnUrl,allowedEmails,fetch:fetcher=globalThis.fetch,now=()=>Date.now(),sessionTtlMs=3600000}){
+export function kindeAuth({db,issuer,clientId,apiOrigin,allowedOrigin,returnUrl,allowedEmails,enforceSessionAllowlist=false,
+  fetch:fetcher=globalThis.fetch,now=()=>Date.now(),sessionTtlMs=3600000}){
   const api=new URL(apiOrigin),destination=new URL(returnUrl),allow=new Set((allowedEmails||[]).map(email).filter(Boolean));
   if(!/^https:\/\/[a-z0-9-]+\.kinde\.com$/.test(issuer)||! /^[a-zA-Z0-9_-]{16,100}$/.test(clientId||'')||api.protocol!=='https:'||api.origin!==apiOrigin||api.username||api.password||api.pathname!=='/'||api.search||api.hash||destination.protocol!=='https:'||destination.origin!==allowedOrigin||destination.username||destination.password||destination.search||destination.hash||!allow.size||allow.size>50||!Number.isInteger(sessionTtlMs)||sessionTtlMs<60000||sessionTtlMs>3600000)throw Error('Explicit Kinde pilot configuration required');
   const callback=apiOrigin+'/auth/kinde/callback';
@@ -26,7 +23,7 @@ export function kindeAuth({db,issuer,clientId,apiOrigin,allowedOrigin,returnUrl,
   let keys,keysAt=0,loading;
   const providerJson=async(url,options={})=>{
     const response=await fetcher(url,{...options,redirect:'manual',signal:AbortSignal.timeout(10000)});
-    if(!response.ok)throw Error('Provider unavailable');return JSON.parse(await bodyText(response,64000));
+    if(!response.ok)throw Error('Provider unavailable');return JSON.parse(await readBoundedText(response,64000));
   };
   const loadKeys=async(force=false)=>{
     if(keys&&(!force&&now()-keysAt<3600000||force&&now()-keysAt<60000))return keys;
@@ -62,7 +59,8 @@ export function kindeAuth({db,issuer,clientId,apiOrigin,allowedOrigin,returnUrl,
   const authenticate=async request=>{
     const token=request.headers.get('authorization')?.match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1];if(!token)return null;
     const row=await db.prepare('SELECT s.user_id,u.email,s.expires_at FROM gt_auth_sessions s JOIN gt_auth_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(await hash(token),now()).first();
-    return row?{id:row.user_id,email:row.email,expiresAt:row.expires_at}:null;
+    return row&&(!enforceSessionAllowlist||allow.has(email(row.email)))
+      ?{id:row.user_id,email:row.email,expiresAt:row.expires_at}:null;
   };
   const route=async request=>{
     const url=new URL(request.url),path=url.pathname;
@@ -115,7 +113,7 @@ export function kindeAuth({db,issuer,clientId,apiOrigin,allowedOrigin,returnUrl,
       if(token)await db.prepare('DELETE FROM gt_auth_sessions WHERE token_hash=?').bind(await hash(token)).run();return json(request,{loggedOut:true});
     }
     if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return json(request,{error:'JSON required'},415);
-    let body;try{body=JSON.parse(await bodyText(request,2000));}catch{return json(request,{error:'Invalid or oversized exchange'},400);}
+    let body;try{body=JSON.parse(await readBoundedText(request,2000));}catch{return json(request,{error:'Invalid or oversized exchange'},400);}
     if(!body||Array.isArray(body)||!opaque(body.code)||!opaque(body.state)||typeof body.verifier!=='string'||! /^[A-Za-z0-9._~-]{43,128}$/.test(body.verifier))return json(request,{error:'Invalid exchange'},400);
     const token=random(),tokenHash=await hash(token),codeHash=await hash(body.code),challenge=await hash(body.verifier),stamp=now();
     const results=await db.batch([

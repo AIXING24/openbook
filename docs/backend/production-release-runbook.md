@@ -9,6 +9,14 @@
 3. **先接告警并演练停机。** 观察任务应独立于日终 Cron，凭只读权限查看平台计划投递记录、目标检查点、发布审计和旧快照读结果。先在合成环境验证告警能到达指定接收端，以及停机后写入确实停止。通知渠道尚未配置，接收人需在正式启动前确认。
 4. **最后启用日终。** 正式入口和告警均验收后，另行确认真实账本备份、对账和授权。从最后已确认快照的下一交易日开始，核对第一轮投递、当前快照可读和逐日唯一发布。历史回填日期单独审核。
 
+## 正式账本 API 本机候选
+
+正式 API 入口为 [production-ledger-worker.mjs](../../backend/production-ledger-worker.mjs)。[Pages 配置草案](../../backend/wrangler.ledger-production.example.json) 默认使用 `AUTH_MODE=disabled`。授权启用前核对正式 D1、HTTPS API 主机、Kinde 应用与邮箱许可名单。如获准启用正式入口，使用 `AUTH_MODE=kinde-production` 并通过 Secret 提供 `AUTH_ALLOWED_EMAILS`，不要将其写入仓库。
+
+- `AUTH_FRONTEND_ORIGIN` 填正式前端来源，`AUTH_RETURN_URL` 填该来源下的完整 `/openbook/` 地址。Kinde 应用登记 `AUTH_API_ORIGIN` 加 `/auth/kinde/callback`。账本请求仅接受该前端来源及有效应用会话，账本归属由会话决定。
+- 从 `backend` 目录运行 `node scripts/build-production-ledger-pages.mjs` 可生成本机 Pages API 包；运行 `node scripts/build-local-frontend-sync.mjs <输出 HTML> <API HTTPS 来源>` 可建立分开来源的本机前端验收页。两个命令只生成本机文件。
+- 候选已用模拟 Kinde、临时 D1 和真实客户端会话及同步模块验证跨域预检、登录回到 `/openbook/`、导入、回执丢失重试、历史查询及账户隔离。相关定向回归 29 项通过；后端全量 619 项、前端全量 35 项通过。发布预检仍要求核对正式入口、应用及回调、D1 和账本归属。
+
 ## 告警初值
 
 | 触发条件 | 动作 |

@@ -8,3 +8,4 @@ node_modules/
 *.local.json
 .validation-secrets.json
 .pages-output/
+.pages-ledger-output/
