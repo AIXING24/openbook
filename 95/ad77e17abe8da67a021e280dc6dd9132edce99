@@ -1,0 +1,38 @@
+backend/tests/ledger-link.test.mjs
+  s_f77094b140ca1b::t_06860871d7143a 7,11,49-56
+backend/migration.mjs
+  s_f77094b140ca1b::t_f21b3d238dfd29 2-3
+  s_f77094b140ca1b::t_2a154d531de7c8 7,45-47
+backend/ledger-routes.mjs
+  s_f77094b140ca1b::t_2a154d531de7c8 16,27,62
+docs/backend/production-ingress-preflight.md
+  s_f77094b140ca1b::t_dd1d5b0565b7e2 38-55
+backend/production-ledger-worker.mjs
+  s_f77094b140ca1b::t_2a154d531de7c8 98
+backend/ledger-trade.mjs
+  s_f77094b140ca1b::t_f21b3d238dfd29 1-9
+docs/backend/production-login-iphone-safari-checklist.md
+  s_f77094b140ca1b::t_dd1d5b0565b7e2 1-26
+backend/operations.mjs
+  s_f77094b140ca1b::t_f21b3d238dfd29 2-3
+  s_f77094b140ca1b::t_2a154d531de7c8 5,16-18
+backend/tests/production-ledger-worker.test.mjs
+  s_f77094b140ca1b::t_037b295d71fb0d 48,51,133-139,145-147,155-158,163-167,169-170,172-188
+  s_f77094b140ca1b::t_f1bd14805da28f 28,123,193-240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "95ad77e17abe8da67a021e280dc6dd9132edce99",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
