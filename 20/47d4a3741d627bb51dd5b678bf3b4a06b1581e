@@ -1,0 +1,27 @@
+backend/ops/eod-production-sources.mjs
+  s_f77094b140ca1b::t_aa00d04c2e9af0 43,86,88-89
+docs/backend/production-release-runbook.md
+  s_f77094b140ca1b::t_e348e752fe5d53 106,109
+  s_f77094b140ca1b::t_d5895fad6308ba 112
+backend/tests/eod-observation-rollover.test.mjs
+  s_f77094b140ca1b::t_1a58154922540b 1-152
+backend/schema-us-eod-observation.sql
+  s_f77094b140ca1b::t_aa00d04c2e9af0 5-6,13,20,23-26
+  s_f77094b140ca1b::t_37ad7a7bdba9bc 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "2047d4a3741d627bb51dd5b678bf3b4a06b1581e",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
