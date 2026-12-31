@@ -52,11 +52,11 @@ export function observerCollector(collection,readToken,{signal,fetcher,clock=Dat
 export function observerAdapters({collection,receiptUrl,readToken,deliveryToken},options={}){
   if(!deliveryToken||readToken===deliveryToken)throw Error('Separate read and delivery credentials are required');
   return {
-    collect:observerCollector(collection,readToken,options),
+    collect:observerCollector(collection,readToken,{...options,fetcher:options.collectFetcher??options.fetcher}),
     async deliver(event){
       const receipt=await requestObserverJson(receiptUrl,deliveryToken,{method:'POST',
         headers:{'content-type':'application/json','idempotency-key':event.id},body:JSON.stringify(event),
-        signal:options.signal,fetcher:options.fetcher});
+        signal:options.signal,fetcher:options.deliveryFetcher??options.fetcher});
       if(receipt?.id!==event.id)throw Error('Wrong alert acknowledgement');
     },
   };

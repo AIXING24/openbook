@@ -49,21 +49,30 @@ function sqliteOutbox(storage){
 }
 
 function workerAdapters(env,outbox){
-  const endpoints=[env.OBSERVER_CRON_URL,env.OBSERVER_MARKET_URL,env.OBSERVER_LEDGER_URL];
+  const externalEndpoints=[env.OBSERVER_CRON_URL,env.OBSERVER_MARKET_URL,env.OBSERVER_LEDGER_URL];
+  const evidence=env.OBSERVER_EVIDENCE;
+  if(evidence&&externalEndpoints.some(Boolean))throw Error('Select one observer evidence transport');
+  const endpoints=evidence?['cron','market','ledger'].map(route=>'https://observer-evidence.internal/'+route):externalEndpoints;
   if(!endpoints.every(value=>parseEndpoint(value,false)))throw Error('Observer HTTPS endpoints are not configured');
   const [deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl]=endpoints;
   const collection={deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl,maxEvidenceAgeMs:120_000};
   const readToken=env.GAINTRACE_OBSERVER_READ_TOKEN;
+  const collectFetcher=evidence?(url,options)=>evidence.fetch(url,options):undefined;
+  const receipt=env.OBSERVER_RECEIPTS;
+  if(receipt&&(env.OBSERVER_RECEIPT_URL||env.OBSERVER_DELIVERY==='resend'))
+    throw Error('Select one observer receipt transport');
   if(env.OBSERVER_DELIVERY==='resend'){
     const apiKey=env.RESEND_API_KEY;
     if(readToken===apiKey)throw Error('Separate read and delivery credentials are required');
-    return {collect:observerCollector(collection,readToken),
+    return {collect:observerCollector(collection,readToken,{fetcher:collectFetcher}),
       deliver:resendDelivery({apiKey,from:env.OBSERVER_RESEND_FROM,to:env.OBSERVER_RESEND_TO},outbox)};
   }
-  const receiptUrl=env.OBSERVER_RECEIPT_URL;
+  const receiptUrl=receipt?'https://observer-receipts.internal/receipt':env.OBSERVER_RECEIPT_URL;
   if((env.OBSERVER_DELIVERY??'webhook')!=='webhook'||!parseEndpoint(receiptUrl,false))
     throw Error('Observer Webhook is not configured');
-  return observerAdapters({collection,receiptUrl,readToken,deliveryToken:env.GAINTRACE_OBSERVER_DELIVERY_TOKEN});
+  const deliveryFetcher=receipt?(url,options)=>receipt.fetch(url,options):undefined;
+  return observerAdapters({collection,receiptUrl,readToken,deliveryToken:env.GAINTRACE_OBSERVER_DELIVERY_TOKEN},
+    {collectFetcher,deliveryFetcher});
 }
 
 export class ObserverOutbox extends DurableObject{

@@ -7,8 +7,8 @@ import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {Miniflare,Response} from 'miniflare';
 
-const minute=60_000,readToken='synthetic-reader',resendToken='synthetic-sender';
-const observerOrigin='https://evidence.test';
+const minute=60_000,readToken='synthetic-reader',receiptToken='synthetic-sender';
+const observerOrigin='https://observer-evidence.internal';
 const runtimeOptions={modules:true,compatibilityDate:'2026-08-06',cf:false,host:'127.0.0.1',port:0};
 const script=name=>fileURLToPath(new URL('../ops/'+name+'.mjs',import.meta.url));
 const auth={authorization:'Bearer '+readToken};
@@ -19,13 +19,14 @@ test('the observer reads three private sources and closes the same incidents onc
   const file=join(folder,'synthetic.sqlite');
   const fixture=new DatabaseSync(file);
   const ledger=new DatabaseSync(file,{readOnly:true});
-  let evidenceWorker,observer;
+  let runtime;
   context.after(async ()=>{
-    await observer?.dispose();
-    await evidenceWorker?.dispose();
-    ledger.close();
-    fixture.close();
-    await rm(folder,{recursive:true,force:true});
+    try{await runtime?.dispose();}
+    finally{
+      ledger.close();
+      fixture.close();
+      await rm(folder,{recursive:true,force:true});
+    }
   });
   fixture.exec(`
     CREATE TABLE snapshots(date TEXT PRIMARY KEY,payload TEXT);
@@ -59,7 +60,7 @@ test('the observer reads three private sources and closes the same incidents onc
       }catch(error){errors.push(error);return new Response(null,{status:500});}
     };
   }
-  evidenceWorker=new Miniflare({...runtimeOptions,scriptPath:script('eod-evidence-worker'),
+  const evidenceConfig={name:'evidence',scriptPath:script('eod-evidence-worker'),
     bindings:{GAINTRACE_OBSERVER_READ_TOKEN:readToken},
     serviceBindings:{
       WINDOW_SOURCE:source('/window',()=>({expectedRunning:true,windowOpenAt:opened,previousDate,
@@ -71,10 +72,38 @@ test('the observer reads three private sources and closes the same incidents onc
         {date,pending:Boolean(isPending.get(date)),readable:readable(date),publicationCount:publications.get(date).count},
       ]})),
     },
-  });
-  async function collect(path,init={}){
-    return evidenceWorker.dispatchFetch(observerOrigin+path,init);
-  }
+  };
+  const observerConfig={name:'observer',scriptPath:script('eod-observer-worker'),
+    durableObjects:{OBSERVER_OUTBOX:{className:'ObserverOutbox',useSQLite:true}},
+    bindings:{OBSERVER_ENABLED:'1',OBSERVER_DELIVERY:'webhook',GAINTRACE_OBSERVER_READ_TOKEN:readToken,
+      GAINTRACE_OBSERVER_DELIVERY_TOKEN:receiptToken},
+    serviceBindings:{
+      OBSERVER_EVIDENCE:'evidence',
+      async OBSERVER_RECEIPTS(request){
+        try{
+          assert.equal(request.url,'https://observer-receipts.internal/receipt');
+          assert.equal(request.method,'POST');
+          assert.equal(request.headers.get('authorization'),'Bearer '+receiptToken);
+          const key=request.headers.get('idempotency-key');
+          const event=await request.json();
+          assert.equal(key,event.id);
+          assert.deepEqual(Object.keys(event).sort(),['code','id','incident','observedAt','severity','status']);
+          assert.ok(!sent.some(previous=>previous.key===key));
+          sent.push({key,label:event.status==='clear'?'恢复':'告警',code:event.code});
+          return Response.json({id:key});
+        }catch(error){errors.push(error);return new Response(null,{status:500});}
+      },
+    },
+  };
+  const rejectEgress=request=>{
+    errors.push(Error('Public outbound request attempted: '+new URL(request.url).origin));
+    return new Response(null,{status:500});
+  };
+  runtime=new Miniflare({...runtimeOptions,workers:[evidenceConfig,observerConfig].map(config=>({
+    ...runtimeOptions,...config,outboundService:rejectEgress,
+  }))});
+  const evidenceWorker=await runtime.getWorker('evidence');
+  const collect=(path,init={})=>evidenceWorker.fetch(observerOrigin+path,init);
   assert.equal((await collect('/ledger')).status,401);
   assert.equal((await collect('/cron',{method:'POST',headers:auth})).status,405);
   assert.equal((await collect('/history',{headers:auth})).status,404);
@@ -83,33 +112,11 @@ test('the observer reads three private sources and closes the same incidents onc
   assert.deepEqual(await initialLedger.json(),{windowId,observedAt:base,symbols:2,backlogDays:1,catchUpDays:1,
     previousReadable:true,newSnapshotReadable:false,publicationCounts:[0]});
 
-  observer=new Miniflare({...runtimeOptions,scriptPath:script('eod-observer-worker'),
-    durableObjects:{OBSERVER_OUTBOX:{className:'ObserverOutbox',useSQLite:true}},
-    bindings:{OBSERVER_ENABLED:'1',OBSERVER_DELIVERY:'resend',RESEND_API_KEY:resendToken,
-      OBSERVER_RESEND_FROM:'onboarding@resend.dev',OBSERVER_RESEND_TO:'synthetic@example.test',
-      GAINTRACE_OBSERVER_READ_TOKEN:readToken,OBSERVER_CRON_URL:observerOrigin+'/cron',
-      OBSERVER_MARKET_URL:observerOrigin+'/market',OBSERVER_LEDGER_URL:observerOrigin+'/ledger'},
-    async outboundService(request){
-      try{
-        const url=new URL(request.url);
-        if(url.origin===observerOrigin)return collect(url.pathname,{method:request.method,headers:request.headers});
-        assert.equal(url.href,'https://api.resend.com/emails');
-        assert.equal(request.method,'POST');
-        assert.equal(request.headers.get('authorization'),'Bearer '+resendToken);
-        const key=request.headers.get('idempotency-key');
-        const {subject,text}=await request.json();
-        assert.ok(!text.includes('private-synthetic-content'));
-        assert.ok(!sent.some(event=>event.key===key));
-        sent.push({key,subject});
-        return Response.json({id:'synthetic-mail-'+sent.length});
-      }catch(error){errors.push(error);return new Response(null,{status:500});}
-    },
-  });
-  const worker=await observer.getWorker();
+  const worker=await runtime.getWorker('observer');
   const tick=()=>worker.scheduled({cron:'* * * * *'});
-  const subjects=()=>sent.map(event=>event.subject);
+  const subjects=()=>sent.map(event=>event.label+" · "+event.code);
   await tick();
-  assert.deepEqual(subjects(),['[GainTrace] 日终告警 · cron-delivery-missing','[GainTrace] 日终告警 · quote-or-fx-late']);
+  assert.deepEqual(subjects(),['告警 · cron-delivery-missing','告警 · quote-or-fx-late']);
   await tick();
   assert.equal(sent.length,2);
   assert.equal(snapshot.get(previousDate).payload,previous);
@@ -135,8 +142,8 @@ test('the observer reads three private sources and closes the same incidents onc
   assert.equal(sent.length,2,'Stale evidence cannot clear an alert');
   staleMarket=false;
   await tick();
-  assert.deepEqual(subjects().slice(2).sort(),['[GainTrace] 日终告警 · snapshot-catch-up-overdue',
-    '[GainTrace] 日终恢复 · cron-delivery-missing','[GainTrace] 日终恢复 · quote-or-fx-late'].sort());
+  assert.deepEqual(subjects().slice(2).sort(),['告警 · snapshot-catch-up-overdue',
+    '恢复 · cron-delivery-missing','恢复 · quote-or-fx-late'].sort());
 
   fixture.exec('BEGIN');
   insertSnapshot.run(date,JSON.stringify({date,marker:'new synthetic snapshot'}));
@@ -144,7 +151,7 @@ test('the observer reads three private sources and closes the same incidents onc
   fixture.exec('COMMIT');
   await tick();
   await tick();
-  assert.equal(subjects().at(-1),'[GainTrace] 日终恢复 · snapshot-catch-up-overdue');
+  assert.equal(subjects().at(-1),'恢复 · snapshot-catch-up-overdue');
   assert.equal(sent.length,6);
   for(const {key} of sent.filter(event=>event.key.endsWith(':open')))
     assert.ok(sent.some(event=>event.key===key.replace(/:open$/,':clear')));

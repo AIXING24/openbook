@@ -12,7 +12,7 @@
 
 ## 正式数据源绑定
 
-观察器通过内部 Service Binding 向采集 Worker 读取 `/cron`、`/market`、`/ledger`，继续使用独立的读凭证。采集 Worker 通过下表中的私有绑定取证。现有观察器调用方式是 HTTPS，接入云端前需要补上 Service Binding 的调用和本机回归。采集 Worker 保持无公开域名、无公共路由及无预览。 [Cloudflare Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
+观察器通过内部 Service Binding `OBSERVER_EVIDENCE` 向采集 Worker 读取 `/cron`、`/market`、`/ledger`，继续使用独立的读凭证。隔离模拟回执通过 `OBSERVER_RECEIPTS` 绑定，隔离配置不需要外部发件端点。采集 Worker 通过下表中的私有绑定取证。采集 Worker 保持无公开域名、无公共路由及无预览。 [Cloudflare Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
 
 | 绑定 | 正式来源和最小权限 | 当前缺口 |
 | --- | --- | --- |
@@ -46,3 +46,9 @@ Cron 控制面读到调度表达式只证明配置存在。运行态只以实际
 - 逐次记录观察器、采集 Worker、持久队列和隔离投递端的调用结果。能看到 CPU 的组件分别报样本数、中位数、P95、峰值、超过 10 ms 的次数和平台 CPU 终止数，注明毫秒取整与缺失样本。Free 的 Worker 与 Cron CPU 标线为 10 ms。将超线记录与实际终止分开，任何非预期终止或关键证据缺样均需说明，不能记为通过。 [Workers Free 限额](https://developers.cloudflare.com/workers/platform/limits/) · [调用日志字段](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)
 - 按组件分别记录 D1 `rows_read`、`rows_written`、隔离观察队列的 SQLite 行读写及模拟回执条数。分开记录事件注入或快照写入产生的消耗，避免混入只读采集成本。预检用账户余量和预计调用量做上界，运行中对照 D1 Free 的 500 万读行和 10 万写行每日额度。 [D1 Free 计量](https://developers.cloudflare.com/d1/platform/pricing/) · [Durable Objects 限额](https://developers.cloudflare.com/durable-objects/platform/limits/)
 - 报告逐阶段给出实际告警和恢复时延、旧快照抽查通过次数、逐日新快照发布计数、唯一回执计数、权限核验和清理复查。只留脱敏标识、计数和时间。平台数据与模拟时钟的结果分别标记。
+
+## 本轮绑定预检结果
+
+- 只读控制面查询见到 2 个既有验证 Worker、1 个 D1、0 个 Durable Object 命名空间，两验证 Worker 的 Cron 均为 0。未查 D1 内容。没有本轮新增云资源。
+- 本机 Workerd 通过私有绑定连接观察器、采集 Worker 和模拟收信端，三路请求和回执均有独立鉴权，任何公网出站请求都会让测试失败。合成演练得到 3 条告警和 3 条对应恢复通知，未重复；旧合成快照内容一致，新快照发布一次。
+- 云端预检尚未通过。隔离三路的服务目标还未准备好，运行期没有用于实际 Cloudflare 日志查询的专用只读凭证。此前的单条查询没有保存令牌。待隔离目标和日志读取凭证齐备后，再核对实际云端绑定、Cron、CPU、D1 和清理结果。本轮未部署、未触发云端调度、未发邮件。
