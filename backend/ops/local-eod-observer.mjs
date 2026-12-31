@@ -1,6 +1,6 @@
 import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
-import {evaluateEodHealth} from './production-release.mjs';
+import {observeOnce} from './observer-cycle.mjs';
 import {openObserverOutbox} from './observer-outbox.mjs';
 
 export async function runEodObserver({collect,deliver,statePath,intervalMs,signal,onError=console.error}){
@@ -8,22 +8,7 @@ export async function runEodObserver({collect,deliver,statePath,intervalMs,signa
   const outbox=openObserverOutbox(statePath);
   try{
     while(!signal.aborted){
-      try{
-        const sample=await collect();
-        const {issues}=evaluateEodHealth(sample);
-        outbox.record(issues,sample.now);
-      }catch{
-        if(!signal.aborted)onError('Observer sample or queue update unavailable');
-      }
-
-      // Keep an opening event ahead of its clearance even if delivery is retried.
-      const blocked=new Set();
-      for(const event of outbox.pending()){
-        if(signal.aborted)break;
-        if(blocked.has(event.incident))continue;
-        try{await deliver(event);outbox.acknowledge(event.id);}
-        catch{blocked.add(event.incident);if(!signal.aborted)onError('Alert delivery awaiting acknowledgement');}
-      }
+      await observeOnce({collect,deliver,outbox,signal,onError});
       try{await delay(intervalMs,undefined,{signal});}
       catch(error){if(!signal.aborted)throw error;}
     }

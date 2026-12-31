@@ -64,4 +64,15 @@ node --test backend/tests/production-release.test.mjs
 
 基于干净的 `3c24a84` 加本次改动，告警预检、三路采集与送达、观察器停机、丢失回执后重启续发、发布预检和日终共 16 项定向回归通过。验收使用本机回环、合成输入及临时数据库。
 
+### Workers Free 观察器候选
+
+[Worker 配置草案](../../backend/wrangler.eod-observer.example.json) 使用独立 Worker 和 SQLite Durable Object。草案的观察器开关为 `0`，Cron 为空，公开域名和预览均关闭。启用前单独确认观察器调度和发送渠道。业务日终的开关、绑定和 Cron 不参与观察器的触发。
+
+- 观察器端点由 `OBSERVER_CRON_URL`、`OBSERVER_MARKET_URL`、`OBSERVER_LEDGER_URL`、`OBSERVER_RECEIPT_URL` 提供。两个凭证分别用于三路只读 GET 和告警 POST。只接受 HTTPS，并拒绝跟随重定向。
+- SQLite 在同一事务写入活跃事件和待发通知。每次触发最多尝试八条待发通知，收到匹配回执后才删除。保留同一 Durable Object 绑定和对象名即可在运行时重启后续发未确认事件。观察器仅写自己的队列，无业务 D1 绑定。
+- 本机 Workerd 测试使用合成数据和可持久化的临时目录。首次回执失败后重启，观察器以原 ID 和原内容续发，接收端只记一次。收到有效回执后再次重启，旧告警不重发。跨窗口证据和重定向未关闭告警，有效恢复证据到达后只收到一条关联通知。测试未测量 Cloudflare Free 的实际 CPU。
+- 告警与发布定向回归 11 项通过。隔离副本全量运行 609 项，604 项通过。日终恢复的三项设置断言在未修改的 `9b9ad55` 上同样失败；Kinde 前端联动需要 Git 历史，补用完整工作副本后通过。
+
+原生 Cloudflare Email Sending 仍需接入发件域名，Free 只向已验证的地址发送。没有自有域名时，Resend 的共享测试地址可以发往自己的注册邮箱，幂等键有效期为 24 小时。长期方案也可评估个人 Google 账户的 Apps Script MailApp，由该账户发件，只使用发送权限。两条路线均未接入或实发。 [Cloudflare 邮件限制](https://developers.cloudflare.com/email-service/platform/limits/) · [Resend 测试收件范围](https://resend.com/docs/guides/neon-integration) · [Resend 幂等键时限](https://resend.com/changelog/idempotency-keys) · [Google MailApp](https://developers.google.com/apps-script/reference/mail/)
+
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)
