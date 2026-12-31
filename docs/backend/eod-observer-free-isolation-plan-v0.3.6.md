@@ -8,6 +8,8 @@
 
 通过同一会话对一个既有验证 Worker 做限定近五分钟、最多一条记录的临时日志查询，返回 HTTP 403。资源可见不能证明运行日志可读。正式候选的日志可见性和专用只读令牌还未验收；隔离演练开始前应先用该令牌读到临时 Worker 的已知投递样本。Free 账户上限是 5 个 Cron，D1 Free 上限是 10 个数据库。执行前复核套餐和实际使用余量。 [Workers Free 限额](https://developers.cloudflare.com/workers/platform/limits/) · [D1 Free 限额与计量](https://developers.cloudflare.com/d1/platform/pricing/)
 
+后续用专用只读令牌核验了上一轮 12 月 30 日的单条隔离投递，查询返回 HTTP 200。新隔离 Worker 的绑定和实测仍待验收。 [单条日志脱敏报告](observer-cron-log-access-v0.3.6.md)
+
 ## 正式数据源绑定
 
 观察器通过内部 Service Binding 向采集 Worker 读取 `/cron`、`/market`、`/ledger`，继续使用独立的读凭证。采集 Worker 通过下表中的私有绑定取证。现有观察器调用方式是 HTTPS，接入云端前需要补上 Service Binding 的调用和本机回归。采集 Worker 保持无公开域名、无公共路由及无预览。 [Cloudflare Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
