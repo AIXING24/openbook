@@ -1,0 +1,27 @@
+backend/tests/eod-evidence-worker.test.mjs
+  s_f77094b140ca1b::t_99ef7326045311 10-11,22,63,75-101,105-106,115,117,119,145-146,154
+  s_f77094b140ca1b::t_10074cbea43037 24-29
+  s_f77094b140ca1b::t_f732a4e8a3d5c0 102-104
+backend/ops/observer-evidence.mjs
+  s_f77094b140ca1b::t_142b1d9c7f34e6 55,59
+backend/ops/eod-observer-worker.mjs
+  s_f77094b140ca1b::t_142b1d9c7f34e6 52-55,60-63,67,70,73-75
+docs/backend/eod-observer-free-isolation-plan-v0.3.6.md
+  s_f77094b140ca1b::t_d8c3e71a87974f 15,49-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "9f8fe79219ec8e0d2ac4fe0cebd25dd1d9d6e232",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
