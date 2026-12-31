@@ -11,6 +11,8 @@ import {cloudSync} from '../../client/sync.mjs';
 import {fixture,old,packImport,upload} from './runtime.mjs';
 import {tradeSignature} from '../import-format.mjs';
 import {buildLocalFrontendSync} from '../scripts/build-local-frontend-sync.mjs';
+import {productionEvidenceSource} from '../ops/eod-production-sources.mjs';
+import {runUsEodTick} from '../us-eod-worker.mjs';
 const issuer='https://gaintrace-test.kinde.com',origin='https://api.example.test',clientId='test-public-client-id';
 const b64=value=>Buffer.from(value).toString('base64url');
 test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects',async t=>{
@@ -152,6 +154,34 @@ test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects'
     assert.equal(new URL(response.headers.get('location')).hash,'#gt_error=login-rejected');
     assert.equal((await db.prepare('SELECT count(*) n FROM gt_auth_users').first()).n,before);
   });
+  await t.test('the test Pages wrapper only supports its own origin and its test return page',async()=>{
+    const frontend='https://frontend.example.test';
+    const foreignPreflight=await mf.dispatchFetch(origin+'/api/session/exchange',{method:'OPTIONS',headers:{
+      origin:frontend,'access-control-request-method':'POST','access-control-request-headers':'content-type',
+    }});
+    assert.equal(foreignPreflight.status,403);
+    assert.equal(foreignPreflight.headers.get('access-control-allow-origin'),null);
+    const localPreflight=await mf.dispatchFetch(origin+'/api/session/exchange',{method:'OPTIONS',headers:{origin}});
+    assert.equal(localPreflight.status,204);
+    assert.equal(localPreflight.headers.get('access-control-allow-origin'),origin);
+    const ledgerPreflight=await mf.dispatchFetch(origin+'/api/ledger/meta',{method:'OPTIONS',headers:{
+      origin:frontend,'access-control-request-method':'GET','access-control-request-headers':'authorization',
+    }});
+    assert.equal(ledgerPreflight.status,401);
+    assert.equal(ledgerPreflight.headers.get('access-control-allow-origin'),null);
+    const login=await mf.dispatchFetch(origin+'/auth/complete?'+new URLSearchParams({state,challenge}),{redirect:'manual'});
+    assert.equal(login.status,303);
+    const authorize=new URL(login.headers.get('location'));
+    assert.equal(authorize.searchParams.get('redirect_uri'),origin+'/auth/kinde/callback');
+    const flow={state:authorize.searchParams.get('state'),nonce:authorize.searchParams.get('nonce'),
+      cookie:login.headers.get('set-cookie').split(';')[0]};
+    await mockProvider(flow,'alice');
+    const result=await callback(flow);
+    assert.equal(result.status,303);
+    const target=new URL(result.headers.get('location'));
+    assert.equal(target.origin+target.pathname,origin+'/auth/test');
+    assert.ok(new URLSearchParams(target.hash.slice(1)).get('gt_code'));
+  });
   await t.test('released frontend stages a mixed backup, recovers offline edits and rolls back to the local ledger',async()=>{
     const html=await buildLocalFrontendSync(),database=new IDBFactory();
     const shared=new Map(),tabs=new Set(),held=new Map();
@@ -249,6 +279,38 @@ test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects'
     assert.deepEqual(copy((await window.eval('PnlHistory.exportData()')).snapshots),[point]);
     const accountRow=await db.prepare("SELECT a.id,a.generation FROM gt_accounts a JOIN gt_auth_users u ON a.id='email:'||u.id WHERE u.email='bob@example.test'").first();
     assert.ok(accountRow.generation);
+    for(const name of ['schema-us-eod.sql','schema-us-eod-observation.sql']){
+      await db.exec(readFileSync(new URL('../'+name,import.meta.url),'utf8').split('\n')
+        .filter(line=>line.trim()&&!line.startsWith('--')).join(' '));
+    }
+    const firstEodDay='2026-11-12',preflightTime=Date.parse('2026-11-13T01:20:00Z');
+    await db.batch([
+      db.prepare('INSERT INTO gt_us_eod_target(account,next_date) VALUES(?,?)').bind(accountRow.id,firstEodDay),
+      db.prepare("INSERT INTO gt_us_eod_calendar VALUES(?,'16:00',?)").bind(firstEodDay,firstEodDay),
+    ]);
+    const stopped=JSON.parse(readFileSync(new URL('../wrangler.us-eod.example.json',import.meta.url),'utf8'));
+    assert.deepEqual(stopped.triggers.crons,[]);
+    assert.deepEqual(await runUsEodTick({scheduledTime:preflightTime},
+      {...stopped.vars,US_EOD_ACCOUNT:accountRow.id,DB:db,MASSIVE_API_KEY:'synthetic-source-key'},
+      {now:preflightTime,fetchSource:()=>assert.fail('Preflight must not request a quote')}),{status:'disabled'});
+    const sourceDraft=JSON.parse(readFileSync(new URL('../wrangler.eod-sources.example.json',import.meta.url),'utf8'));
+    const sources=productionEvidenceSource({clock:()=>preflightTime,fetchLogs:()=>assert.fail('Preflight must not query Cloudflare logs')});
+    const scope={account:accountRow.id,startDate:firstEodDay,endDate:firstEodDay,previousDate:point.date};
+    const readSource=async path=>{
+      const response=await sources.fetch(new Request('https://evidence-source.internal'+path,{
+        headers:{authorization:'Bearer synthetic-evidence-token'},
+      }),{...sourceDraft.vars,EOD_OBSERVER_SCOPE:JSON.stringify(scope),OBSERVATION_DB:db,
+        GAINTRACE_EVIDENCE_SOURCE_TOKEN:'synthetic-evidence-token'});
+      assert.equal(response.status,200);
+      return response.json();
+    };
+    const evidenceWindow=await readSource('/window');
+    assert.equal(evidenceWindow.expectedRunning,false);
+    const health=await readSource('/health?window='+evidenceWindow.windowId);
+    assert.deepEqual(health.previous,{date:point.date,readable:true});
+    assert.deepEqual(health.days,[{date:firstEodDay,pending:true,readable:false,publicationCount:0}]);
+    assert.deepEqual(await db.prepare('SELECT next_date,last_tick,lease_until FROM gt_us_eod_target WHERE account=?')
+      .bind(accountRow.id).first(),{next_date:firstEodDay,last_tick:null,lease_until:0});
     const cloudTrades=async()=> (await db.prepare('SELECT payload FROM gt_trades WHERE generation=? ORDER BY ordinal').bind(accountRow.generation).all()).results.map(row=>JSON.parse(row.payload));
     async function add(picked,qty){
       get('#tabs [data-view="add"]').click();

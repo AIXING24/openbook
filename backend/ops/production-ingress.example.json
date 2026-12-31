@@ -1,0 +1,46 @@
+{
+  "releaseCommit": null,
+  "ledgerApi": {
+    "implementation": "mock-only",
+    "entrypoint": null,
+    "frontendOrigin": "https://aixing24.github.io",
+    "apiOrigin": "https://gaintrace-ledger-api.pages.dev",
+    "kindeIssuer": "https://gaintrace.kinde.com",
+    "kindeClientId": null,
+    "kindeCallback": "https://gaintrace-ledger-api.pages.dev/auth/kinde/callback",
+    "account": null,
+    "databaseId": null
+  },
+  "eodWorker": {
+    "account": null,
+    "databaseId": null,
+    "calendarVerified": false,
+    "symbolsVerified": false,
+    "backupAndRestoreVerified": false
+  },
+  "observer": {
+    "independentOfEodCron": false,
+    "deliveryVerified": false,
+    "stopDrillVerified": false
+  },
+  "ingressDraft": {
+    "apiProjectName": "gaintrace-ledger-api",
+    "apiProjectProvisioned": false,
+    "frontendReturnUrl": "https://aixing24.github.io/openbook/",
+    "proposedKindeLogoutReturnUrl": "https://aixing24.github.io/openbook/",
+    "formalKindeCallbackVerified": false,
+    "authenticationSource": "Separate reviewed Kinde public client with PKCE",
+    "applicationSecretNames": ["AUTH_ALLOWED_EMAILS"],
+    "cloudflareAccountSource": "backend/wrangler.local.json account_id (confirmed account, not a ledger owner key)",
+    "databaseName": null,
+    "requiredDatabaseBindings": {
+      "ledgerApi": "DB",
+      "personalUsEodWorker": "DB",
+      "observerSourceWorker": "OBSERVATION_DB"
+    },
+    "schemaOrder": ["schema.sql", "schema-auth.sql", "schema-kinde.sql", "schema-us-eod.sql", "schema-us-eod-observation.sql"],
+    "initialUS_EOD_ENABLED": "0",
+    "initialObserverEnabled": "0",
+    "initialCrons": []
+  }
+}

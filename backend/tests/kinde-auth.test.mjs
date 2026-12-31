@@ -48,7 +48,9 @@ test('Kinde PKCE, verified identities and application sessions remain isolated',
     assert.equal(flow.location.origin,issuer);assert.equal(params.get('scope'),'openid email');assert.equal(params.get('code_challenge_method'),'S256');assert.equal(params.has('client_secret'),false);
     assert.match(flow.response.headers.get('set-cookie'),/Secure; HttpOnly; SameSite=Lax; Path=\//);
     const response=await callback(flow);assert.equal(response.status,303);assert.ok(handoff(response));
-    assert.equal(new URL(response.headers.get('location')).origin,origin);assert.match(response.headers.get('set-cookie'),/Max-Age=0/);
+    const destination=new URL(response.headers.get('location'));
+    assert.equal(destination.origin+destination.pathname,origin+'/openbook/');
+    assert.match(response.headers.get('set-cookie'),/Max-Age=0/);
     alice=await (await exchange(handoff(response))).json();assert.ok(alice.token);assert.equal(alice.expiresAt,stamp+3600000);
     const identity=await auth.authenticate(new Request(apiOrigin,{headers:{authorization:'Bearer '+alice.token}}));assert.equal(identity.id,alice.user.id);
     const rows=JSON.stringify(await r.db.prepare('SELECT * FROM gt_auth_sessions').all())+JSON.stringify(await r.db.prepare('SELECT * FROM gt_auth_handoffs').all());assert.ok(!rows.includes(alice.token)&&!rows.includes('not-retained'));
