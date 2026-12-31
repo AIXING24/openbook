@@ -73,6 +73,12 @@ node --test backend/tests/production-release.test.mjs
 - 本机 Workerd 测试使用合成数据和可持久化的临时目录。首次回执失败后重启，观察器以原 ID 和原内容续发，接收端只记一次。收到有效回执后再次重启，旧告警不重发。跨窗口证据和重定向未关闭告警，有效恢复证据到达后只收到一条关联通知。测试未测量 Cloudflare Free 的实际 CPU。
 - 告警与发布定向回归 11 项通过。隔离副本全量运行 609 项，604 项通过。日终恢复的三项设置断言在未修改的 `9b9ad55` 上同样失败；Kinde 前端联动需要 Git 历史，补用完整工作副本后通过。
 
-原生 Cloudflare Email Sending 仍需接入发件域名，Free 只向已验证的地址发送。没有自有域名时，Resend 的共享测试地址可以发往自己的注册邮箱，幂等键有效期为 24 小时。长期方案也可评估个人 Google 账户的 Apps Script MailApp，由该账户发件，只使用发送权限。两条路线均未接入或实发。 [Cloudflare 邮件限制](https://developers.cloudflare.com/email-service/platform/limits/) · [Resend 测试收件范围](https://resend.com/docs/guides/neon-integration) · [Resend 幂等键时限](https://resend.com/changelog/idempotency-keys) · [Google MailApp](https://developers.google.com/apps-script/reference/mail/)
+原生 Cloudflare Email Sending 仍需接入发件域名，Free 只向已验证的地址发送。没有自有域名时，Resend 的共享测试地址可以发往自己的注册邮箱，幂等键有效期为 24 小时。个人 Google 账户的 Apps Script MailApp 可作为长期备选。 [Cloudflare 邮件限制](https://developers.cloudflare.com/email-service/platform/limits/) · [Resend 测试收件范围](https://resend.com/docs/guides/neon-integration) · [Resend 幂等键时限](https://resend.com/changelog/idempotency-keys) · [Google MailApp](https://developers.google.com/apps-script/reference/mail/)
+
+Resend Free 已用本机 CLI 验证实际进箱和重试去重。观察器的 Resend 适配仅用模拟 API 回执验证。选用该渠道时设置 `OBSERVER_DELIVERY=resend`，提供 `OBSERVER_RESEND_FROM` 和单一 `OBSERVER_RESEND_TO`，以及独立的发件密钥 `RESEND_API_KEY`。收到 Resend 邮件 ID 表示 API 已接收，实际到达收件服务器应查送达记录。默认配置继续停用。
+
+SQLite 在首次出站前保存发送内容和时间。重启以原事件 ID 和原请求内容续发。发件账户应保持相同，已有待确认事件时先核对再切换渠道。首次尝试满 23 小时 59 分钟后，队列停止自动重发该事件及其关联通知，保留在 `resend_attempts.needs_review` 核对清单，其他事件继续处理。核对时以 Resend 送达记录为准。 [合成送达脱敏报告](resend-free-synthetic-delivery-v0.3.6.md)
+
+在干净的 `4c68f4e` 基线上加入本次适配后，告警、重启、发布预检、停机和日终共 19 项定向回归通过。模拟接收后缺失回执和缺少邮件 ID，重启续发沿用原 ID 和请求内容，开告警与恢复各接收一次。超期事件及其恢复保存在队列中供核对，无关告警仍可处理。本次适配验收未再次发邮件。
 
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)

@@ -29,25 +29,32 @@ function makeSample(runtime,market,ledger,now,maxAge){
     newSnapshotReadable:ledger.newSnapshotReadable,publicationCounts:ledger.publicationCounts};
 }
 
-export function observerAdapters({collection,receiptUrl,readToken,deliveryToken},{signal,fetcher=fetch,clock=Date.now}={}){
-  if(!readToken||!deliveryToken||readToken===deliveryToken)throw Error('Separate read and delivery credentials are required');
-  async function request(url,token,{method,headers,body}){
-    const timeout=AbortSignal.timeout(2500);
-    const reply=await fetcher(url,{method,body,headers:{...headers,authorization:'Bearer '+token},redirect:'manual',
-      signal:signal?AbortSignal.any([signal,timeout]):timeout});
-    if(!reply.ok)throw Error('Observer endpoint failed');
-    return reply.json();
-  }
+export async function requestObserverJson(url,token,{method,headers,body,signal,fetcher=fetch}){
+  const timeout=AbortSignal.timeout(2500);
+  const reply=await fetcher(url,{method,body,headers:{...headers,authorization:'Bearer '+token},redirect:'manual',
+    signal:signal?AbortSignal.any([signal,timeout]):timeout});
+  if(!reply.ok)throw Error('Observer endpoint failed');
+  return reply.json();
+}
+
+export function observerCollector(collection,readToken,{signal,fetcher,clock=Date.now}={}){
+  if(!readToken)throw Error('A read-only observer credential is required');
+  return async ()=>{
+    const [runtime,market,ledger]=await Promise.all([
+      collection.deliveryLogUrl,collection.marketReadinessUrl,collection.ledgerHealthUrl,
+    ].map(url=>requestObserverJson(url,readToken,{method:'GET',signal,fetcher})));
+    return makeSample(runtime,market,ledger,clock(),collection.maxEvidenceAgeMs);
+  };
+}
+
+export function observerAdapters({collection,receiptUrl,readToken,deliveryToken},options={}){
+  if(!deliveryToken||readToken===deliveryToken)throw Error('Separate read and delivery credentials are required');
   return {
-    async collect(){
-      const [runtime,market,ledger]=await Promise.all([
-        collection.deliveryLogUrl,collection.marketReadinessUrl,collection.ledgerHealthUrl,
-      ].map(url=>request(url,readToken,{method:'GET'})));
-      return makeSample(runtime,market,ledger,clock(),collection.maxEvidenceAgeMs);
-    },
+    collect:observerCollector(collection,readToken,options),
     async deliver(event){
-      const receipt=await request(receiptUrl,deliveryToken,{method:'POST',
-        headers:{'content-type':'application/json','idempotency-key':event.id},body:JSON.stringify(event)});
+      const receipt=await requestObserverJson(receiptUrl,deliveryToken,{method:'POST',
+        headers:{'content-type':'application/json','idempotency-key':event.id},body:JSON.stringify(event),
+        signal:options.signal,fetcher:options.fetcher});
       if(receipt?.id!==event.id)throw Error('Wrong alert acknowledgement');
     },
   };

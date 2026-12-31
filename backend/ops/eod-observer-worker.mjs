@@ -1,7 +1,8 @@
 import {DurableObject} from 'cloudflare:workers';
 import {observeOnce} from './observer-cycle.mjs';
-import {observerAdapters,parseEndpoint} from './observer-evidence.mjs';
+import {observerAdapters,observerCollector,parseEndpoint} from './observer-evidence.mjs';
 import {observerSchema,recordObserverIssues} from './observer-incidents.mjs';
+import {resendDelivery} from './observer-resend.mjs';
 
 const tickUrl='https://observer.internal/tick';
 const maxDeliveriesPerTick=8;
@@ -9,6 +10,11 @@ const maxDeliveriesPerTick=8;
 function sqliteOutbox(storage){
   const sql=storage.sql;
   sql.exec(observerSchema);
+  sql.exec(`CREATE TABLE IF NOT EXISTS resend_attempts (
+    id TEXT PRIMARY KEY, incident TEXT NOT NULL, first_attempt_at INTEGER NOT NULL,
+    payload TEXT NOT NULL, needs_review INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE INDEX IF NOT EXISTS resend_review_incident ON resend_attempts(incident) WHERE needs_review=1;`);
   return {
     record(issues,observedAt){
       storage.transactionSync(()=>{
@@ -20,18 +26,44 @@ function sqliteOutbox(storage){
         });
       });
     },
-    pending:limit=>sql.exec('SELECT payload FROM pending_alerts ORDER BY sequence LIMIT ?',limit)
+    pending:limit=>sql.exec(`SELECT pending.payload FROM pending_alerts pending
+      WHERE NOT EXISTS (SELECT 1 FROM resend_attempts held
+        WHERE held.needs_review=1 AND held.incident=json_extract(pending.payload,'$.incident'))
+      ORDER BY pending.sequence LIMIT ?`,limit)
       .toArray().map(row=>JSON.parse(row.payload)),
-    acknowledge:id=>sql.exec('DELETE FROM pending_alerts WHERE id=?',id),
+    acknowledge(id){
+      storage.transactionSync(()=>{
+        sql.exec('DELETE FROM pending_alerts WHERE id=?',id);
+        sql.exec('DELETE FROM resend_attempts WHERE id=?',id);
+      });
+    },
+    prepareResend(event,payload,now){
+      return storage.transactionSync(()=>{
+        sql.exec(`INSERT INTO resend_attempts(id,incident,first_attempt_at,payload)
+          VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING`,event.id,event.incident,now,payload);
+        return sql.exec('SELECT first_attempt_at,payload FROM resend_attempts WHERE id=?',event.id).one();
+      });
+    },
+    holdResend:id=>sql.exec('UPDATE resend_attempts SET needs_review=1 WHERE id=?',id),
   };
 }
 
-function workerAdapters(env){
-  const endpoints=[env.OBSERVER_CRON_URL,env.OBSERVER_MARKET_URL,env.OBSERVER_LEDGER_URL,env.OBSERVER_RECEIPT_URL];
+function workerAdapters(env,outbox){
+  const endpoints=[env.OBSERVER_CRON_URL,env.OBSERVER_MARKET_URL,env.OBSERVER_LEDGER_URL];
   if(!endpoints.every(value=>parseEndpoint(value,false)))throw Error('Observer HTTPS endpoints are not configured');
-  const [deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl,receiptUrl]=endpoints;
-  return observerAdapters({collection:{deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl,maxEvidenceAgeMs:120_000},
-    receiptUrl,readToken:env.GAINTRACE_OBSERVER_READ_TOKEN,deliveryToken:env.GAINTRACE_OBSERVER_DELIVERY_TOKEN});
+  const [deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl]=endpoints;
+  const collection={deliveryLogUrl,marketReadinessUrl,ledgerHealthUrl,maxEvidenceAgeMs:120_000};
+  const readToken=env.GAINTRACE_OBSERVER_READ_TOKEN;
+  if(env.OBSERVER_DELIVERY==='resend'){
+    const apiKey=env.RESEND_API_KEY;
+    if(readToken===apiKey)throw Error('Separate read and delivery credentials are required');
+    return {collect:observerCollector(collection,readToken),
+      deliver:resendDelivery({apiKey,from:env.OBSERVER_RESEND_FROM,to:env.OBSERVER_RESEND_TO},outbox)};
+  }
+  const receiptUrl=env.OBSERVER_RECEIPT_URL;
+  if((env.OBSERVER_DELIVERY??'webhook')!=='webhook'||!parseEndpoint(receiptUrl,false))
+    throw Error('Observer Webhook is not configured');
+  return observerAdapters({collection,receiptUrl,readToken,deliveryToken:env.GAINTRACE_OBSERVER_DELIVERY_TOKEN});
 }
 
 export class ObserverOutbox extends DurableObject{
@@ -42,7 +74,7 @@ export class ObserverOutbox extends DurableObject{
     // so they cannot submit the same pending event before the first receipt.
     if(!this.running){
       this.outbox??=sqliteOutbox(this.ctx.storage);
-      this.running=observeOnce({...workerAdapters(this.env),outbox:this.outbox,limit:maxDeliveriesPerTick})
+      this.running=observeOnce({...workerAdapters(this.env,this.outbox),outbox:this.outbox,limit:maxDeliveriesPerTick})
         .finally(()=>{this.running=null;});
     }
     await this.running;
