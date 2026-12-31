@@ -1,0 +1,36 @@
+backend/ops/eod-observer-service.mjs
+  s_f77094b140ca1b::t_b83468229e0a24 47-48
+  s_f77094b140ca1b::t_adfd30add5b3e7 1-46,49-95
+docs/backend/production-release-runbook.md
+  s_f77094b140ca1b::t_b83468229e0a24 21,49-63
+  s_f77094b140ca1b::t_09d8fd0b022312 65-66
+  s_3fa7fd142695dd::t_ba9af5d4e23e43 64
+backend/tests/eod-observer-service.test.mjs
+  s_f77094b140ca1b::t_8c1f6ec1fd2c47 1-155
+backend/ops/eod-observer.production.example.json
+  s_f77094b140ca1b::t_adfd30add5b3e7 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "9b9ad5503ff601692718de0adf35d33cb68d72a3",
+  "prompts": {},
+  "sessions": {
+    "s_3fa7fd142695dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cf1-5c45-7ae2-961e-6bea98faa7cd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    },
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
