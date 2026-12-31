@@ -4,6 +4,9 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {fileURLToPath} from 'node:url';
 import {runUsEodTick} from '../us-eod-worker.mjs';
@@ -28,11 +31,13 @@ test('independent observer receives and clears a missed-Cron alert, and reads hi
   const instance=await runtime({outboundService:()=>assert.fail('Fixture cannot request external services')});
   const entered=Promise.withResolvers(),release=Promise.withResolvers();
   let child,exited,server;
+  const state=await mkdtemp(join(tmpdir(),'gaintrace-observer-stop-'));
   context.after(async()=>{
     release.resolve();
     if(child){if(child.exitCode===null&&child.signalCode===null)child.kill();await exited;}
     if(server?.listening)await new Promise(resolve=>server.close(resolve));
     await instance.close();
+    await rm(state,{recursive:true,force:true});
   });
   const {db}=instance;
   const sql=(query,...params)=>db.prepare(query).bind(...params);
@@ -113,7 +118,7 @@ test('independent observer receives and clears a missed-Cron alert, and reads hi
   const origin=`http://127.0.0.1:${server.address().port}`;
   assert.equal((await tick()).reason,'fx');
   child=spawn(process.execPath,[fileURLToPath(new URL('../ops/local-eod-observer.mjs',import.meta.url)),
-    origin+'/sample',origin+'/receipt','20'],{stdio:['ignore','ignore','pipe']});
+    origin+'/sample',origin+'/receipt','20',join(state,'observer.sqlite')],{stdio:['ignore','ignore','pipe']});
   child.stderr.resume();
   exited=once(child,'exit');
   assert.notEqual(child.pid,process.pid);

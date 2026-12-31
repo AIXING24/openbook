@@ -1,45 +1,34 @@
-import {randomUUID} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import {evaluateEodHealth} from './production-release.mjs';
+import {openObserverOutbox} from './observer-outbox.mjs';
 
-export async function runEodObserver({collect,deliver,intervalMs,signal,onError=console.error}){
+export async function runEodObserver({collect,deliver,statePath,intervalMs,signal,onError=console.error}){
   if(!Number.isSafeInteger(intervalMs)||intervalMs<1)throw Error('Invalid observer interval');
-  const incidents=new Map();
-  const pending=new Map();
-  function enqueue(notification){pending.set(notification.id,notification);}
-
-  while(!signal.aborted){
-    try{
-      const sample=await collect();
-      const {issues}=evaluateEodHealth(sample);
-      const active=new Set();
-      for(const {code,severity} of issues){
-        active.add(code);
-        if(incidents.has(code))continue;
-        const incident=randomUUID();
-        incidents.set(code,{incident,severity});
-        enqueue({id:incident+':open',incident,code,severity,status:'open',observedAt:sample.now});
+  const outbox=openObserverOutbox(statePath);
+  try{
+    while(!signal.aborted){
+      try{
+        const sample=await collect();
+        const {issues}=evaluateEodHealth(sample);
+        outbox.record(issues,sample.now);
+      }catch{
+        if(!signal.aborted)onError('Observer sample or queue update unavailable');
       }
-      for(const [code,{incident,severity}] of incidents){
-        if(active.has(code))continue;
-        incidents.delete(code);
-        enqueue({id:incident+':clear',incident,code,severity,status:'clear',observedAt:sample.now});
-      }
-    }catch{
-      if(!signal.aborted)onError('Observer sample unavailable');
-    }
 
-    // Keep an opening event ahead of its clearance even if delivery is retried.
-    const blocked=new Set();
-    for(const [id,event] of pending){
-      if(signal.aborted)break;
-      if(blocked.has(event.incident))continue;
-      try{await deliver(event);pending.delete(id);}
-      catch{blocked.add(event.incident);if(!signal.aborted)onError('Alert delivery awaiting acknowledgement');}
+      // Keep an opening event ahead of its clearance even if delivery is retried.
+      const blocked=new Set();
+      for(const event of outbox.pending()){
+        if(signal.aborted)break;
+        if(blocked.has(event.incident))continue;
+        try{await deliver(event);outbox.acknowledge(event.id);}
+        catch{blocked.add(event.incident);if(!signal.aborted)onError('Alert delivery awaiting acknowledgement');}
+      }
+      try{await delay(intervalMs,undefined,{signal});}
+      catch(error){if(!signal.aborted)throw error;}
     }
-    try{await delay(intervalMs,undefined,{signal});}
-    catch(error){if(!signal.aborted)throw error;}
+  }finally{
+    outbox.close();
   }
 }
 
@@ -51,7 +40,8 @@ function localUrl(value){
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [source,sink,interval]=process.argv.slice(2);
+  const [source,sink,interval,statePath]=process.argv.slice(2);
+  if(!statePath)throw Error('Use local-eod-observer.mjs <sample-url> <receipt-url> <interval-ms> <state.sqlite>');
   const sampleUrl=localUrl(source),deliveryUrl=localUrl(sink);
   const stop=new AbortController();
   for(const name of ['SIGINT','SIGTERM'])process.once(name,()=>stop.abort());
@@ -60,7 +50,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     if(!response.ok)throw Error('Local observer request failed');
     return response.json();
   }
-  await runEodObserver({intervalMs:Number(interval),signal:stop.signal,collect:()=>request(sampleUrl),async deliver(event){
+  await runEodObserver({statePath,intervalMs:Number(interval),signal:stop.signal,collect:()=>request(sampleUrl),async deliver(event){
     const receipt=await request(deliveryUrl,{method:'POST',headers:{'content-type':'application/json','idempotency-key':event.id},
       body:JSON.stringify(event)});
     if(receipt.id!==event.id)throw Error('Wrong alert acknowledgement');
