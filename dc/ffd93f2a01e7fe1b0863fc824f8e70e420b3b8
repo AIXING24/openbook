@@ -1,0 +1,21 @@
+docs/backend/observer-cron-log-access-v0.3.6.md
+  s_f77094b140ca1b::t_3804e56888f1e7 1-17
+docs/backend/eod-observer-free-isolation-plan-v0.3.6.md
+  s_f77094b140ca1b::t_3804e56888f1e7 11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "dcffd93f2a01e7fe1b0863fc824f8e70e420b3b8",
+  "prompts": {},
+  "sessions": {
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
