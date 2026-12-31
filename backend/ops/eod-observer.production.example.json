@@ -1,0 +1,19 @@
+{
+  "enabled": false,
+  "collection": {
+    "deliveryLogUrl": null,
+    "marketReadinessUrl": null,
+    "ledgerHealthUrl": null,
+    "tokenEnv": "GAINTRACE_OBSERVER_READ_TOKEN",
+    "maxEvidenceAgeMs": 120000
+  },
+  "delivery": {
+    "receiptUrl": null,
+    "tokenEnv": "GAINTRACE_OBSERVER_DELIVERY_TOKEN"
+  },
+  "schedule": {
+    "runner": "independent-process",
+    "intervalMs": 60000,
+    "statePath": null
+  }
+}

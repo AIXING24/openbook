@@ -18,7 +18,7 @@
 | 行情查询窗口开始后 15 分钟，行情或汇率仍未确认就绪 | 标记上游等待并告警，保留旧快照。15 分钟是本机草案的预警初值。 |
 | 上游就绪且调度恢复后仍未补齐 | 5 标的单日 30 分钟，15 标的单日 60 分钟，至多 15 标的积压 2–3 个交易日 150 分钟。达到时限时仍无法从历史接口读到新快照则告警。记录首次失败到恢复的总耗时。 |
 
-观察窗口以交易日历与美东 20:15 行情开放时点为准。告警观察的数据至少包括版本、目标交易日、最后一次计划投递、上游就绪时间、调度恢复投递时间、近几次结果和逐日发布计数。`publicationCounts` 来自独立发布审计；单次表行数无法证明历史上只发布过一次。规则工具只计算告警状态，采集器、独立调度、通知去重、恢复通知和送达验证均待接入。
+观察窗口以交易日历与美东 20:15 行情开放时点为准。告警观察的数据至少包括版本、目标交易日、最后一次计划投递、上游就绪时间、调度恢复投递时间、近几次结果和逐日发布计数。`publicationCounts` 来自独立发布审计；单次表行数无法证明历史上只发布过一次。
 
 ## 紧急停机与切回本地
 
@@ -45,5 +45,23 @@ node --test backend/tests/production-release.test.mjs
 本机合成验收在已推送的 `7b23944` 基线上通过 13 项发布、停机与日终回归。漏投 3 分钟时收到告警，首次回执返回 503，接收端按原事件 ID 只记一条。恢复投递后收到同一事件的恢复通知。关闭开关与调度并排空在途调用后，三个迟到触发均返回 `disabled`，没有新增业务写入或行情源请求，旧快照内容一致。
 
 重启回归 `node --test backend/tests/observer-outbox-restart.test.mjs` 直接断开回执连接，在确认告警仍在待发表后强制终止观察进程。新进程从同一文件原样续发，收信端保留一个开告警。有效回执落账后第二次重启，持续中的同一故障不再重发；恢复投递时发出原事件的恢复通知。
+
+## 正式告警接入配置草案
+
+配置模板为 [eod-observer.production.example.json](../../backend/ops/eod-observer.production.example.json)。默认停用。先用 `node backend/ops/eod-observer-service.mjs check backend/ops/eod-observer.production.example.json` 检查配置。模板缺少真实端点和状态路径，因此当前预检退出码为 1。预检只检查配置结构。
+
+| 配置项 | 接入时需要提供 |
+| --- | --- |
+| `collection.deliveryLogUrl` | 独立读取平台计划投递记录和交易日历，返回 `expectedRunning`、`windowOpenAt`、`lastTickAt`、`cronResumedAt` 和 `consecutiveFailures`。 |
+| `collection.marketReadinessUrl` | 读取行情和汇率就绪证据。两项均确认后提供 `inputsReadyAt`，未确认时返回空值。 |
+| `collection.ledgerHealthUrl` | 只读查询检查点、待补交易日和发布审计，经历史读取入口核对新旧快照。返回 `symbols`、`backlogDays`、`previousReadable`、`newSnapshotReadable` 和 `publicationCounts`。 |
+| `delivery.receiptUrl` | 已确认接收人的 HTTPS Webhook。收信端按 `Idempotency-Key` 持久去重，成功接收后返回 `{"id":"对应事件 ID"}`。恢复通知有自己的事件 ID，并关联原故障的 `incident`。 |
+| `schedule` | 独立于业务 Cron 运行的常驻进程，每 60 秒采集。将 SQLite 队列放在重启后仍可访问的绝对路径，同一份队列只运行一个观察实例。 |
+
+三个采集端点只接收 GET，共用独立的只读凭证。仅授权查看指定环境的投递、就绪、快照读取结果和发布计数，响应中避免传输持仓明细。每次合并要求三个结果有相同 `windowId`，并带各自的 `observedAt`（Unix 毫秒，最长允许滞后 120 秒）。故障期遇到过期或跨窗口数据时，记录采集失败并保留已有告警状态。发送凭证通过另一个环境变量注入，只用于接收端 POST。
+
+本机运行 `node --test backend/tests/eod-observer-service.test.mjs`。本机命令的演练模式仅接受显式的回环 HTTP 地址。独立子进程在合成 Cron 停摆时寄出一条告警，接收端首次回错 ID 后原样重试，同一 ID 只计一次。过期或跨窗口证据都没有误发恢复通知。投递恢复后收到一条关联原故障的恢复通知，持续采样没有重复送达，合成账本只读校验一致。正式采集端点、接收人和 Webhook、凭证及独立运行环境仍待绑定和核验。
+
+基于干净的 `3c24a84` 加本次改动，告警预检、三路采集与送达、观察器停机、丢失回执后重启续发、发布预检和日终共 16 项定向回归通过。验收使用本机回环、合成输入及临时数据库。
 
 所有时间戳均为毫秒。样本字段及临界时间用例见 [本机回归](../../backend/tests/production-release.test.mjs)。 [日终入口](personal-us-eod.md) · [迁移与回滚方案](migration-plan.md)
