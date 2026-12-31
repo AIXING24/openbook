@@ -1,0 +1,26 @@
+{
+  "releaseCommit": null,
+  "ledgerApi": {
+    "implementation": "mock-only",
+    "entrypoint": null,
+    "frontendOrigin": null,
+    "apiOrigin": null,
+    "kindeIssuer": null,
+    "kindeClientId": null,
+    "kindeCallback": null,
+    "account": null,
+    "databaseId": null
+  },
+  "eodWorker": {
+    "account": null,
+    "databaseId": null,
+    "calendarVerified": false,
+    "symbolsVerified": false,
+    "backupAndRestoreVerified": false
+  },
+  "observer": {
+    "independentOfEodCron": false,
+    "deliveryVerified": false,
+    "stopDrillVerified": false
+  }
+}
