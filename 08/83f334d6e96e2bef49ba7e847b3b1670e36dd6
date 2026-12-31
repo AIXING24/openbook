@@ -1,0 +1,44 @@
+client/backup-migration.mjs
+  s_f77094b140ca1b::t_87ee67e75636e6 1-33
+client/local-frontend-sync.mjs
+  s_f77094b140ca1b::t_1bcc49158a45db 169
+  s_f77094b140ca1b::t_e4c253f980cfa9 73-76,105
+  s_f77094b140ca1b::t_05f4a5deec1aac 1-31,51-54,56-72,77-104,106-124,126-127,129-132,134-137,139,150-161,164-166,170,172,174-182
+  s_f77094b140ca1b::t_9bc81dbcad2fdc 32-50,55,125,128,133,138,140-149,162-163,167-168,171,173
+backend/tests/kinde-workerd.test.mjs
+  s_f77094b140ca1b::t_a362d8d21f7a73 204
+  s_f77094b140ca1b::t_e4c253f980cfa9 203,298,308-309
+  s_f77094b140ca1b::t_d6effdfc6d913e 157-167,201,205,207-215,217-218,221-225,276-283,286-287,289-292,299-304
+  s_f77094b140ca1b::t_6cba1d603446de 6,12-13,155-156,168-200,202,206,216,219-220,226-265,269-275,284-285,293-297,310
+  s_f77094b140ca1b::t_9a0d0db7528601 266-268,288,305-307
+  s_93feb88dbb7d8f::t_03556c9be95156 311
+backend/scripts/build-local-frontend-sync.mjs
+  s_f77094b140ca1b::t_b6d3d0dcca8e51 15,38-46,58-63,66
+  s_f77094b140ca1b::t_1bcc49158a45db 1-14,16-37,47-57,64-65,67-72
+docs/backend/mixed-ledger-chrome-acceptance.md
+  s_f77094b140ca1b::t_592fb610d231af 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "0883f334d6e96e2bef49ba7e847b3b1670e36dd6",
+  "prompts": {},
+  "sessions": {
+    "s_93feb88dbb7d8f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bba0-f348-7b00-9707-b9c9a63811cf",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    },
+    "s_f77094b140ca1b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727b-31ef-73d0-bd7b-e5ff1fb98b96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AIXING24 <58541267+AIXING24@users.noreply.github.com>"
+    }
+  }
+}
