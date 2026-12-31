@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Miniflare,createFetchMock} from 'miniflare';
 import {IDBFactory} from 'fake-indexeddb';
+import {JSDOM} from 'jsdom';
 import {emailSession} from '../../client/email-session.mjs';
 import {indexedDbStore} from '../../client/indexeddb-store.mjs';
 import {ledgerApi} from '../../client/ledger-api.mjs';
 import {cloudSync} from '../../client/sync.mjs';
 import {fixture,old,packImport,upload} from './runtime.mjs';
+import {tradeSignature} from '../import-format.mjs';
+import {buildLocalFrontendSync} from '../scripts/build-local-frontend-sync.mjs';
 const issuer='https://gaintrace-test.kinde.com',origin='https://api.example.test',clientId='test-public-client-id';
 const b64=value=>Buffer.from(value).toString('base64url');
 test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects',async t=>{
@@ -148,5 +151,162 @@ test('Native Workerd fetch exchanges Kinde codes and refuses provider redirects'
     const response=await callback(flow);assert.equal(response.status,303);
     assert.equal(new URL(response.headers.get('location')).hash,'#gt_error=login-rejected');
     assert.equal((await db.prepare('SELECT count(*) n FROM gt_auth_users').first()).n,before);
+  });
+  await t.test('released frontend stages a mixed backup, recovers offline edits and rolls back to the local ledger',async()=>{
+    const html=await buildLocalFrontendSync(),database=new IDBFactory();
+    const shared=new Map(),tabs=new Set(),held=new Map();
+    const locks={async request(name,options,work){
+      if(typeof options==='function'){work=options;options={};}
+      while(held.has(name)){
+        if(options.ifAvailable)return work(null);
+        await held.get(name);
+      }
+      let release;
+      held.set(name,new Promise(resolve=>{release=resolve;}));
+      try{return await work({name});}finally{held.delete(name);release();}
+    }};
+    const copy=value=>JSON.parse(JSON.stringify(value));
+    const initial={v:1,base:'CNY',upRed:true,theme:'auto',brokers:[],lastBroker:'',lastBackup:0,demoVersion:0,seeded:true,positionOrder:[],trades:[]};
+    const trade=(id,tc,mkt,cur,name,px,qty)=>({id,date:'2026-11-10',tc,mkt,code:tc.slice(2),name,cur,
+      side:'B',px,qty,fee:0,broker:'Mock HSBC',note:'模拟数据',ts:1});
+    const trades=[trade('mixed-cn','sh100001','sh','CNY','Mock stock 1',10,20),
+      trade('mixed-us','us100002','us','USD','Mock stock 2',90,5)];
+    const captureAt=Date.parse('2026-11-11T16:00:00+08:00');
+    const quotes=Object.fromEntries(trades.map(t=>[t.tc,{px:t.px+1,ts:captureAt}]));
+    const point=copy(old.PnlHistory.buildSnapshot(trades,quotes,{USDCNY:7,HKDCNY:.9,ts:captureAt},{now:captureAt}).snapshot);
+    const backup={...initial,trades,pnlHistory:{schema:1,complete:true,snapshots:[point],anchor:point,
+      ledger:trades.map(t=>({id:t.id,date:t.date,signature:tradeSignature(t)}))}};
+    let offline=false,lose=false,cloudRequests=[];
+    const network=async(url,options={})=>{
+      const target=new URL(url,origin);
+      if(target.origin!==origin)throw Error('Only synthetic network fixtures allowed');
+      if(target.pathname==='/api/ledger/operation'&&options.method==='POST'){
+        cloudRequests.push(JSON.parse(options.body));
+        if(offline)throw Error('Offline');
+      }
+      const response=await mf.dispatchFetch(target.href,{...options,headers:{...options.headers,...(options.method==='POST'?{origin}:{})}});
+      if(lose&&target.pathname==='/api/ledger/operation'&&options.method==='POST'){
+        lose=false;await response.text();throw Error('Committed acknowledgement lost');
+      }
+      return response;
+    };
+    async function until(check,label){
+      for(let i=0;i<180;i++){
+        if(await check())return;
+        await new Promise(resolve=>setTimeout(resolve,10));
+      }
+      assert.fail(label);
+    }
+    async function open(saved){
+      if(saved)shared.set('cj.v1',JSON.stringify(saved));
+      const dom=new JSDOM(html,{url:origin+'/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(window){
+        window.indexedDB=database;window.structuredClone=structuredClone;window.TextDecoder=TextDecoder;window.TextEncoder=TextEncoder;window.AbortSignal=AbortSignal;
+        Object.defineProperty(window,'crypto',{value:globalThis.crypto});
+        Object.defineProperty(window.navigator,'locks',{value:locks});
+        window.fetch=network;window.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+        function update(key,newValue){
+          const oldValue=shared.get(key)??null;
+          if(newValue===null)shared.delete(key);else shared.set(key,newValue);
+          if(oldValue!==newValue)for(const tab of tabs)if(tab!==window){
+            tab.dispatchEvent(new tab.StorageEvent('storage',{key,oldValue,newValue}));
+          }
+        }
+        Object.defineProperty(window,'localStorage',{value:{getItem:key=>shared.get(key)??null,
+          setItem:(key,value)=>update(key,String(value)),removeItem:key=>update(key,null)}});
+      }});
+      tabs.add(dom.window);
+      t.after(()=>close(dom.window));
+      await until(()=>!!dom.window.__cj,'Released frontend boot');
+      return dom.window;
+    }
+    function close(tab){
+      if(!tabs.delete(tab))return;
+      tab.dispatchEvent(new tab.Event('pagehide'));
+      tab.close();
+    }
+    let window=await open(initial);
+    const get=selector=>window.document.querySelector(selector);
+    const read=()=>JSON.parse(window.localStorage.getItem('cj.v1'));
+    const status=()=>get('#local-cloud-acceptance [role="status"]')?.textContent;
+    async function login(){
+      const flow=await begin(await window.eval('localFrontendSync.beginLogin()'));
+      await mockProvider(flow,'bob');
+      const response=await callback(flow);assert.equal(response.status,303);
+      await window.eval('localFrontendSync.connect('+JSON.stringify(response.headers.get('location'))+')');
+      get('#tabs [data-view="set"]').click();
+      assert.match(status(),/登录成功/);
+    }
+    await login();
+    const file=get('[data-cloud="file"]');
+    Object.defineProperty(file,'files',{value:[{size:1000,text:async()=>JSON.stringify(backup)}]});
+    file.dispatchEvent(new window.Event('change'));
+    await until(()=>!get('[data-cloud="activate"]').hidden,'Backup review');
+    assert.match(get('[data-cloud="review"]').textContent,/2 笔交易、1 份快照.*sh100001.*us100002/);
+    assert.equal(read().trades.length,0);
+    get('[data-cloud="activate"]').click();
+    await until(()=>!get('[data-cloud="sync"]').hidden,'Activate reviewed backup');
+    assert.deepEqual(read().trades,trades);
+    const accountRow=await db.prepare("SELECT a.id,a.generation FROM gt_accounts a JOIN gt_auth_users u ON a.id='email:'||u.id WHERE u.email='bob@example.test'").first();
+    assert.ok(accountRow.generation);
+    const cloudTrades=async()=> (await db.prepare('SELECT payload FROM gt_trades WHERE generation=? ORDER BY ordinal').bind(accountRow.generation).all()).results.map(row=>JSON.parse(row.payload));
+    async function add(picked,qty){
+      get('#tabs [data-view="add"]').click();
+      window.eval('setPicked('+JSON.stringify(picked)+')');
+      for(const [name,value] of Object.entries({date:'2026-11-20',px:picked.px,qty,broker:'Mock HSBC',note:'模拟数据'}))get('#f-'+name).value=value;
+      get('#f-save').click();
+      return read().trades.at(-1);
+    }
+    const queued=await add(trades[0],3);
+    assert.notEqual(queued.id,trades[0].id);
+    offline=true;
+    get('#tabs [data-view="set"]').click();
+    get('[data-cloud="sync"]').click();
+    await until(()=>/待同步编辑/.test(status()),'Offline queue persisted');
+    assert.equal((await cloudTrades()).length,2);
+    const saved=read();close(window);
+    await until(()=>!held.has('gaintrace-local-ledger-writer'),'Closing releases editor lock');
+    window=await open(saved);
+    await login();offline=false;lose=true;
+    get('[data-cloud="sync"]').click();
+    await until(()=>/待同步编辑/.test(status()),'Acknowledgement lost');
+    assert.equal((await cloudTrades()).filter(t=>t.id===queued.id).length,1);
+    get('[data-cloud="sync"]').click();
+    await until(()=>status()==='已同步。','Ack retry deduplicated');
+    assert.deepEqual(cloudRequests[0],cloudRequests[1]);assert.deepEqual(cloudRequests[1],cloudRequests[2]);
+    const primary=window;
+    const secondary=await open();window=secondary;
+    get('#tabs [data-view="set"]').click();
+    assert.match(status(),/只读/);
+    const beforeSecondary=read();
+    await add(trades[1],4);
+    assert.deepEqual(read(),beforeSecondary,'Second tab cannot overwrite the primary ledger');
+    window=primary;
+    const pending=await add(trades[1],2);
+    get('#tabs [data-view="set"]').click();
+    const oldSync=get('[data-cloud="sync"]');
+    primary.dispatchEvent(new primary.Event('pagehide'));
+    await until(()=>!held.has('gaintrace-local-ledger-writer'),'Hidden page relinquishes editor lock');
+    window=secondary;get('#tabs [data-view="set"]').click();
+    get('[data-cloud="take-over"]').click();
+    await until(()=>/已成为编辑标签页/.test(status()),'Second tab takes the writer lock');
+    await login();
+    get('[data-cloud="rollback"]').click();
+    await until(()=>/已切回本地/.test(status()),'Rollback completed');
+    assert.deepEqual(read().trades.map(t=>t.id),[...trades.map(t=>t.id),queued.id,pending.id]);
+    assert.equal(read().__gaintraceLocalSync,undefined);
+    assert.equal((await cloudTrades()).filter(t=>t.id===pending.id).length,0);
+    assert.deepEqual(copy((await window.eval('PnlHistory.exportData()')).snapshots),[point]);
+    const local=read(),countBeforeOldTab=cloudRequests.length;
+    primary.dispatchEvent(new primary.Event('pageshow'));
+    primary.dispatchEvent(new primary.Event('online'));
+    await oldSync.onclick();
+    assert.equal(cloudRequests.length,countBeforeOldTab,'Previous tab cannot submit after rollback');
+    assert.match(primary.document.querySelector('#local-cloud-acceptance [role="status"]').textContent,/只读/);
+    close(primary);close(secondary);
+    await until(()=>!held.has('gaintrace-local-ledger-writer'),'Rollback editor closes');
+    window=await open(local);
+    assert.deepEqual(read(),local);
+    assert.equal(new Set(read().trades.map(t=>t.id)).size,4);
+    assert.deepEqual(copy((await window.eval('PnlHistory.exportData()')).snapshots),[point]);
   });
 });
