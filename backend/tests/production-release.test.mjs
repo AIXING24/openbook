@@ -58,6 +58,10 @@ test('catch-up alerts use verified recovery and 30, 60 and 150 minute budgets',(
     assert.deepEqual(codes(evaluateEodHealth({...sample,now:deadlineAt,lastTickAt:deadlineAt})),['snapshot-catch-up-overdue']);
     assert.deepEqual(codes(evaluateEodHealth({...sample,now:deadlineAt,lastTickAt:deadlineAt,newSnapshotReadable:true})),[]);
   }
+  const partlyCaughtUp={...health,catchUpDays:3,now:opened+31*minute,lastTickAt:opened+31*minute};
+  assert.equal(evaluateEodHealth(partlyCaughtUp).deadlineAt,opened+150*minute);
+  assert.deepEqual(codes(evaluateEodHealth(partlyCaughtUp)),[]);
+  assert.deepEqual(codes(evaluateEodHealth({...partlyCaughtUp,backlogDays:0,newSnapshotReadable:true,inputsReadyAt:null})),[]);
   assert.deepEqual(codes(evaluateEodHealth({...health,expectedRunning:false,previousReadable:false,publicationCounts:[2]})),
     ['old-snapshot-unreadable','duplicate-publication']);
 });

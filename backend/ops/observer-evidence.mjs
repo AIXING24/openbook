@@ -18,14 +18,16 @@ function makeSample(runtime,market,ledger,now,maxAge){
     throw Error('Observation window is stale or inconsistent');
   if(typeof runtime.expectedRunning!=='boolean'||!isOptionalTime(runtime.windowOpenAt)||!isOptionalTime(runtime.lastTickAt)||
     !isOptionalTime(runtime.cronResumedAt)||!isCount(runtime.consecutiveFailures)||!isOptionalTime(market.inputsReadyAt)||
-    !isCount(ledger.symbols)||!isCount(ledger.backlogDays)||typeof ledger.previousReadable!=='boolean'||
+    !isCount(ledger.symbols)||!isCount(ledger.backlogDays)||
+    (ledger.catchUpDays!==undefined&&(!isCount(ledger.catchUpDays)||ledger.catchUpDays<ledger.backlogDays))||
+    typeof ledger.previousReadable!=='boolean'||
     typeof ledger.newSnapshotReadable!=='boolean'||!Array.isArray(ledger.publicationCounts)||!ledger.publicationCounts.every(isCount))
     throw Error('Observation evidence is incomplete');
   if([runtime.lastTickAt,runtime.cronResumedAt,market.inputsReadyAt].some(value=>value!==null&&value>now))
     throw Error('Observation event time is in the future');
   return {now,expectedRunning:runtime.expectedRunning,windowOpenAt:runtime.windowOpenAt,lastTickAt:runtime.lastTickAt,
     cronResumedAt:runtime.cronResumedAt,consecutiveFailures:runtime.consecutiveFailures,inputsReadyAt:market.inputsReadyAt,
-    symbols:ledger.symbols,backlogDays:ledger.backlogDays,previousReadable:ledger.previousReadable,
+    symbols:ledger.symbols,backlogDays:ledger.backlogDays,catchUpDays:ledger.catchUpDays,previousReadable:ledger.previousReadable,
     newSnapshotReadable:ledger.newSnapshotReadable,publicationCounts:ledger.publicationCounts};
 }
 

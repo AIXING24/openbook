@@ -4,7 +4,7 @@ function issue(code,severity){return {code,severity};}
 
 export function evaluateEodHealth(sample){
   const {now,expectedRunning,windowOpenAt,lastTickAt,inputsReadyAt,cronResumedAt,consecutiveFailures,
-    symbols,backlogDays,publicationCounts,previousReadable,newSnapshotReadable}=sample;
+    symbols,backlogDays,catchUpDays=backlogDays,publicationCounts,previousReadable,newSnapshotReadable}=sample;
   if(!timestamp(now)||typeof expectedRunning!=='boolean')throw Error('Invalid observer sample');
   const issues=[];
   if(previousReadable===false)issues.push(issue('old-snapshot-unreadable','critical'));
@@ -22,14 +22,14 @@ export function evaluateEodHealth(sample){
   if(now-Math.max(windowOpenAt,timestamp(lastTickAt)?lastTickAt:0)>=3*minute)
     issues.push(issue('cron-delivery-missing','warn'));
   if(consecutiveFailures>=3)issues.push(issue('worker-failed-repeatedly','warn'));
-  if(!timestamp(inputsReadyAt)&&now-windowOpenAt>=15*minute)issues.push(issue('quote-or-fx-late','warn'));
+  if(backlogDays!==0&&!timestamp(inputsReadyAt)&&now-windowOpenAt>=15*minute)issues.push(issue('quote-or-fx-late','warn'));
 
   let budget;
-  if(Number.isInteger(symbols)&&symbols>=0&&symbols<=15){
-    if(backlogDays===1)budget=symbols<=5?30:60;
-    if(backlogDays===2||backlogDays===3)budget=150;
+  if(backlogDays>0&&Number.isInteger(symbols)&&symbols>=0&&symbols<=15){
+    if(catchUpDays===1)budget=symbols<=5?30:60;
+    if(catchUpDays===2||catchUpDays===3)budget=150;
   }
-  if(budget===undefined)issues.push(issue('workload-outside-acceptance','warn'));
+  if(budget===undefined&&backlogDays!==0)issues.push(issue('workload-outside-acceptance','warn'));
   const deadlineAt=budget!==undefined&&timestamp(inputsReadyAt)&&timestamp(cronResumedAt)
     ? Math.max(windowOpenAt,inputsReadyAt,cronResumedAt)+budget*minute : null;
   if(deadlineAt!==null&&now>=deadlineAt&&newSnapshotReadable!==true)
